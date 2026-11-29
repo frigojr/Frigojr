@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnóstico do seu negócio | Frigo Jr</title>
+<meta name="description" content="Responda 12 perguntas em poucos minutos e receba um diagnóstico 360° do seu negócio em PDF, com prioridades e próximos passos.">
+<meta property="og:title" content="Diagnóstico 360° do seu negócio | Frigo Jr">
+<meta property="og:description" content="Em poucos minutos, descubra onde está o gargalo do seu negócio e receba o diagnóstico em PDF.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://frigojr.com.br/diagnostico">
+<meta name="theme-color" content="#0B1E3A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230B1E3A'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' text-anchor='middle' fill='%23D4B276'%3EFJ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --white:#FFFFFF;--bg:#FAF8F3;--paper:#F1EDE4;--navy:#0B1E3A;--navy-2:#13294B;--ink:#15181E;--gray:#5A6170;
+    --line:#E2DFD7;--brass:#9C7A3E;--brass-lt:#D4B276;--red:#B23A2A;--green:#2F6B4F;
+    --serif:"Newsreader",Georgia,serif;--sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --pad:clamp(20px,5vw,64px);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  strong{font-weight:600}
+  :focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:2px}
+  .wrap{max-width:860px;margin:0 auto;padding:0 var(--pad)}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.015em;color:var(--navy)}
+  header.top{border-bottom:1px solid var(--line);background:var(--bg)}
+  header.top .bar{max-width:1200px;margin:0 auto;padding:0 var(--pad);display:flex;align-items:center;justify-content:space-between;height:74px}
+  .brand{display:flex;align-items:baseline;gap:12px;text-decoration:none}
+  .brand b{font-family:var(--serif);font-weight:500;font-size:1.6rem;color:var(--navy)}
+  .brand span{font-size:.9rem;color:var(--gray)}
+  @media (max-width:520px){.brand span{display:none}}
+  .back{font-size:.95rem;color:var(--gray);text-decoration:none}
+  .back:hover{color:var(--navy)}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;font:600 1rem var(--sans);text-decoration:none;border-radius:2px;cursor:pointer;border:1px solid var(--navy);transition:background .2s}
+  .btn.solid{background:var(--navy);color:var(--white)}
+  .btn.solid:hover{background:var(--navy-2)}
+  .btn.line{background:transparent;color:var(--navy)}
+  .btn.line:hover{background:var(--paper)}
+  .btn[disabled]{opacity:.4;cursor:not-allowed}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+
+  main{padding:clamp(48px,9vh,96px) 0 clamp(72px,12vh,120px)}
+  .step[hidden]{display:none}
+  .intro h1{font-size:clamp(2.6rem,6vw,4.4rem);line-height:1.04}
+  .intro h1 em{font-style:italic;font-weight:300;color:var(--brass)}
+  .lead{font-size:clamp(1.1rem,1.5vw,1.25rem);color:var(--gray);margin:24px 0 0;max-width:36em}
+  .lead strong{color:var(--navy)}
+  .facts{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+  @media (min-width:700px){.facts{grid-template-columns:repeat(3,1fr)}}
+  .facts li{padding:18px 16px 18px 0;border-bottom:1px solid var(--line)}
+  .facts b{display:block;font-family:var(--serif);font-weight:400;font-size:1.6rem;color:var(--navy);line-height:1.1}
+  .facts span{color:var(--gray);font-size:.95rem}
+
+  .progress{display:flex;align-items:center;gap:14px;margin-bottom:36px;font-size:.92rem;color:var(--gray)}
+  .progress .track{flex:1;height:3px;background:var(--line)}
+  .progress .fill{height:100%;background:var(--navy);width:0;transition:width .35s}
+  .area-name{font-family:var(--serif);font-style:italic;color:var(--brass);font-size:1.25rem}
+  .q{margin-top:40px}
+  .q legend{font-family:var(--serif);font-size:clamp(1.5rem,3vw,2rem);line-height:1.2;color:var(--navy);padding:0;margin-bottom:18px}
+  fieldset{border:0;margin:0;padding:0;min-width:0}
+  .opts{display:grid;gap:10px}
+  @media (min-width:700px){.opts{grid-template-columns:repeat(4,1fr)}}
+  .opts label{position:relative}
+  .opts input{position:absolute;opacity:0;width:1px;height:1px}
+  .opts span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:56px;padding:8px 12px;border:1px solid #CFCBC1;background:var(--white);border-radius:2px;cursor:pointer;font-size:1rem;transition:border-color .15s,background .15s,color .15s}
+  .opts span:hover{border-color:var(--navy)}
+  .opts input:checked + span{background:var(--navy);border-color:var(--navy);color:var(--white);font-weight:600}
+  .opts input:focus-visible + span{outline:2px solid var(--brass);outline-offset:3px}
+  .err{color:var(--red);font-size:.95rem;min-height:1.3em;margin:18px 0 0}
+
+  .row{display:grid;gap:20px;margin-top:32px}
+  @media (min-width:640px){.row{grid-template-columns:1fr 1fr}}
+  label.f{display:grid;gap:8px;font-weight:500;font-size:.95rem}
+  input[type=text]{width:100%;min-height:52px;padding:0 16px;background:var(--white);color:var(--ink);border:1px solid #CFCBC1;border-radius:2px;font:400 1.02rem var(--sans)}
+  input[type=text]:focus{border-color:var(--navy);outline:none;box-shadow:0 0 0 3px #0B1E3A1F}
+
+  /* resultado */
+  .result-head{display:grid;gap:32px;align-items:center}
+  @media (min-width:760px){.result-head{grid-template-columns:1fr auto}}
+  .result-head h1{font-size:clamp(2.3rem,5vw,3.6rem);line-height:1.05}
+  .score{width:168px;height:168px;border-radius:50%;display:grid;place-items:center;text-align:center;background:conic-gradient(var(--navy) calc(var(--p)*1%), var(--line) 0)}
+  .score div{width:136px;height:136px;border-radius:50%;background:var(--bg);display:grid;place-content:center}
+  .score b{font-family:var(--serif);font-weight:400;font-size:3rem;line-height:1;color:var(--navy)}
+  .score span{font-size:.85rem;color:var(--gray)}
+  .bars{margin-top:48px;border-top:1px solid var(--line)}
+  .bar-row{display:grid;grid-template-columns:120px 1fr 120px;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+  @media (max-width:560px){.bar-row{grid-template-columns:96px 1fr;}.bar-row .lvl{grid-column:2}}
+  .bar-row b{font-weight:600}
+  .bar-track{height:10px;background:var(--line)}
+  .bar-fill{height:100%}
+  .lvl{font-size:.9rem;font-weight:600}
+  .l1{color:var(--red)}.l2{color:var(--brass)}.l3{color:var(--green)}
+  .f1{background:var(--red)}.f2{background:var(--brass)}.f3{background:var(--green)}
+  .block{margin-top:64px}
+  .block h2{font-size:clamp(1.9rem,3.6vw,2.6rem)}
+  .prio{margin-top:24px;display:grid;gap:14px}
+  .prio div{background:var(--white);border:1px solid var(--line);padding:24px 26px}
+  .prio h3{font-size:1.45rem}
+  .prio p{margin:8px 0 0;color:var(--gray)}
+  .path{margin-top:24px;display:grid;gap:12px}
+  .path div{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;padding:22px 24px;background:var(--navy);color:#DCE2EC}
+  .path b{font-family:var(--serif);font-weight:400;font-size:1.5rem;color:var(--brass-lt);line-height:1.1}
+  .path p{margin:0}
+  .note{margin-top:28px;font-size:.92rem;color:var(--gray)}
+  .cta-box{margin-top:64px;padding:clamp(28px,5vw,48px);background:var(--paper)}
+  .cta-box h2{font-size:clamp(1.9rem,3.6vw,2.6rem);line-height:1.12}
+  .cta-box p{color:var(--gray);margin:12px 0 0}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="/"><b>Frigo Jr</b><span>Advisor de negócios</span></a>
+    <a class="back" href="/">Voltar ao site</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- 0: apresentação -->
+  <section class="step intro" data-step="intro">
+    <h1>Diagnóstico 360° do seu negócio <em>em poucos minutos.</em></h1>
+    <p class="lead">Responda <strong>12 perguntas rápidas</strong> sobre estratégia, marketing, vendas, operação, finanças e pessoas. No final você vê <strong>onde está o gargalo</strong>, o que priorizar e como eu posso te ajudar, e pode <strong>baixar tudo em PDF.</strong></p>
+    <ul class="facts">
+      <li><b>12 perguntas</b><span>respostas de um clique</span></li>
+      <li><b>3 minutos</b><span>em média para responder</span></li>
+      <li><b>PDF</b><span>com o seu diagnóstico</span></li>
+    </ul>
+    <div class="actions"><button class="btn solid" type="button" data-go="next">Começar o diagnóstico</button></div>
+  </section>
+
+  <!-- 1..6: perguntas (geradas pelo script) -->
+  <div id="questions"></div>
+
+  <!-- 7: dados -->
+  <section class="step" data-step="info" hidden>
+    <div class="progress"><span>Última etapa</span><div class="track"><div class="fill" style="width:100%"></div></div></div>
+    <h1 style="font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.06">Para quem é este diagnóstico?</h1>
+    <p class="lead">Seu nome e o nome do negócio aparecem no PDF.</p>
+    <div class="row">
+      <label class="f">Seu nome<input type="text" id="nome" autocomplete="name"></label>
+      <label class="f">Nome do negócio<input type="text" id="negocio" autocomplete="organization"></label>
+    </div>
+    <label class="f" style="margin-top:20px">Segmento <input type="text" id="segmento" placeholder="Ex.: restaurante, loja, indústria, serviços"></label>
+    <p class="err" id="info-err" role="alert"></p>
+    <div class="actions">
+      <button class="btn line" type="button" data-go="prev">Voltar</button>
+      <button class="btn solid" type="button" id="see">Ver meu diagnóstico</button>
+    </div>
+  </section>
+
+  <!-- 8: resultado -->
+  <section class="step" data-step="result" hidden id="result"></section>
+</main>
+
+<script>
+  // Número do WhatsApp com DDI e DDD, só dígitos (ex: 5547999999999).
+  // Enquanto estiver vazio, o botão abre o direct do Instagram @frigojr.
+  const WHATSAPP = "";
+  const contactUrl = (text) => WHATSAPP ? "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(text) : "https://ig.me/m/frigojr";
+
+  const OPTIONS = ["Não", "Pouco", "Em boa parte", "Sim, totalmente"];
+  const AREAS = [
+    { key:"Estratégia", qs:[
+      "Sei exatamente qual é o propósito do meu negócio e para quem ele existe.",
+      "Tenho objetivos claros para os próximos 12 meses."],
+      rec:"Antes de investir mais, defina com clareza propósito, público e aonde o negócio quer chegar. Sem direção, cada esforço puxa para um lado.",
+      frente:"Direção" },
+    { key:"Marketing", qs:[
+      "Meu marketing traz clientes de forma constante, não só de vez em quando.",
+      "Sei quanto invisto em marketing e quanto isso volta em vendas."],
+      rec:"O marketing precisa virar um canal previsível de clientes, com investimento medido e ligado às vendas, e não ações soltas.",
+      frente:"Execução" },
+    { key:"Vendas", qs:[
+      "Tenho um processo de vendas claro, que a equipe segue.",
+      "Acompanho metas e resultados de vendas toda semana."],
+      rec:"Organize um processo comercial simples, com etapas, metas e acompanhamento semanal. É o que transforma esforço em resultado previsível.",
+      frente:"Estrutura" },
+    { key:"Operação", qs:[
+      "Os processos do dia a dia estão organizados e documentados.",
+      "O negócio funciona bem quando eu não estou presente."],
+      rec:"Processos claros liberam o seu tempo. O objetivo é o negócio rodar bem mesmo quando você não está.",
+      frente:"Estrutura" },
+    { key:"Finanças", qs:[
+      "Sei qual é a margem de lucro dos meus principais produtos ou serviços.",
+      "Tenho previsão de caixa para os próximos meses."],
+      rec:"Conhecer margem e caixa é o que separa crescer de apenas faturar mais. Os números precisam guiar as decisões.",
+      frente:"Estrutura" },
+    { key:"Pessoas", qs:[
+      "Minha equipe sabe o que se espera dela e entrega com autonomia.",
+      "As pessoas acreditam no rumo do negócio e estão motivadas."],
+      rec:"Negócio é feito de pessoas. Equipe alinhada, com papéis claros e confiança no plano, entrega mais e depende menos de você.",
+      frente:"Workshop" }
+  ];
+  const FRENTES = {
+    "Direção":"Eu te ajudo a pensar o negócio: propósito, público e aonde você quer chegar.",
+    "Estrutura":"Eu te mostro como fazer e organizar: plano de ação, processos, metas e indicadores.",
+    "Workshop":"A gente faz junto: encontros práticos com você e sua equipe, dentro do negócio.",
+    "Execução":"Eu faço para você: marketing, campanhas e rotina comercial com acompanhamento de resultado."
+  };
+  const ORDER = ["Direção","Estrutura","Workshop","Execução"];
+
+  // monta as etapas de perguntas
+  const qBox = document.getElementById("questions");
+  AREAS.forEach((a, i) => {
+    const s = document.createElement("section");
+    s.className = "step"; s.hidden = true; s.dataset.step = "q" + i;
+    const pct = Math.round((i) / AREAS.length * 100);
+    s.innerHTML = `
+      <div class="progress"><span>${i + 1} de ${AREAS.length}</span><div class="track"><div class="fill" style="width:${pct}%"></div></div></div>
+      <p class="area-name">${a.key}</p>
+      ${a.qs.map((q, j) => `
+        <fieldset class="q">
+          <legend>${q}</legend>
+          <div class="opts">${OPTIONS.map((o, k) => `<label><input type="radio" name="a${i}q${j}" value="${k + 1}"><span>${o}</span></label>`).join("")}</div>
+        </fieldset>`).join("")}
+      <p class="err" role="alert"></p>
+      <div class="actions">
+        <button class="btn line" type="button" data-go="prev">Voltar</button>
+        <button class="btn solid" type="button" data-go="next">${i === AREAS.length - 1 ? "Continuar" : "Próxima"}</button>
+      </div>`;
+    qBox.appendChild(s);
+  });
+
+  const steps = [...document.querySelectorAll(".step")];
+  let cur = 0;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const show = (n) => {
+    steps[cur].hidden = true; cur = n; steps[cur].hidden = false;
+    window.scrollTo({top: 0, behavior: reduce ? "auto" : "smooth"});
+    const first = steps[cur].querySelector("input, button.solid"); if (first && steps[cur].dataset.step === "info") first.focus({preventScroll:true});
+  };
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-go]"); if (!b) return;
+    if (b.dataset.go === "prev") return show(cur - 1);
+    const st = steps[cur];
+    if (st.dataset.step.startsWith("q")) {
+      const missing = [...st.querySelectorAll("fieldset")].some(f => !f.querySelector("input:checked"));
+      if (missing) { st.querySelector(".err").textContent = "Responda as duas perguntas para continuar."; return; }
+      st.querySelector(".err").textContent = "";
+    }
+    show(cur + 1);
+  });
+  // avança sozinho quando as duas perguntas da etapa forem respondidas
+  qBox.addEventListener("change", () => {
+    const st = steps[cur];
+    const all = [...st.querySelectorAll("fieldset")].every(f => f.querySelector("input:checked"));
+    if (all) setTimeout(() => { if (steps[cur] === st) st.querySelector('[data-go="next"]').focus({preventScroll:true}); }, 50);
+  });
+
+  const level = (p) => p < 40 ? {t:"Atenção", c:1} : p < 70 ? {t:"Em desenvolvimento", c:2} : {t:"Bem estruturado", c:3};
+  let report = null;
+
+  document.getElementById("see").addEventListener("click", () => {
+    const nome = document.getElementById("nome").value.trim();
+    const negocio = document.getElementById("negocio").value.trim();
+    const segmento = document.getElementById("segmento").value.trim();
+    if (!nome || !negocio) { document.getElementById("info-err").textContent = "Preencha seu nome e o nome do negócio."; return; }
+    document.getElementById("info-err").textContent = "";
+
+    const scores = AREAS.map((a, i) => {
+      const v = a.qs.map((_, j) => +document.querySelector(`input[name="a${i}q${j}"]:checked`).value);
+      const avg = v.reduce((x, y) => x + y, 0) / v.length;
+      return { ...a, p: Math.round((avg - 1) / 3 * 100) };
+    });
+    const total = Math.round(scores.reduce((x, s) => x + s.p, 0) / scores.length);
+    const weak = [...scores].sort((a, b) => a.p - b.p).slice(0, 2);
+    const path = ORDER.filter(f => weak.some(w => w.frente === f));
+    report = { nome, negocio, segmento, scores, total, weak, path, date: new Date().toLocaleDateString("pt-BR") };
+
+    const lv = level(total);
+    document.getElementById("result").innerHTML = `
+      <div class="result-head">
+        <div>
+          <p class="area-name">Diagnóstico de ${esc(negocio)}</p>
+          <h1>${esc(nome.split(" ")[0])}, seu negócio <em style="font-style:italic;color:var(--brass)">${({1:"pede atenção.",2:"está em desenvolvimento.",3:"está bem estruturado."})[lv.c]}</em></h1>
+        </div>
+        <div class="score" style="--p:${total}"><div><b>${total}</b><span>de 100</span></div></div>
+      </div>
+
+      <div class="bars">
+        ${scores.map(s => { const l = level(s.p); return `
+          <div class="bar-row"><b>${s.key}</b><div class="bar-track"><div class="bar-fill f${l.c}" style="width:${Math.max(s.p, 3)}%"></div></div><span class="lvl l${l.c}">${l.t}</span></div>`; }).join("")}
+      </div>
+
+      <div class="block">
+        <h2>Onde focar primeiro</h2>
+        <div class="prio">${weak.map(w => `<div><h3>${w.key}</h3><p>${w.rec}</p></div>`).join("")}</div>
+      </div>
+
+      <div class="block">
+        <h2>Como eu posso te ajudar</h2>
+        <div class="path">${path.map(f => `<div><b>${f}</b><p>${FRENTES[f]}</p></div>`).join("")}</div>
+        <p class="note">Este diagnóstico é uma leitura inicial a partir das suas respostas. Em uma conversa a gente aprofunda e monta o escopo certo para o seu momento.</p>
+      </div>
+
+      <div class="actions">
+        <button class="btn solid" type="button" id="pdf">Baixar diagnóstico em PDF</button>
+        <a class="btn line" id="talk" href="#" target="_blank" rel="noopener">Conversar sobre o resultado</a>
+      </div>
+
+      <div class="cta-box">
+        <h2>Quer transformar o diagnóstico em plano?</h2>
+        <p>Me mande o seu resultado. Eu leio pessoalmente e te mostro por onde começar.</p>
+        <div class="actions" style="margin-top:24px"><a class="btn solid" id="talk2" href="#" target="_blank" rel="noopener">Enviar meu resultado</a></div>
+      </div>`;
+
+    const msg = `Olá, Frigo! Fiz o diagnóstico no seu site.\n\nNome: ${nome}\nNegócio: ${negocio}${segmento ? "\nSegmento: " + segmento : ""}\nNota geral: ${total}/100\n` +
+      scores.map(s => `${s.key}: ${s.p}/100`).join("\n") +
+      `\n\nPrioridades: ${weak.map(w => w.key).join(" e ")}\nFrentes sugeridas: ${path.join(" + ")}`;
+    ["talk", "talk2"].forEach(id => {
+      const a = document.getElementById(id);
+      a.href = contactUrl(msg);
+      if (!WHATSAPP) a.addEventListener("click", () => { try { navigator.clipboard.writeText(msg); } catch (_) {} });
+    });
+    document.getElementById("pdf").addEventListener("click", makePdf);
+    show(steps.length - 1);
+  });
+
+  function esc(t){ return t.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+  // PDF vetorial com jsPDF (carregado só quando o visitante pede)
+  function loadJsPDF(){
+    return new Promise((ok, fail) => {
+      if (window.jspdf) return ok();
+      const s = document.createElement("script"); s.src = "/assets/jspdf.umd.min.js"; s.onload = ok; s.onerror = fail; document.head.appendChild(s);
+    });
+  }
+  async function makePdf(){
+    const btn = document.getElementById("pdf"); const label = btn.textContent;
+    btn.textContent = "Gerando PDF..."; btn.disabled = true;
+    try { await loadJsPDF(); } catch (_) { btn.textContent = "Não foi possível gerar o PDF. Tente de novo."; btn.disabled = false; return; }
+    const { jsPDF } = window.jspdf;
+    const d = new jsPDF({ unit: "mm", format: "a4" });
+    const W = 210, M = 18; let y = 0;
+    const NAVY = [11,30,58], GRAY = [90,97,112], BRASS = [156,122,62], LINE = [226,223,215];
+    const COL = {1:[178,58,42], 2:[156,122,62], 3:[47,107,79]};
+
+    // cabeçalho
+    d.setFillColor(...NAVY); d.rect(0, 0, W, 34, "F");
+    d.setTextColor(255,255,255); d.setFont("times","normal"); d.setFontSize(20); d.text("Frigo Jr", M, 16);
+    d.setFont("helvetica","normal"); d.setFontSize(9); d.setTextColor(212,178,118); d.text("ADVISOR DE NEGÓCIOS", M, 23);
+    d.setTextColor(220,226,236); d.text("Diagnóstico 360° do negócio", W - M, 16, {align:"right"}); d.text(report.date, W - M, 23, {align:"right"});
+
+    y = 50;
+    d.setTextColor(...GRAY); d.setFontSize(10); d.text(`Preparado para ${report.nome}`, M, y);
+    y += 9; d.setTextColor(...NAVY); d.setFont("times","normal"); d.setFontSize(24); d.text(report.negocio, M, y);
+    if (report.segmento) { y += 7; d.setFont("helvetica","normal"); d.setFontSize(10); d.setTextColor(...GRAY); d.text(report.segmento, M, y); }
+
+    // nota geral
+    const lv = level(report.total);
+    y += 14; d.setDrawColor(...LINE); d.line(M, y, W - M, y);
+    y += 16; d.setFont("times","normal"); d.setFontSize(40); d.setTextColor(...NAVY); d.text(String(report.total), M, y);
+    const tw = d.getTextWidth(String(report.total));
+    d.setFont("helvetica","normal"); d.setFontSize(10); d.setTextColor(...GRAY); d.text("de 100", M + tw + 3, y);
+    d.setFontSize(13); d.setTextColor(...COL[lv.c]); d.text(`Nota geral: ${lv.t}`, W - M, y - 2, {align:"right"});
+    y += 10; d.line(M, y, W - M, y);
+
+    // barras por área
+    y += 12; d.setFont("times","normal"); d.setFontSize(16); d.setTextColor(...NAVY); d.text("Visão por área", M, y);
+    y += 8;
+    report.scores.forEach(s => {
+      const l = level(s.p);
+      d.setFont("helvetica","bold"); d.setFontSize(10); d.setTextColor(21,24,30); d.text(s.key, M, y + 3.5);
+      d.setFillColor(...LINE); d.rect(M + 32, y, 92, 4, "F");
+      d.setFillColor(...COL[l.c]); d.rect(M + 32, y, Math.max(s.p, 3) * .92, 4, "F");
+      d.setFont("helvetica","normal"); d.setTextColor(...COL[l.c]); d.text(`${s.p}  ${l.t}`, M + 130, y + 3.5);
+      y += 10;
+    });
+
+    // prioridades, lado a lado
+    const CW = (W - 2 * M - 8) / 2;
+    y += 6; d.setFont("times","normal"); d.setFontSize(16); d.setTextColor(...NAVY); d.text("Onde focar primeiro", M, y);
+    y += 9;
+    let hMax = 0;
+    report.weak.forEach((w, i) => {
+      const x = M + i * (CW + 8);
+      d.setFont("helvetica","bold"); d.setFontSize(11); d.setTextColor(...BRASS); d.text(w.key, x, y);
+      d.setFont("helvetica","normal"); d.setFontSize(9.5); d.setTextColor(60,66,80);
+      const lines = d.splitTextToSize(w.rec, CW); d.text(lines, x, y + 5.5);
+      hMax = Math.max(hMax, 5.5 + lines.length * 4.3);
+    });
+    y += hMax + 6;
+
+    // como posso ajudar, lado a lado
+    d.setFont("times","normal"); d.setFontSize(16); d.setTextColor(...NAVY); d.text("Como eu posso te ajudar", M, y);
+    y += 5;
+    const n = report.path.length, BW = n > 1 ? (W - 2 * M - 6 * (n - 1)) / n : W - 2 * M;
+    d.setFont("helvetica","normal"); d.setFontSize(9.5);
+    const all = report.path.map(f => d.splitTextToSize(FRENTES[f], BW - 10));
+    const BH = 12 + Math.max(...all.map(l => l.length)) * 4.3;
+    report.path.forEach((f, i) => {
+      const x = M + i * (BW + 6);
+      d.setFillColor(...NAVY); d.rect(x, y, BW, BH, "F");
+      d.setFont("times","normal"); d.setFontSize(13); d.setTextColor(212,178,118); d.text(f, x + 5, y + 7.5);
+      d.setFont("helvetica","normal"); d.setFontSize(9.5); d.setTextColor(220,226,236); d.text(all[i], x + 5, y + 13);
+    });
+    y += BH;
+
+    // rodapé
+    if (y + 12 > 266) { d.addPage(); }
+    y = 266;
+    d.setDrawColor(...LINE); d.line(M, y, W - M, y);
+    d.setFont("helvetica","normal"); d.setFontSize(9); d.setTextColor(...GRAY);
+    d.text(d.splitTextToSize("Este diagnóstico é uma leitura inicial a partir das suas respostas. Em uma conversa a gente aprofunda e monta o escopo certo para o seu momento.", W - 2 * M), M, y + 6);
+    d.setTextColor(...NAVY); d.setFont("helvetica","bold"); d.text("frigojr.com.br   |   @frigojr", M, y + 17);
+
+    const slug = report.negocio.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-zA-Z0-9]+/g, "-").replace(/(^-|-$)/g, "").toLowerCase() || "negocio";
+    d.save(`diagnostico-${slug}.pdf`);
+    btn.textContent = label; btn.disabled = false;
+  }
+</script>
+</body>
+</html>

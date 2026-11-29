@@ -234,6 +234,11 @@
   .quote small{display:block;margin-top:24px;color:var(--gray);font-size:1rem}
 
   /* contato */
+  .diag-offer{margin-top:72px;padding:clamp(28px,4vw,44px);background:var(--white);border:1px solid var(--line);border-left:3px solid var(--brass);display:grid;gap:24px;align-items:center}
+  @media (min-width:900px){.diag-offer{grid-template-columns:1fr auto;gap:48px}}
+  .diag-offer h3{font-size:clamp(1.6rem,2.6vw,2.1rem);color:var(--navy)}
+  .diag-offer p{margin:10px 0 0;color:var(--gray);max-width:42em}
+  .diag-offer strong{color:var(--ink)}
   .ask{max-width:860px}
   .ask h2{max-width:20ch;font-size:clamp(2.5rem,5.4vw,4.2rem)}
   .answers{margin-top:44px;display:grid;gap:14px}
@@ -589,6 +594,14 @@
         <div class="actions"><button class="btn solid" type="submit">Enviar mensagem</button></div>
         <p class="note" id="diag-note">Ao enviar, abrimos a conversa com a sua mensagem já escrita.</p>
       </form>
+      </div>
+
+      <div class="diag-offer">
+        <div>
+          <h3>Ainda não sabe do que o seu negócio precisa?</h3>
+          <p>Faça uma <strong>avaliação gratuita de poucos minutos</strong>: 12 perguntas sobre estratégia, marketing, vendas, operação, finanças e pessoas. No final você recebe um <strong>diagnóstico do seu negócio em PDF</strong>, com o que priorizar e como eu posso te ajudar.</p>
+        </div>
+        <a class="btn solid" href="/diagnostico">Fazer meu diagnóstico</a>
       </div>
     </div>
   </section>
