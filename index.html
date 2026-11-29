@@ -270,6 +270,8 @@
   select{width:100%;min-height:52px;padding:0 44px 0 16px;background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%230B1E3A' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 16px center;color:var(--ink);border:1px solid #CFCBC1;border-radius:2px;font:400 1.02rem var(--sans);-webkit-appearance:none;appearance:none}
   select:focus,textarea:focus{border-color:var(--navy);outline:none;box-shadow:0 0 0 3px #0B1E3A1F}
   select:invalid{color:#8A8F99}
+  select option{color:#15181E}
+  .opt-tag{font-weight:400;color:var(--gray)}
   textarea{width:100%;padding:14px 16px;background:var(--white);color:var(--ink);border:1px solid #CFCBC1;border-radius:2px;font:400 1.02rem/1.5 var(--sans);resize:vertical}
   fieldset{border:0;margin:0;padding:0;min-width:0}
   legend{font-weight:500;font-size:.95rem;margin-bottom:10px;padding:0}
@@ -598,11 +600,10 @@
             <select name="faturamento" required>
               <option value="" selected disabled>Selecione</option>
               <option>Até R$ 30 mil</option>
-              <option>De R$ 30 mil a R$ 100 mil</option>
-              <option>De R$ 100 mil a R$ 300 mil</option>
-              <option>De R$ 300 mil a R$ 1 milhão</option>
-              <option>Acima de R$ 1 milhão</option>
-              <option>Prefiro não informar</option>
+              <option>De R$ 30 mil a R$ 50 mil</option>
+              <option>De R$ 50 mil a R$ 70 mil</option>
+              <option>De R$ 70 mil a R$ 100 mil</option>
+              <option>Acima de R$ 100 mil</option>
             </select>
           </label>
         </div>
@@ -610,14 +611,13 @@
           <select name="meta" required>
             <option value="" selected disabled>Selecione</option>
               <option>Até R$ 30 mil</option>
-              <option>De R$ 30 mil a R$ 100 mil</option>
-              <option>De R$ 100 mil a R$ 300 mil</option>
-              <option>De R$ 300 mil a R$ 1 milhão</option>
-              <option>Acima de R$ 1 milhão</option>
-              <option>Prefiro não informar</option>
+              <option>De R$ 30 mil a R$ 50 mil</option>
+              <option>De R$ 50 mil a R$ 70 mil</option>
+              <option>De R$ 70 mil a R$ 100 mil</option>
+              <option>Acima de R$ 100 mil</option>
           </select>
         </label>
-        <label class="f">O que você mais precisa resolver no negócio? <span style="font-weight:400;color:var(--gray)">(opcional)</span>
+        <label class="f"><span>O que você mais precisa resolver no negócio? <span class="opt-tag">(opcional)</span></span>
           <textarea name="resolver" rows="3" placeholder="Conte com as suas palavras"></textarea>
         </label>
 
