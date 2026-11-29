@@ -3,17 +3,318 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Em breve</title>
+<title>Frigo Jr — Consultoria em comunicação, growth e gestão</title>
+<meta name="description" content="Consultoria de Frigo Jr para empresas e profissionais que querem crescer com consistência e previsibilidade. Mais de 20 anos em marketing, growth e negócios.">
+<meta property="og:title" content="Frigo Jr — Estratégia que vira faturamento">
+<meta property="og:description" content="Consultoria em comunicação, growth e gestão. Comece pelo diagnóstico.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://frigojr.com.br">
+<meta name="theme-color" content="#0C1424">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230C1424'/%3E%3Ctext x='32' y='44' font-family='Arial Narrow,Arial,sans-serif' font-weight='700' font-size='30' text-anchor='middle' fill='%23C9A15B'%3EFJ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif;background:#111;color:#f5f5f5;text-align:center}
-  h1{font-size:2rem;margin:0 0 .5rem}
-  p{color:#aaa;margin:0}
+  :root{
+    --ink:#0C1424;
+    --panel:#121D31;
+    --line:#26324A;
+    --bone:#ECE7DD;
+    --muted:#9AA3B5;
+    --brass:#C9A15B;
+    --brass-soft:#C9A15B33;
+    --gutter:clamp(20px,5vw,56px);
+    --rail:clamp(20px,5vw,56px);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--ink);color:var(--bone);
+    font-family:"Barlow",system-ui,sans-serif;font-size:1.0625rem;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:2px}
+
+  /* the route: a brass rail that runs down the page and marks each stop */
+  .page{position:relative;max-width:1120px;margin:0 auto;padding:0 var(--gutter) 0 calc(var(--rail) + 28px)}
+  .page::before{
+    content:"";position:absolute;top:0;bottom:0;left:var(--rail);width:1px;
+    background:linear-gradient(var(--brass) 0, var(--brass) 70%, transparent);opacity:.55;
+  }
+  .stop > h1,.stop > h2{position:relative}
+  .stop > h1::before,.stop > h2::before{
+    content:"";position:absolute;left:calc(-28px - 4px);top:.42em;width:9px;height:9px;border-radius:50%;
+    background:var(--ink);border:1.5px solid var(--brass);
+  }
+
+  header.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+  .mark{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.45rem;letter-spacing:.01em;text-decoration:none}
+  .mark span{color:var(--brass)}
+  .top a.cta-mini{font-weight:600;font-size:.95rem;text-decoration:none;border-bottom:1px solid var(--brass);padding-bottom:2px}
+
+  h1,h2,h3{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0;letter-spacing:-.005em}
+  h1{font-size:clamp(3.4rem,11vw,8.4rem);max-width:11ch;margin-top:clamp(36px,8vh,90px)}
+  h1 .ln{display:block}
+  h2{font-size:clamp(2.2rem,5.5vw,3.6rem);margin-bottom:18px}
+  h3{font-size:1.55rem;font-weight:600;line-height:1.1}
+
+  .hero p.lede{max-width:34em;color:#CFCAC0;font-size:clamp(1.08rem,1.6vw,1.25rem);margin:28px 0 34px}
+  .actions{display:flex;flex-wrap:wrap;gap:14px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;
+    font:600 1rem "Barlow",sans-serif;text-decoration:none;border-radius:4px;cursor:pointer;border:1.5px solid var(--brass);
+  }
+  .btn.primary{background:var(--brass);color:var(--ink)}
+  .btn.primary:hover{background:#D8B36F}
+  .btn.ghost{background:transparent;color:var(--bone)}
+  .btn.ghost:hover{background:var(--brass-soft)}
+
+  dl.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 32px;margin:clamp(56px,9vh,96px) 0 0;padding-top:28px;border-top:1px solid var(--line)}
+  .facts div{min-width:0}
+  .facts dt{font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:clamp(2rem,4.2vw,2.8rem);line-height:1;color:var(--bone);white-space:nowrap}
+  .facts dd{margin:6px 0 0;color:var(--muted);font-size:.98rem;line-height:1.4;max-width:18em}
+  @media (min-width:860px){dl.facts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+  section{padding:clamp(72px,12vh,128px) 0 0}
+  .intro{color:#CFCAC0;max-width:36em;margin:0 0 36px}
+
+  ul.who{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+  .who li{padding:22px 0;border-bottom:1px solid var(--line);font-size:clamp(1.15rem,2vw,1.4rem);line-height:1.4;max-width:40em}
+
+  ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:34px 48px;counter-reset:s}
+  @media (min-width:760px){ol.steps{grid-template-columns:1fr 1fr}}
+  .steps li{counter-increment:s;display:grid;grid-template-columns:auto 1fr;gap:0 18px}
+  .steps li::before{content:counter(s);font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:2.6rem;line-height:.9;color:var(--brass);grid-row:span 2}
+  .steps p{margin:8px 0 0;color:var(--muted)}
+
+  .career{display:grid;gap:0;border-top:1px solid var(--line)}
+  .role{display:grid;gap:4px 32px;padding:24px 0;border-bottom:1px solid var(--line)}
+  @media (min-width:760px){.role{grid-template-columns:260px 1fr}}
+  .role .where{font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:1.5rem;line-height:1.15}
+  .role .when{display:block;font-family:"Barlow",sans-serif;font-weight:500;font-size:.92rem;color:var(--brass);margin-top:4px}
+  .role p{margin:0;color:#CFCAC0;max-width:38em}
+  .edu{margin:22px 0 0;color:var(--muted);font-size:.98rem;max-width:44em}
+
+  /* diagnostic */
+  .diag{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:clamp(24px,4vw,48px);margin-top:8px}
+  form{display:grid;gap:22px;max-width:720px}
+  .row{display:grid;gap:22px}
+  @media (min-width:700px){.row{grid-template-columns:1fr 1fr}}
+  label.f{display:grid;gap:8px;font-weight:600;font-size:.98rem}
+  input[type=text],input[type=tel]{
+    width:100%;min-height:50px;padding:0 14px;background:var(--ink);color:var(--bone);
+    border:1px solid var(--line);border-radius:4px;font:400 1.02rem "Barlow",sans-serif;
+  }
+  input[type=text]:focus,input[type=tel]:focus{border-color:var(--brass);outline:none;box-shadow:0 0 0 3px var(--brass-soft)}
+  fieldset{border:0;margin:0;padding:0;min-width:0}
+  legend{font-weight:600;font-size:.98rem;margin-bottom:10px;padding:0}
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chips label{position:relative}
+  .chips input{position:absolute;opacity:0;width:1px;height:1px}
+  .chips span{
+    display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:4px;
+    cursor:pointer;font-size:.98rem;color:#CFCAC0;background:var(--ink);
+  }
+  .chips input:checked + span{border-color:var(--brass);color:var(--ink);background:var(--brass);font-weight:600}
+  .chips input:focus-visible + span{outline:2px solid var(--brass);outline-offset:3px}
+  .err{color:#F0A38B;font-size:.95rem;min-height:1.2em;margin:0}
+  .note{color:var(--muted);font-size:.92rem;margin:0}
+
+  footer{margin-top:clamp(72px,12vh,128px);padding:36px 0 48px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;color:var(--muted);font-size:.95rem}
+  footer nav{display:flex;flex-wrap:wrap;gap:22px}
+  footer a{text-decoration:none;color:var(--bone)}
+  footer a:hover{color:var(--brass)}
+
+  /* one orchestrated moment: the headline arrives line by line */
+  @media (prefers-reduced-motion:no-preference){
+    h1 .ln{opacity:0;transform:translateY(.35em);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
+    h1 .ln:nth-child(2){animation-delay:.12s}
+    h1 .ln:nth-child(3){animation-delay:.24s}
+    @keyframes rise{to{opacity:1;transform:none}}
+  }
 </style>
 </head>
 <body>
-  <div>
-    <h1>Site em construção</h1>
-    <p>Em breve, novidades por aqui.</p>
-  </div>
+<div class="page">
+
+  <header class="top">
+    <a class="mark" href="#">Frigo <span>Jr</span></a>
+    <a class="cta-mini" href="#diagnostico">Fazer diagnóstico</a>
+  </header>
+
+  <main>
+    <div class="hero stop">
+      <h1><span class="ln">Estratégia</span> <span class="ln">que vira</span> <span class="ln">faturamento.</span></h1>
+      <p class="lede">Sou Frigo Jr. Há mais de 20 anos ajudo empresas e profissionais a crescer com comunicação, growth e gestão, com consistência e previsibilidade, sem fórmula pronta.</p>
+      <div class="actions">
+        <a class="btn primary" href="#diagnostico">Fazer meu diagnóstico</a>
+        <a class="btn ghost js-whats" href="https://ig.me/m/frigojr" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+      </div>
+
+      <dl class="facts">
+        <div><dt>20+ anos</dt><dd>em marketing, growth e desenvolvimento de negócios</dd></div>
+        <div><dt>500+</dt><dd>empresas impactadas pelo meu trabalho</dd></div>
+        <div><dt>R$ 10 mi+</dt><dd>em campanhas 360º, digitais e offline</dd></div>
+        <div><dt>Até +65%</dt><dd>de conversão em estratégias full funnel</dd></div>
+      </dl>
+    </div>
+
+    <section class="stop" id="para-quem">
+      <h2>Para quem é</h2>
+      <ul class="who">
+        <li>Empresários que já investem em marketing, mas não veem isso virar venda.</li>
+        <li>Empresas que cresceram no improviso e agora precisam de processo, metas e gestão comercial.</li>
+        <li>Profissionais que querem se especializar e melhorar a própria performance.</li>
+      </ul>
+    </section>
+
+    <section class="stop" id="como-funciona">
+      <h2>Como funciona</h2>
+      <p class="intro">É consultoria, não curso. Cada projeto parte da sua realidade e termina em ações concretas.</p>
+      <ol class="steps">
+        <li><h3>Diagnóstico</h3><p>Entendo o negócio, os números e onde está o gargalo que trava o crescimento.</p></li>
+        <li><h3>Estratégia sob medida</h3><p>Um plano com prioridades claras: o que fazer, em que ordem e por quê.</p></li>
+        <li><h3>Execução acompanhada</h3><p>Coloco em prática junto com você: comunicação, vendas e rotina de gestão.</p></li>
+        <li><h3>Medição e ajuste</h3><p>Indicadores simples para saber o que funciona e corrigir rápido o que não funciona.</p></li>
+      </ol>
+    </section>
+
+    <section class="stop" id="trajetoria">
+      <h2>Trajetória</h2>
+      <p class="intro">Experiência de grandes marcas aplicada à realidade de quem está crescendo.</p>
+      <div class="career">
+        <div class="role">
+          <div class="where">FreeGo<span class="when">Diretor de negócios, de 2014 até hoje</span></div>
+          <p>Estratégias full funnel, rebranding e reposicionamento, lançamentos de produtos e consultoria para C-levels e empreendedores.</p>
+        </div>
+        <div class="role">
+          <div class="where">Volkswagen do Brasil</div>
+          <p>Estratégia de pós-venda e geração de novas receitas, com mídia, comunicação e vendas integradas.</p>
+        </div>
+        <div class="role">
+          <div class="where">Audi do Brasil</div>
+          <p>Estratégia de produto, segmentação de versões e posicionamento de veículos de alto valor, incluindo a linha RS.</p>
+        </div>
+        <div class="role">
+          <div class="where">Hyundai Motor Company</div>
+          <p>Inovação comercial e desenvolvimento de novos produtos e receitas no pós-venda.</p>
+        </div>
+        <div class="role">
+          <div class="where">Centro Universitário Sumaré<span class="when">2010 a 2014</span></div>
+          <p>Reestruturação da comunicação e da presença digital, funis de vendas, expansão e retenção de alunos.</p>
+        </div>
+        <div class="role">
+          <div class="where">Londres<span class="when">Coolhunter</span></div>
+          <p>Atuação internacional em pesquisa de tendências e comportamento de consumo.</p>
+        </div>
+      </div>
+      <p class="edu">Formação: Comunicação e Multimeios pela PUC-SP, pós-graduação em Marketing, Design Thinking e Coolhunting pela ESPM e Marketing pelo London College.</p>
+    </section>
+
+    <section class="stop" id="diagnostico">
+      <h2>Comece pelo diagnóstico</h2>
+      <p class="intro">Responda em um minuto. A mensagem chega direto para mim e eu te respondo pessoalmente.</p>
+      <div class="diag">
+        <form id="diag-form" novalidate>
+          <div class="row">
+            <label class="f">Seu nome<input type="text" name="nome" autocomplete="name" required></label>
+            <label class="f">Seu WhatsApp<input type="tel" name="whats" autocomplete="tel" inputmode="tel" placeholder="(47) 99999-9999" required></label>
+          </div>
+          <div class="row">
+            <label class="f">Cidade<input type="text" name="cidade" autocomplete="address-level2" required></label>
+            <label class="f">Empresa ou área de atuação<input type="text" name="empresa" required></label>
+          </div>
+
+          <fieldset>
+            <legend>Qual o seu maior desafio hoje?</legend>
+            <div class="chips">
+              <label><input type="radio" name="desafio" value="Vender mais"><span>Vender mais</span></label>
+              <label><input type="radio" name="desafio" value="Posicionar a marca"><span>Posicionar a marca</span></label>
+              <label><input type="radio" name="desafio" value="Organizar a gestão"><span>Organizar a gestão</span></label>
+              <label><input type="radio" name="desafio" value="Melhorar minha performance profissional"><span>Minha performance profissional</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Você já investe em marketing?</legend>
+            <div class="chips">
+              <label><input type="radio" name="investe" value="Sim"><span>Sim</span></label>
+              <label><input type="radio" name="investe" value="Às vezes"><span>Às vezes</span></label>
+              <label><input type="radio" name="investe" value="Não"><span>Não</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Você acredita que marketing gera vendas?</legend>
+            <div class="chips">
+              <label><input type="radio" name="acredita" value="Sim"><span>Sim</span></label>
+              <label><input type="radio" name="acredita" value="Tenho dúvidas"><span>Tenho dúvidas</span></label>
+              <label><input type="radio" name="acredita" value="Não"><span>Não</span></label>
+            </div>
+          </fieldset>
+
+          <p class="err" id="diag-err" role="alert"></p>
+          <div class="actions">
+            <button class="btn primary" type="submit">Enviar diagnóstico</button>
+          </div>
+          <p class="note" id="diag-note">Ao enviar, abrimos a conversa com a sua mensagem já escrita.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>Frigo Jr, Barra Velha (SC)</div>
+    <nav>
+      <a href="https://instagram.com/frigojr" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.linkedin.com/in/frigo-jr" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:frigo@freego.com.br">frigo@freego.com.br</a>
+    </nav>
+  </footer>
+</div>
+
+<script>
+  // Número do WhatsApp com DDI e DDD, só dígitos (ex: 5547999999999).
+  // Enquanto estiver vazio, os botões abrem o direct do Instagram @frigojr.
+  const WHATSAPP = "";
+
+  const contactUrl = (text) => WHATSAPP
+    ? "https://wa.me/" + WHATSAPP + (text ? "?text=" + encodeURIComponent(text) : "")
+    : "https://ig.me/m/frigojr";
+
+  document.querySelectorAll(".js-whats").forEach(a => {
+    a.href = contactUrl("Olá, Frigo! Vim pelo seu site e quero conversar sobre consultoria.");
+  });
+
+  const form = document.getElementById("diag-form");
+  const err = document.getElementById("diag-err");
+  const note = document.getElementById("diag-note");
+  if (!WHATSAPP) note.textContent = "Ao enviar, a mensagem é copiada e abrimos o meu direct no Instagram. É só colar e enviar.";
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const d = new FormData(form);
+    const need = [["nome","seu nome"],["whats","seu WhatsApp"],["cidade","sua cidade"],["empresa","sua empresa ou área"],["desafio","seu maior desafio"]];
+    const missing = need.filter(([k]) => !String(d.get(k) || "").trim()).map(([,l]) => l);
+    if (missing.length){ err.textContent = "Falta preencher: " + missing.join(", ") + "."; return; }
+    err.textContent = "";
+
+    const msg =
+      "Olá, Frigo! Quero fazer o diagnóstico.\n\n" +
+      "Nome: " + d.get("nome") + "\n" +
+      "WhatsApp: " + d.get("whats") + "\n" +
+      "Cidade: " + d.get("cidade") + "\n" +
+      "Empresa/área: " + d.get("empresa") + "\n" +
+      "Maior desafio: " + d.get("desafio") + "\n" +
+      "Já investe em marketing: " + (d.get("investe") || "não respondeu") + "\n" +
+      "Acredita que marketing gera vendas: " + (d.get("acredita") || "não respondeu");
+
+    if (!WHATSAPP) {
+      try { await navigator.clipboard.writeText(msg); note.textContent = "Mensagem copiada. Cole no direct que acabou de abrir e envie."; } catch (_) {}
+    }
+    window.open(contactUrl(msg), "_blank", "noopener");
+  });
+</script>
 </body>
 </html>
