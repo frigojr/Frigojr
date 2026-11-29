@@ -157,6 +157,16 @@
   .models p{margin:8px 0 0;color:var(--gray)}
   .models p.fit{margin-top:auto;padding-top:14px;color:var(--ink);font-size:.95rem}
   .models p.fit b{font-weight:600}
+  .paths{margin-top:40px;display:grid;gap:16px}
+  @media (min-width:700px){.paths{grid-template-columns:1fr 1fr;gap:20px}}
+  .path-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;padding:30px 28px;background:var(--white);border:1px solid var(--line);border-top:3px solid var(--navy);cursor:pointer;font:inherit;color:var(--ink);transition:border-color .2s,box-shadow .2s,transform .2s}
+  .path-card:hover{border-color:var(--navy);box-shadow:0 18px 36px -22px #0B1E3A55;transform:translateY(-2px)}
+  .path-card + .path-card{border-top-color:var(--brass)}
+  .path-card small{font-size:.85rem;font-weight:600;color:var(--brass)}
+  .path-card b{font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,3vw,2.1rem);line-height:1.1;color:var(--navy)}
+  .path-card span{color:var(--gray);line-height:1.5}
+  .path-card em{margin-top:auto;font-style:normal;font-weight:600;color:var(--navy);border-bottom:1px solid var(--navy);padding-bottom:2px}
+  .path-card span{margin-bottom:14px}
   .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
   /* resultado */
   .result-head{display:grid;gap:32px;align-items:center}
@@ -202,13 +212,21 @@
 <main class="wrap">
   <section class="step intro" data-step="intro">
     <h1>Diagnóstico 360° do seu negócio <em>em poucos minutos.</em></h1>
-    <p class="lead">Responda perguntas rápidas e de um toque. No final você vê <strong>o que está travando</strong> (ou <strong>o que falta para abrir</strong>, se o negócio ainda é um plano), o que fazer primeiro e como eu posso te ajudar, e <strong>baixa tudo em PDF.</strong></p>
-    <ul class="facts">
-      <li><b>Já tem negócio</b><span>diagnóstico 360°, de estratégia a pessoas</span></li>
-      <li><b>Vai abrir</b><span>prontidão e negócios que combinam com o seu perfil</span></li>
-      <li><b>PDF</b><span>com o seu diagnóstico, em 3 minutos</span></li>
-    </ul>
-    <div class="actions"><button class="btn solid" type="button" data-go="next">Começar o diagnóstico</button></div>
+    <p class="lead">Respostas de um toque, em cerca de 3 minutos. No final você vê o que fazer primeiro, como eu posso te ajudar e <strong>baixa tudo em PDF.</strong> Escolha o seu momento:</p>
+    <div class="paths">
+      <button type="button" class="path-card" data-start="existing">
+        <small>Diagnóstico 360°</small>
+        <b>Já tenho um negócio</b>
+        <span>Descubra o que está travando o crescimento, de estratégia a pessoas.</span>
+        <em>Começar</em>
+      </button>
+      <button type="button" class="path-card" data-start="starter">
+        <small>Prontidão e perfil</small>
+        <b>Quero abrir um negócio</b>
+        <span>Veja o que falta antes de abrir e quais negócios combinam com você.</span>
+        <em>Começar</em>
+      </button>
+    </div>
   </section>
 
   <section class="step" data-step="kind" hidden>
@@ -512,6 +530,10 @@
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const go = (n) => { byName(curName).hidden = true; curName = n; byName(n).hidden = false; window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); };
   const move = (dir) => { const f = FLOW[kind()]; const i = f.indexOf(curName); const n = f[i + dir]; if (n) go(n); };
+  document.querySelectorAll("[data-start]").forEach(b => b.addEventListener("click", () => {
+    document.querySelector(`input[name="kind"][value="${b.dataset.start}"]`).checked = true;
+    go(FLOW[b.dataset.start][2]);
+  }));
   const complete = (st) => [...st.querySelectorAll("fieldset")].every(f => f.querySelector("input:checked"));
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-go]"); if (!b) return;
