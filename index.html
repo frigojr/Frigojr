@@ -60,7 +60,7 @@
 
   /* cabeçalho */
   strong{font-weight:600;color:inherit}
-  header.top{position:sticky;top:0;z-index:30;background:#FAF8F3EB;backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+  header.top{position:sticky;top:0;z-index:30;background:#FAF8F3F7;backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
   header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:74px;gap:24px}
   .brand{display:flex;align-items:baseline;gap:12px;text-decoration:none}
   .brand b{font-family:var(--serif);font-weight:500;font-size:1.6rem;letter-spacing:-.01em;color:var(--navy)}
@@ -278,8 +278,20 @@
   .err{color:#A3392A;font-size:.95rem;min-height:1.2em;margin:0}
   .note{color:var(--gray);font-size:.9rem;margin:0}
 
+  /* botão flutuante */
+  .float-wa{position:fixed;right:clamp(14px,3vw,28px);bottom:clamp(14px,3vw,28px);z-index:40;display:flex;align-items:center;gap:12px;
+    padding:10px 20px 10px 10px;border-radius:999px;background:#1FA855;color:#fff;text-decoration:none;font:600 .98rem var(--sans);
+    box-shadow:0 14px 30px -10px #0B1E3A66,0 2px 6px #0B1E3A26;transition:transform .2s,background .2s}
+  .float-wa:hover{background:#178F47;transform:translateY(-2px)}
+  .float-wa .ic{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+  .float-wa svg{width:22px;height:22px;fill:none;stroke:#1FA855;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .float-wa small{display:block;font-weight:400;font-size:.78rem;opacity:.9;line-height:1.1}
+  .float-wa b{display:block;font-weight:600;line-height:1.2}
+  @media (max-width:560px){.float-wa{padding:8px 16px 8px 8px}.float-wa small{display:none}.float-wa .ic{width:36px;height:36px}}
+  @media (prefers-reduced-motion:no-preference){.float-wa{animation:pop .5s 1.2s both cubic-bezier(.2,.8,.2,1)}@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}}
+  body{padding-bottom:0}
   footer{background:var(--navy);color:#C3CBDA}
-  footer .wrap{padding-top:44px;padding-bottom:48px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;font-size:.95rem}
+  footer .wrap{padding-top:44px;padding-bottom:96px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;font-size:.95rem}
   footer .brand b{color:var(--white)}
   footer nav{display:flex;flex-wrap:wrap;gap:24px}
   footer a{text-decoration:none}
@@ -623,6 +635,11 @@
     </nav>
   </div>
 </footer>
+
+<a class="float-wa js-whats" href="https://ig.me/m/frigojr" target="_blank" rel="noopener" aria-label="Fale comigo no WhatsApp">
+  <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg></span>
+  <span><small>Ficou com dúvida?</small><b>Fale comigo no WhatsApp</b></span>
+</a>
 
 <script>
   // Número do WhatsApp com DDI e DDD, só dígitos (ex: 5547999999999).
