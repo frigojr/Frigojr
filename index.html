@@ -17,7 +17,9 @@
 <style>
   :root{
     --white:#FFFFFF;
-    --paper:#F6F4EF;
+    --bg:#FAF8F3;
+    --paper:#F1EDE4;
+    --red:#B23A2A;
     --navy:#0B1E3A;
     --navy-2:#13294B;
     --ink:#15181E;
@@ -34,7 +36,7 @@
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;background:var(--white);color:var(--ink);font-family:var(--sans);font-size:1.0625rem;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1.0625rem;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
   a{color:inherit}
   :focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:2px}
   .wrap{max-width:var(--wrap);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
@@ -42,6 +44,9 @@
   h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.015em}
   h2{font-size:clamp(2.3rem,4.6vw,3.6rem);line-height:1.06;max-width:17ch;color:var(--navy)}
   h3{font-size:1.75rem;line-height:1.12}
+  .lead strong{color:var(--navy)}
+  .manifesto p strong,.exp .lead strong,.exp p strong{color:#fff}
+  .pillar p strong,.outcome p strong{color:var(--ink)}
   .lead{font-size:clamp(1.1rem,1.5vw,1.25rem);color:var(--gray);max-width:36em;margin:24px 0 0}
   .sec{padding-top:var(--sec);padding-bottom:var(--sec)}
 
@@ -54,7 +59,8 @@
   .actions{display:flex;flex-wrap:wrap;gap:14px}
 
   /* cabeçalho */
-  header.top{position:sticky;top:0;z-index:30;background:#FFFFFFEB;backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+  strong{font-weight:600;color:inherit}
+  header.top{position:sticky;top:0;z-index:30;background:#FAF8F3EB;backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
   header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:74px;gap:24px}
   .brand{display:flex;align-items:baseline;gap:12px;text-decoration:none}
   .brand b{font-family:var(--serif);font-weight:500;font-size:1.6rem;letter-spacing:-.01em;color:var(--navy)}
@@ -70,6 +76,11 @@
   @media (min-width:1000px){.hero{grid-template-columns:1.15fr .85fr;gap:72px}}
   .hero h1{font-size:clamp(2.9rem,6.4vw,5.6rem);line-height:1.02;letter-spacing:-.025em;color:var(--navy)}
   .hero h1 em{font-style:italic;font-weight:300;color:var(--brass);display:block}
+  .hero h1 .x{background-image:linear-gradient(var(--red),var(--red));background-repeat:no-repeat;background-position:0 58%;background-size:100% .06em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  @media (prefers-reduced-motion:no-preference){
+    .hero h1 .x{background-size:0% .06em;animation:strike .7s .5s cubic-bezier(.6,.1,.2,1) forwards}
+    @keyframes strike{to{background-size:100% .06em}}
+  }
   .hero .lead{color:#3D4350;margin:30px 0 38px}
 
   .plan{background:var(--white);border:1px solid var(--line);box-shadow:0 30px 60px -30px #0B1E3A40,0 2px 0 #0B1E3A08;padding:28px 28px 24px}
@@ -163,12 +174,21 @@
   .col{padding:36px clamp(22px,3vw,44px)}
   .col h3{font-size:1.6rem}
   .col ul{list-style:none;margin:24px 0 0;padding:0}
-  .col li{padding:14px 0;border-top:1px solid var(--line);line-height:1.45}
+  .col li{position:relative;padding:16px 0 16px 34px;border-top:1px solid var(--line);line-height:1.45}
+  .col li::before,.col li::after{content:"";position:absolute}
   .col.them{color:var(--gray)}
   .col.them h3{color:var(--gray)}
-  .col.us{background:var(--navy);color:var(--white)}
-  .col.us h3{color:var(--brass-lt)}
+  .col.them h3 strong{color:var(--red);font-weight:500;text-decoration:none}
+  .col.them strong{color:var(--ink);font-weight:500;text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:1.5px}
+  .col.them li::before,.col.them li::after{left:4px;top:calc(16px + .72em);width:14px;height:1.5px;background:var(--red)}
+  .col.them li::before{transform:rotate(45deg)}
+  .col.them li::after{transform:rotate(-45deg)}
+  .col.us{background:var(--navy);color:#DCE2EC}
+  .col.us h3{color:var(--white)}
+  .col.us h3 strong{color:var(--brass-lt);font-weight:500}
+  .col.us strong{color:var(--white)}
   .col.us li{border-top-color:var(--line-navy)}
+  .col.us li::before{left:4px;top:calc(16px + .42em);width:12px;height:6px;border-left:2px solid var(--brass-lt);border-bottom:2px solid var(--brass-lt);transform:rotate(-45deg)}
 
   /* impacto */
   .outcomes{margin-top:56px;display:grid;border-top:1px solid var(--line)}
@@ -183,7 +203,7 @@
   .exp{background:var(--navy);color:var(--white)}
   .exp h2{color:var(--white)}
   .exp .lead{color:#C3CBDA}
-  .exp-grid{margin-top:56px;display:grid;gap:48px}
+  .exp-grid{display:grid;gap:48px}
   @media (min-width:980px){.exp-grid{grid-template-columns:.8fr 1.2fr;gap:80px}}
   .big{display:grid;gap:36px;align-content:start}
   .big b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(4.2rem,8vw,6.4rem);line-height:.9;color:var(--brass-lt)}
@@ -192,15 +212,46 @@
   .wins li{padding:20px 0;border-bottom:1px solid var(--line-navy);font-size:1.08rem}
   .sectors{margin:24px 0 0;color:#8FA0BC;font-size:.98rem}
 
+  .view{margin-top:64px;display:grid;gap:48px;align-items:center}
+  @media (min-width:980px){.view{grid-template-columns:.9fr 1.1fr;gap:80px}}
+  .wheel{display:block;width:100%;max-width:440px;margin:0 auto;height:auto}
+  .wheel .ring{fill:none;stroke:var(--line-navy);stroke-dasharray:2 6}
+  .wheel path{fill:#16305A;stroke:var(--navy);stroke-width:1}
+  .wheel path.ppl{fill:var(--brass-lt)}
+  .wheel text{font-family:var(--sans);font-size:13.5px;font-weight:600;fill:#DCE2EC;text-anchor:middle}
+  .wheel text.ppl{fill:var(--navy)}
+  .wheel text.c1{font-family:var(--serif);font-weight:400;font-size:21px;fill:var(--white)}
+  .view-text{display:grid;gap:36px}
+  .view-text h3{color:var(--white);font-size:2rem}
+  .view-text p{margin:12px 0 0;color:#C3CBDA;font-size:1.1rem;max-width:34em}
+  .people{padding-left:22px;border-left:2px solid var(--brass-lt)}
+  .people h3{color:var(--brass-lt)}
+  .wins strong{color:var(--brass-lt);font-weight:600}
+  .exp-grid{padding-top:64px;margin-top:72px;border-top:1px solid var(--line-navy)}
+
   /* frase */
   .quote p{margin:0;font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(2.4rem,5.6vw,4.6rem);line-height:1.1;letter-spacing:-.02em;color:var(--navy);max-width:18ch}
   .quote small{display:block;margin-top:24px;color:var(--gray);font-size:1rem}
 
   /* contato */
+  .ask{max-width:860px}
+  .ask h2{max-width:20ch;font-size:clamp(2.5rem,5.4vw,4.2rem)}
+  .answers{margin-top:44px;display:grid;gap:14px}
+  @media (min-width:700px){.answers{grid-template-columns:1fr 1fr}}
+  .answer{display:flex;flex-direction:column;gap:6px;text-align:left;padding:26px 28px;border:1px solid #CFCBC1;background:var(--white);color:var(--ink);text-decoration:none;cursor:pointer;font:inherit;border-radius:2px;transition:border-color .2s,background .2s,color .2s}
+  .answer b{font-family:var(--serif);font-weight:500;font-size:1.6rem;line-height:1.1;color:var(--navy)}
+  .answer span{color:var(--gray);font-size:.98rem}
+  .answer:hover{border-color:var(--navy)}
+  .answer.yes{background:var(--navy);border-color:var(--navy)}
+  .answer.yes b{color:var(--white)}
+  .answer.yes span{color:#C3CBDA}
+  .answer.yes:hover{background:var(--navy-2)}
+  .form-step{display:grid;gap:48px}
+  .form-step[hidden]{display:none}
+  @media (min-width:1000px){.form-step{grid-template-columns:.85fr 1.15fr;gap:80px}}
+  @media (prefers-reduced-motion:no-preference){.form-step.show{animation:rise .5s cubic-bezier(.2,.7,.2,1)}@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}}
+
   .contact{background:var(--paper)}
-  .contact-grid{display:grid;gap:48px}
-  @media (min-width:1000px){.contact-grid{grid-template-columns:.85fr 1.15fr;gap:80px}}
-  .contact .side .btn{margin-top:32px}
   form{display:grid;gap:22px;background:var(--white);border:1px solid var(--line);padding:clamp(24px,4vw,44px)}
   .row{display:grid;gap:22px}
   @media (min-width:640px){.row{grid-template-columns:1fr 1fr}}
@@ -244,8 +295,8 @@
 <main>
   <div class="wrap hero">
     <div>
-      <h1>Seu negócio não precisa de mais um curso. <em>Precisa de execução.</em></h1>
-      <p class="lead">Sou advisor de negócios. Penso, organizo e coloco a mão na massa junto com você, ao vivo e dentro da sua realidade, até a estratégia virar resultado.</p>
+      <h1>Seu negócio não precisa de mais <span class="x">um curso.</span> <em>Precisa de execução.</em></h1>
+      <p class="lead">Sou advisor de negócios. <strong>Penso, organizo e coloco a mão na massa</strong> junto com você, ao vivo e dentro da sua realidade, até a estratégia <strong>virar resultado.</strong></p>
       <div class="actions">
         <a class="btn solid" href="#contato">Agendar uma conversa</a>
         <a class="btn line" href="#metodo">Conhecer o método</a>
@@ -290,7 +341,7 @@
         <li class="no"><span>Não é vídeo gravado.</span></li>
         <li class="yes">É mão na massa.</li>
       </ul>
-      <p>Eu entro no seu negócio, entendo seus números, sento com você e sua equipe e trabalho junto até a estratégia sair do papel. Nada de fórmula pronta.</p>
+      <p>Eu <strong>entro no seu negócio</strong>, entendo seus números, sento com você e sua equipe e <strong>trabalho junto até a estratégia sair do papel.</strong> Nada de fórmula pronta.</p>
     </div>
   </div>
 
@@ -298,13 +349,13 @@
     <div class="split">
       <div>
         <h2>O que trava o crescimento</h2>
-        <p class="lead">Quase sempre o problema não é falta de esforço. É falta de direção, de método e de alguém de fora enxergando o todo.</p>
+        <p class="lead">Quase sempre o problema não é falta de esforço. É falta de <strong>direção</strong>, de <strong>método</strong> e de <strong>alguém de fora enxergando o todo.</strong></p>
       </div>
       <ul class="pains">
-        <li>Você trabalha muito, mas o negócio não cresce no ritmo que deveria.</li>
-        <li>Investe em marketing e não sabe o que isso devolve em vendas.</li>
-        <li>Tem ideias demais e não sabe por onde começar.</li>
-        <li>Já fez curso, assistiu aula, leu livro. E nada mudou na prática.</li>
+        <li>Você <strong>trabalha muito</strong>, mas o negócio <strong>não cresce</strong> no ritmo que deveria.</li>
+        <li>Investe em marketing e <strong>não sabe o que isso devolve em vendas.</strong></li>
+        <li>Tem <strong>ideias demais</strong> e não sabe por onde começar.</li>
+        <li>Já fez curso, assistiu aula, leu livro. E <strong>nada mudou na prática.</strong></li>
       </ul>
     </div>
   </section>
@@ -323,7 +374,7 @@
         <li class="pillar">
           <h3>Direção</h3>
           <p class="q">Para onde vamos?</p>
-          <p>Eu te ajudo a pensar o negócio: propósito, público e aonde você quer chegar.</p>
+          <p>Eu te ajudo a <strong>pensar o negócio</strong>: propósito, público e aonde você quer chegar.</p>
           <ul>
             <li>Propósito e posicionamento</li>
             <li>Público e proposta de valor</li>
@@ -335,7 +386,7 @@
         <li class="pillar">
           <h3>Estrutura</h3>
           <p class="q">Como vamos?</p>
-          <p>Eu te mostro como fazer e organizar o negócio para crescer com consistência.</p>
+          <p>Eu te mostro <strong>como fazer e organizar</strong> o negócio para crescer com consistência.</p>
           <ul>
             <li>Plano de ação priorizado</li>
             <li>Processos de vendas e marketing</li>
@@ -347,7 +398,7 @@
         <li class="pillar">
           <h3>Workshop</h3>
           <p class="q">Como fazemos juntos?</p>
-          <p>A gente faz junto: encontros práticos com você e sua equipe, dentro do seu negócio.</p>
+          <p><strong>A gente faz junto</strong>: encontros práticos com você e sua equipe, dentro do seu negócio.</p>
           <ul>
             <li>Sessões práticas ao vivo</li>
             <li>Equipe treinada na própria rotina</li>
@@ -359,7 +410,7 @@
         <li class="pillar">
           <h3>Execução</h3>
           <p class="q">Quem coloca para rodar?</p>
-          <p>Eu faço para você, com acompanhamento de resultado do começo ao fim.</p>
+          <p><strong>Eu faço para você</strong>, com acompanhamento de resultado do começo ao fim.</p>
           <ul>
             <li>Marketing e conteúdo</li>
             <li>Campanhas e funil de vendas</li>
@@ -389,21 +440,21 @@
     <h2>Conteúdo existe em todo lugar. Execução, não.</h2>
     <div class="compare">
       <div class="col them">
-        <h3>Curso ou vídeo gravado</h3>
+        <h3>O que você <strong>não</strong> precisa</h3>
         <ul>
-          <li>Conteúdo igual para todo mundo</li>
-          <li>Você assiste e aplica sozinho</li>
-          <li>Teoria e motivação</li>
-          <li>Acaba quando a aula termina</li>
+          <li>Mais <strong>um curso</strong> igual para todo mundo</li>
+          <li>Mais <strong>vídeo gravado</strong> para assistir sozinho</li>
+          <li>Mais <strong>teoria e motivação</strong> sem aplicação</li>
+          <li>Um <strong>plano bonito</strong> que fica na gaveta</li>
         </ul>
       </div>
       <div class="col us">
-        <h3>Advisor</h3>
+        <h3>O que você <strong>precisa</strong></h3>
         <ul>
-          <li>Solução pensada para o seu negócio</li>
-          <li>Ao vivo, com você e sua equipe</li>
-          <li>Plano, execução e números</li>
-          <li>Continua até o plano virar rotina</li>
+          <li>Uma <strong>solução pensada</strong> para o seu negócio</li>
+          <li>Alguém <strong>ao vivo</strong>, com você e sua equipe</li>
+          <li><strong>Plano, execução e números</strong> acompanhados</li>
+          <li><strong>Acompanhamento</strong> até o plano virar rotina</li>
         </ul>
       </div>
     </div>
@@ -415,30 +466,45 @@
       <div class="outcome">
         <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15"/><path d="M23.5 12.5 20 20l-7.5 3.5L16 16z"/></svg>
         <h3>Clareza</h3>
-        <p>Você sabe para onde está indo e por que cada decisão importa.</p>
+        <p>Você sabe <strong>para onde está indo</strong> e por que cada decisão importa.</p>
       </div>
       <div class="outcome">
         <svg viewBox="0 0 36 36" aria-hidden="true"><rect x="4" y="4" width="11" height="11"/><rect x="21" y="4" width="11" height="11"/><rect x="4" y="21" width="11" height="11"/><rect x="21" y="21" width="11" height="11"/></svg>
         <h3>Organização</h3>
-        <p>Processos, prioridades e rotina que funcionam mesmo quando você não está.</p>
+        <p>Processos, prioridades e rotina que <strong>funcionam mesmo quando você não está.</strong></p>
       </div>
       <div class="outcome">
         <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="12" cy="12" r="5"/><circle cx="25" cy="13" r="4"/><path d="M3 31c1-6 5-9 9-9s8 3 9 9M20 25c1.5-3 3-4 5-4 3.5 0 6.5 3 7 8"/></svg>
         <h3>Equipe autônoma</h3>
-        <p>Pessoas que sabem o que fazer e entregam sem depender de você para tudo.</p>
+        <p>Pessoas que sabem o que fazer e <strong>entregam sem depender de você</strong> para tudo.</p>
       </div>
       <div class="outcome">
         <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 30h28"/><path d="M6 24l7-7 6 5 11-12"/><path d="M24 10h6v6"/></svg>
         <h3>Vendas previsíveis</h3>
-        <p>Marketing e comercial conectados, com números para acompanhar e ajustar.</p>
+        <p>Marketing e comercial <strong>conectados</strong>, com <strong>números</strong> para acompanhar e ajustar.</p>
       </div>
     </div>
   </section>
 
   <section class="exp" id="experiencia">
     <div class="wrap sec">
-      <h2>Experiência de quem já fez</h2>
-      <p class="lead">Mais de 20 anos dentro de empresas de todos os tamanhos, de grandes indústrias a negócios familiares.</p>
+      <h2>Um olhar 360° sobre o seu negócio</h2>
+      <p class="lead">Mais de 20 anos dentro de empresas de todos os tamanhos me ensinaram que <strong>nenhum problema mora sozinho.</strong> Vendas, marketing, operação, finanças e equipe estão sempre conectados.</p>
+
+      <div class="view">
+        <div class="wheel-wrap"><svg class="wheel" viewBox="0 0 400 400" role="img" aria-label="Visão 360 graus do negócio: estratégia, marketing, vendas, operação, finanças e pessoas"><circle cx="200" cy="200" r="182" class="ring"/><path d="M203.9,50.1 A150,150 0 0 1 327.9,121.6 L263.1,161.3 A74,74 0 0 0 201.9,126.0 Z"/><path d="M331.8,128.4 A150,150 0 0 1 331.8,271.6 L265.0,235.3 A74,74 0 0 0 265.0,164.7 Z"/><path d="M327.9,278.4 A150,150 0 0 1 203.9,349.9 L201.9,274.0 A74,74 0 0 0 263.1,238.7 Z"/><path d="M196.1,349.9 A150,150 0 0 1 72.1,278.4 L136.9,238.7 A74,74 0 0 0 198.1,274.0 Z"/><path d="M68.2,271.6 A150,150 0 0 1 68.2,128.4 L135.0,164.7 A74,74 0 0 0 135.0,235.3 Z"/><path class="ppl" d="M72.1,121.6 A150,150 0 0 1 196.1,50.1 L198.1,126.0 A74,74 0 0 0 136.9,161.3 Z"/><text x="256.0" y="108.0">Estratégia</text><text x="312.0" y="205.0">Marketing</text><text x="256.0" y="302.0">Vendas</text><text x="144.0" y="302.0">Operação</text><text x="88.0" y="205.0">Finanças</text><text x="144.0" y="108.0" class="ppl">Pessoas</text><text x="200" y="194" class="c1">Seu</text><text x="200" y="218" class="c1">negócio</text></svg></div>
+        <div class="view-text">
+          <div>
+            <h3>Visão 360°</h3>
+            <p>Eu não olho só para o marketing ou só para as vendas. Olho para <strong>o negócio inteiro</strong>, encontro onde está o gargalo de verdade e <strong>ataco a causa, não o sintoma.</strong></p>
+          </div>
+          <div class="people">
+            <h3>Mais que negócios, pessoas.</h3>
+            <p>Por trás de cada número tem um dono, uma equipe e um cliente. Por isso o meu trabalho cuida <strong>das pessoas tanto quanto dos resultados</strong>: liderança, comunicação e um time que <strong>acredita no plano e faz acontecer.</strong></p>
+          </div>
+        </div>
+      </div>
+
       <div class="exp-grid">
         <div class="big">
           <div><b>20+</b><span>anos em estratégia, marketing, vendas e gestão</span></div>
@@ -446,12 +512,12 @@
         </div>
         <div>
           <ul class="wins">
-            <li>Estratégias de venda que aumentaram a conversão em até 65%</li>
-            <li>Campanhas que somaram mais de R$ 10 milhões em investimento</li>
-            <li>Reposicionamento de marcas que precisavam voltar a crescer</li>
-            <li>Lançamento de produtos e criação de novas fontes de receita</li>
-            <li>Programas de fidelização que fizeram o cliente voltar</li>
-            <li>Expansão de redes, parcerias e equipes comerciais</li>
+            <li>Estratégias de venda que aumentaram a <strong>conversão em até 65%</strong></li>
+            <li>Campanhas que somaram <strong>mais de R$ 10 milhões</strong> em investimento</li>
+            <li><strong>Reposicionamento de marcas</strong> que precisavam voltar a crescer</li>
+            <li>Lançamento de produtos e <strong>novas fontes de receita</strong></li>
+            <li>Programas de <strong>fidelização</strong> que fizeram o cliente voltar</li>
+            <li><strong>Expansão</strong> de redes, parcerias e equipes comerciais</li>
           </ul>
           <p class="sectors">Indústria, varejo, automotivo, imobiliário, educação, alimentação, serviços e tecnologia.</p>
         </div>
@@ -465,13 +531,21 @@
   </section>
 
   <section class="contact" id="contato">
-    <div class="wrap sec contact-grid">
-      <div class="side">
-        <h2>Vamos colocar a mão na massa?</h2>
-        <p class="lead">Conte um pouco sobre o seu negócio. A mensagem chega direto para mim e eu respondo pessoalmente.</p>
-        <a class="btn line js-whats" href="https://ig.me/m/frigojr" target="_blank" rel="noopener">Prefiro chamar no WhatsApp</a>
+    <div class="wrap sec">
+      <div class="ask" id="ask">
+        <h2>Tudo isso faz sentido para o seu negócio?</h2>
+        <p class="lead">Se você se reconheceu em alguma parte desta página, o próximo passo é uma conversa. <strong>Sem compromisso e sem roteiro pronto.</strong></p>
+        <div class="answers">
+          <button class="answer yes" type="button" id="say-yes"><b>Sim, faz sentido</b><span>Quero conversar sobre o meu negócio</span></button>
+          <a class="answer js-whats" href="https://ig.me/m/frigojr" target="_blank" rel="noopener"><b>Quero entender melhor</b><span>Tirar dúvidas direto no WhatsApp</span></a>
+        </div>
       </div>
 
+      <div class="form-step" id="form-step" hidden>
+        <div class="side">
+          <h2>Ótimo. Me conte um pouco sobre o seu negócio.</h2>
+          <p class="lead">Leva um minuto. A mensagem chega direto para mim e <strong>eu respondo pessoalmente.</strong></p>
+        </div>
       <form id="diag-form" novalidate>
         <div class="row">
           <label class="f">Nome<input type="text" name="nome" autocomplete="name" required></label>
@@ -515,6 +589,7 @@
         <div class="actions"><button class="btn solid" type="submit">Enviar mensagem</button></div>
         <p class="note" id="diag-note">Ao enviar, abrimos a conversa com a sua mensagem já escrita.</p>
       </form>
+      </div>
     </div>
   </section>
 </main>
@@ -549,12 +624,20 @@
     new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { man.classList.add("on"); o.disconnect(); } }), {threshold:.4}).observe(man);
   } else { man.classList.add("on"); }
 
+  const ask = document.getElementById("ask");
+  const step = document.getElementById("form-step");
+  const openForm = () => {
+    if (step.hidden) { ask.hidden = true; step.hidden = false; step.classList.add("show"); }
+    document.getElementById("contato").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+    setTimeout(() => document.querySelector('input[name="nome"]').focus({preventScroll:true}), 500);
+  };
+  document.getElementById("say-yes").addEventListener("click", openForm);
+
   document.querySelectorAll(".pick").forEach(b => {
     b.addEventListener("click", () => {
       const r = document.querySelector('input[name="formato"][value="' + b.dataset.pick + '"]');
       if (r) r.checked = true;
-      document.getElementById("contato").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
-      setTimeout(() => document.querySelector('input[name="nome"]').focus({preventScroll:true}), 600);
+      openForm();
     });
   });
 
