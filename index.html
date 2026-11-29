@@ -3,30 +3,33 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Frigo Jr — Advisor de negócios</title>
-<meta name="description" content="Frigo Jr é advisor de negócios: ajuda empresários a pensar, organizar e fazer o negócio crescer. Mais de 20 anos e mais de 200 empresas. Atendimento em todo o Brasil.">
-<meta property="og:title" content="Frigo Jr — Um advisor ao lado do seu negócio">
-<meta property="og:description" content="Pensar, organizar, fazer junto ou fazer por você. Escolha como quer crescer.">
+<title>Frigo Jr — Advisor de negócios. Não é curso, é mão na massa.</title>
+<meta name="description" content="Frigo Jr é advisor de negócios. Não é curso, não é vídeo gravado: é trabalho ao vivo, sob medida, com você e sua equipe. Mais de 20 anos e mais de 200 empresas. Atendimento em todo o Brasil.">
+<meta property="og:title" content="Frigo Jr — Seu negócio não precisa de mais um curso">
+<meta property="og:description" content="Precisa de alguém que pense, organize e coloque a mão na massa junto com você.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://frigojr.com.br">
-<meta name="theme-color" content="#0C1424">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230C1424'/%3E%3Ctext x='32' y='44' font-family='Arial Narrow,Arial,sans-serif' font-weight='700' font-size='30' text-anchor='middle' fill='%23C9A15B'%3EFJ%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#0B1322">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230B1322'/%3E%3Ctext x='32' y='44' font-family='Arial Narrow,Arial,sans-serif' font-weight='700' font-size='30' text-anchor='middle' fill='%23C9A15B'%3EFJ%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#0C1424;
-    --panel:#121D31;
-    --panel-2:#17243C;
-    --line:#26324A;
-    --bone:#ECE7DD;
-    --soft:#CFCAC0;
-    --muted:#9AA3B5;
+    --ink:#0B1322;
+    --ink-2:#111C30;
+    --panel:#142036;
+    --line:#243049;
+    --bone:#EEE9DF;
+    --paper:#F3EEE4;
+    --soft:#CDC8BE;
+    --muted:#98A1B3;
     --brass:#C9A15B;
-    --brass-soft:#C9A15B33;
-    --gutter:clamp(20px,5vw,56px);
-    --rail:clamp(20px,5vw,56px);
+    --brass-hi:#DDB872;
+    --brass-soft:#C9A15B30;
+    --wrap:1180px;
+    --pad:clamp(20px,5vw,56px);
+    --sec:clamp(88px,14vh,150px);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -37,102 +40,135 @@
   }
   a{color:inherit}
   :focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:2px}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
 
-  /* a rota: trilho dourado que liga as seções */
-  .page{position:relative;max-width:1120px;margin:0 auto;padding:0 var(--gutter) 0 calc(var(--rail) + 28px)}
-  .page::before{
-    content:"";position:absolute;top:0;bottom:0;left:var(--rail);width:1px;
-    background:linear-gradient(var(--brass) 0, var(--brass) 75%, transparent);opacity:.55;
-  }
-  .stop > h1,.stop > h2{position:relative}
-  .stop > h1::before,.stop > h2::before{
-    content:"";position:absolute;left:calc(-28px - 4px);top:.42em;width:9px;height:9px;border-radius:50%;
-    background:var(--ink);border:1.5px solid var(--brass);
-  }
+  h1,h2,h3{font-family:"Barlow Condensed",sans-serif;margin:0;letter-spacing:-.01em}
+  h2{font-weight:700;font-size:clamp(2.4rem,6vw,4.2rem);line-height:.96;max-width:16ch}
+  h3{font-weight:700;font-size:1.75rem;line-height:1.04}
+  .intro{color:var(--soft);max-width:34em;margin:22px 0 0;font-size:clamp(1.08rem,1.5vw,1.2rem)}
 
-  header.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
-  .mark{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.45rem;letter-spacing:.01em;text-decoration:none}
+  /* header */
+  header.top{position:sticky;top:0;z-index:20;background:#0B1322E6;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #ffffff0d}
+  header.top .wrap{display:flex;justify-content:space-between;align-items:center;height:68px}
+  .mark{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:1.5rem;text-decoration:none;letter-spacing:.01em}
   .mark span{color:var(--brass)}
-  .top a.cta-mini{font-weight:600;font-size:.95rem;text-decoration:none;border-bottom:1px solid var(--brass);padding-bottom:2px}
-
-  h1,h2,h3{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0;letter-spacing:-.005em}
-  h1{font-size:clamp(3.2rem,10vw,7.6rem);max-width:12ch;margin-top:clamp(36px,8vh,90px)}
-  h1 .ln{display:block}
-  h2{font-size:clamp(2.2rem,5.5vw,3.6rem);margin-bottom:18px;max-width:18ch}
-  h3{font-size:1.7rem;font-weight:600;line-height:1.08}
-
-  .hero p.lede{max-width:32em;color:var(--soft);font-size:clamp(1.12rem,1.7vw,1.3rem);margin:28px 0 34px}
-  .actions{display:flex;flex-wrap:wrap;gap:14px}
   .btn{
-    display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;
-    font:600 1rem "Barlow",sans-serif;text-decoration:none;border-radius:4px;cursor:pointer;border:1.5px solid var(--brass);
+    display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;
+    font:700 1rem "Barlow",sans-serif;text-decoration:none;border-radius:999px;cursor:pointer;border:1.5px solid var(--brass);
+    transition:background .2s,color .2s;
   }
+  .btn.sm{min-height:42px;padding:0 20px;font-size:.95rem}
   .btn.primary{background:var(--brass);color:var(--ink)}
-  .btn.primary:hover{background:#D8B36F}
+  .btn.primary:hover{background:var(--brass-hi);border-color:var(--brass-hi)}
   .btn.ghost{background:transparent;color:var(--bone)}
   .btn.ghost:hover{background:var(--brass-soft)}
+  .actions{display:flex;flex-wrap:wrap;gap:14px}
 
-  section{padding:clamp(80px,13vh,136px) 0 0}
-  .intro{color:var(--soft);max-width:34em;margin:0 0 36px;font-size:1.12rem}
+  /* hero */
+  .hero{padding-top:clamp(64px,12vh,140px);padding-bottom:clamp(72px,12vh,130px)}
+  .hero h1{font-weight:800;font-size:clamp(3.3rem,10.5vw,8.6rem);line-height:.9;max-width:11.5ch}
+  .hero h1 .dim{color:var(--muted)}
+  .hero .lede{max-width:30em;color:var(--soft);font-size:clamp(1.15rem,1.9vw,1.4rem);line-height:1.5;margin:34px 0 40px}
+  .hero .lede strong{color:var(--bone);font-weight:600}
+  .proof{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:56px;padding-top:26px;border-top:1px solid var(--line);color:var(--muted)}
+  .proof b{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.9rem;color:var(--bone);margin-right:8px;vertical-align:-2px}
+
+  /* manifesto: a faixa clara */
+  .manifesto{background:var(--paper);color:var(--ink);padding:clamp(80px,13vh,140px) 0}
+  .manifesto ul{list-style:none;margin:0;padding:0}
+  .manifesto li{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:clamp(3rem,10vw,7.8rem);line-height:.98;letter-spacing:-.015em}
+  .manifesto li.no{color:#8C8679}
+  .manifesto li.no span{
+    background-image:linear-gradient(#B5482F,#B5482F);background-repeat:no-repeat;background-position:0 58%;
+    background-size:100% .085em;-webkit-box-decoration-break:clone;box-decoration-break:clone;
+  }
+  .manifesto li.yes{color:var(--ink);margin-top:.12em}
+  .manifesto li.yes span{-webkit-box-decoration-break:clone;box-decoration-break:clone;background:linear-gradient(transparent 62%, #C9A15B99 62%, #C9A15B99 92%, transparent 92%)}
+  .manifesto p{max-width:34em;font-size:clamp(1.12rem,1.7vw,1.3rem);line-height:1.5;margin:44px 0 0;color:#3A4150}
+  @media (prefers-reduced-motion:no-preference){
+    .js .manifesto li.no span{background-size:0% .085em;transition:background-size .7s cubic-bezier(.6,.1,.2,1)}
+    .js .manifesto li.no:nth-child(2) span{transition-delay:.45s}
+    .js .manifesto li.yes{opacity:0;transform:translateY(.25em);transition:opacity .6s .95s,transform .6s .95s}
+    .js .manifesto.on li.no span{background-size:100% .085em}
+    .js .manifesto.on li.yes{opacity:1;transform:none}
+  }
+
+  section.block{padding:var(--sec) 0 0}
 
   /* dores */
-  ul.pains{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-  .pains li{padding:22px 0;border-bottom:1px solid var(--line);font-size:clamp(1.2rem,2.2vw,1.5rem);line-height:1.35;max-width:32em}
-  .pains + p{margin:28px 0 0;font-size:1.15rem;color:var(--soft);max-width:34em}
+  .pains{list-style:none;margin:44px 0 0;padding:0;display:grid;gap:14px}
+  @media (min-width:800px){.pains{grid-template-columns:1fr 1fr}}
+  .pains li{background:var(--ink-2);border:1px solid var(--line);border-radius:14px;padding:26px 26px;font-size:clamp(1.15rem,1.9vw,1.35rem);line-height:1.35}
 
-  /* os 4 pilares: uma escada de envolvimento */
-  .ladder{list-style:none;margin:0;padding:0;display:grid;gap:16px}
-  @media (min-width:900px){
+  /* contraste */
+  .versus{margin-top:48px;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  .vrow{display:grid;grid-template-columns:1fr 1fr}
+  .vrow > div{padding:20px 24px;border-top:1px solid var(--line)}
+  .vrow > div + div{border-left:1px solid var(--line);background:#C9A15B0F;color:var(--bone);font-weight:500}
+  .vrow > div:first-child{color:var(--muted)}
+  .vrow.vhead > div{border-top:0;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.5rem;color:var(--bone)!important}
+  .vrow.vhead > div + div{color:var(--brass)!important;background:#C9A15B0F}
+  @media (max-width:560px){.vrow > div{padding:16px 16px;font-size:.98rem}}
+
+  /* pilares */
+  .ladder{list-style:none;margin:48px 0 0;padding:0;display:grid;gap:16px;counter-reset:p}
+  @media (min-width:960px){
     .ladder{grid-template-columns:repeat(4,1fr);align-items:end}
-    .ladder li:nth-child(1){min-height:400px}
-    .ladder li:nth-child(2){min-height:440px}
-    .ladder li:nth-child(3){min-height:480px}
-    .ladder li:nth-child(4){min-height:520px}
+    .ladder li:nth-child(1){min-height:470px}
+    .ladder li:nth-child(2){min-height:510px}
+    .ladder li:nth-child(3){min-height:550px}
+    .ladder li:nth-child(4){min-height:590px}
   }
-  .pillar{
-    display:flex;flex-direction:column;gap:12px;padding:26px 22px;border:1px solid var(--line);border-radius:6px;
-    background:var(--panel);
-  }
-  .ladder li:nth-child(3){background:var(--panel-2)}
-  .ladder li:nth-child(4){background:var(--panel-2);border-color:#3A4561}
-  .pillar .step{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.92rem;font-weight:500}
-  .bars{display:inline-flex;gap:3px;align-items:flex-end}
-  .bars i{display:block;width:6px;border-radius:1px;background:var(--line)}
-  .bars i:nth-child(1){height:8px}.bars i:nth-child(2){height:12px}.bars i:nth-child(3){height:16px}.bars i:nth-child(4){height:20px}
-  .bars i.on{background:var(--brass)}
-  .pillar .name{font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:1.05rem;color:var(--brass);margin:0}
+  .pillar{counter-increment:p;display:flex;flex-direction:column;gap:12px;padding:28px 24px;border:1px solid var(--line);border-radius:18px;background:var(--ink-2)}
+  .ladder li:nth-child(3){background:var(--panel)}
+  .ladder li:nth-child(4){background:var(--brass);color:var(--ink);border-color:var(--brass)}
+  .pillar::before{content:counter(p);font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:4.2rem;line-height:.8;color:var(--brass)}
+  .ladder li:nth-child(4)::before{color:var(--ink)}
+  .pillar .name{font-weight:700;font-size:.95rem;color:var(--brass);margin:6px 0 0}
+  .ladder li:nth-child(4) .name{color:var(--ink)}
   .pillar p{margin:0;color:var(--soft)}
-  .pillar .when{color:var(--muted);font-size:.98rem;margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
-  .pillar .pick{
-    align-self:flex-start;margin-top:6px;background:none;border:0;padding:6px 0;color:var(--bone);font:600 .98rem "Barlow",sans-serif;
-    border-bottom:1px solid var(--brass);cursor:pointer;
-  }
-  .pillar .pick:hover{color:var(--brass)}
+  .ladder li:nth-child(4) p{color:#1E2636}
+  .pillar .when{color:var(--muted);font-size:.97rem;margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
+  .ladder li:nth-child(4) .when{color:#2B3343;border-top-color:#0B132233}
+  .pillar .pick{align-self:flex-start;margin-top:4px}
+  .ladder li:nth-child(4) .pick{background:var(--ink);color:var(--bone);border-color:var(--ink)}
+  .ladder li:nth-child(4) .pick:hover{background:#1B2740}
 
-  .combos{margin-top:44px;display:grid;gap:0;border-top:1px solid var(--line)}
-  .combos div{display:grid;gap:4px 32px;padding:20px 0;border-bottom:1px solid var(--line)}
-  @media (min-width:760px){.combos div{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-  .combos strong{font-weight:500;font-size:1.12rem}
-  .combos span{color:var(--soft)}
+  .combos{margin-top:40px;display:grid;gap:12px}
+  @media (min-width:800px){.combos{grid-template-columns:repeat(4,1fr)}}
+  .combos div{padding:20px 20px;border-radius:14px;border:1px dashed #3A4561}
+  .combos strong{display:block;font-weight:600;line-height:1.35}
+  .combos span{display:block;margin-top:8px;color:var(--brass);font-weight:600}
+
+  /* frase de efeito */
+  .quote{padding:var(--sec) 0 0}
+  .quote p{margin:0;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:clamp(2.6rem,7.5vw,6rem);line-height:.98;max-width:14ch;letter-spacing:-.01em}
+  .quote p span{color:var(--brass)}
 
   /* experiência */
-  dl.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 32px;margin:0 0 40px}
-  .facts dt{font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:clamp(2.4rem,5vw,3.4rem);line-height:1;white-space:nowrap}
-  .facts dd{margin:6px 0 0;color:var(--muted);line-height:1.4;max-width:18em}
-  ul.done{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
-  @media (min-width:760px){ul.done{grid-template-columns:1fr 1fr;column-gap:48px}}
-  .done li{padding:18px 0;border-bottom:1px solid var(--line);color:var(--soft)}
-  .sectors{margin:24px 0 0;color:var(--muted);max-width:44em}
+  .exp{display:grid;gap:40px;margin-top:48px}
+  @media (min-width:900px){.exp{grid-template-columns:320px 1fr;gap:64px}}
+  .stats{display:grid;gap:28px;align-content:start}
+  .stats div b{display:block;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:clamp(3.6rem,7vw,5.2rem);line-height:.9;color:var(--brass)}
+  .stats div span{color:var(--soft)}
+  ul.done{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+  .done li{padding:18px 0;border-bottom:1px solid var(--line);font-size:1.1rem;display:grid;grid-template-columns:22px 1fr;gap:12px}
+  .done li::before{content:"";width:10px;height:10px;margin-top:.55em;border-radius:50%;background:var(--brass)}
+  .sectors{margin:22px 0 0;color:var(--muted)}
 
-  /* diagnóstico */
-  .diag{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:clamp(24px,4vw,48px)}
-  form{display:grid;gap:22px;max-width:720px}
+  /* contato */
+  .contact{margin-top:var(--sec);background:var(--ink-2);border-top:1px solid var(--line);padding:var(--sec) 0}
+  .contact-grid{display:grid;gap:44px}
+  @media (min-width:960px){.contact-grid{grid-template-columns:.9fr 1.1fr;gap:72px}}
+  .contact .side p{color:var(--soft)}
+  .contact .side .btn{margin-top:20px}
+  form{display:grid;gap:22px;background:var(--ink);border:1px solid var(--line);border-radius:18px;padding:clamp(22px,4vw,40px)}
   .row{display:grid;gap:22px}
-  @media (min-width:700px){.row{grid-template-columns:1fr 1fr}}
+  @media (min-width:640px){.row{grid-template-columns:1fr 1fr}}
   label.f{display:grid;gap:8px;font-weight:600;font-size:.98rem}
   input[type=text],input[type=tel]{
-    width:100%;min-height:50px;padding:0 14px;background:var(--ink);color:var(--bone);
-    border:1px solid var(--line);border-radius:4px;font:400 1.02rem "Barlow",sans-serif;
+    width:100%;min-height:52px;padding:0 16px;background:var(--ink-2);color:var(--bone);
+    border:1px solid var(--line);border-radius:12px;font:400 1.02rem "Barlow",sans-serif;
   }
   input[type=text]:focus,input[type=tel]:focus{border-color:var(--brass);outline:none;box-shadow:0 0 0 3px var(--brass-soft)}
   fieldset{border:0;margin:0;padding:0;min-width:0}
@@ -140,184 +176,222 @@
   .chips{display:flex;flex-wrap:wrap;gap:10px}
   .chips label{position:relative}
   .chips input{position:absolute;opacity:0;width:1px;height:1px}
-  .chips span{
-    display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:4px;
-    cursor:pointer;font-size:.98rem;color:var(--soft);background:var(--ink);
-  }
-  .chips input:checked + span{border-color:var(--brass);color:var(--ink);background:var(--brass);font-weight:600}
+  .chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;cursor:pointer;font-size:.98rem;color:var(--soft);background:var(--ink-2)}
+  .chips input:checked + span{border-color:var(--brass);color:var(--ink);background:var(--brass);font-weight:700}
   .chips input:focus-visible + span{outline:2px solid var(--brass);outline-offset:3px}
   .err{color:#F0A38B;font-size:.95rem;min-height:1.2em;margin:0}
   .note{color:var(--muted);font-size:.92rem;margin:0}
 
-  footer{margin-top:clamp(80px,13vh,136px);padding:36px 0 48px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;color:var(--muted);font-size:.95rem}
+  footer{border-top:1px solid var(--line)}
+  footer .wrap{padding-top:32px;padding-bottom:44px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;color:var(--muted);font-size:.95rem}
   footer nav{display:flex;flex-wrap:wrap;gap:22px}
   footer a{text-decoration:none;color:var(--bone)}
   footer a:hover{color:var(--brass)}
-
-  @media (prefers-reduced-motion:no-preference){
-    h1 .ln{opacity:0;transform:translateY(.35em);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
-    h1 .ln:nth-child(2){animation-delay:.12s}
-    h1 .ln:nth-child(3){animation-delay:.24s}
-    @keyframes rise{to{opacity:1;transform:none}}
-  }
 </style>
 </head>
 <body>
-<div class="page">
+<script>document.documentElement.classList.add("js")</script>
 
-  <header class="top">
+<header class="top">
+  <div class="wrap">
     <a class="mark" href="#">Frigo <span>Jr</span></a>
-    <a class="cta-mini" href="#diagnostico">Conversar comigo</a>
-  </header>
+    <a class="btn primary sm" href="#contato">Quero conversar</a>
+  </div>
+</header>
 
-  <main>
-    <div class="hero stop">
-      <h1><span class="ln">Um advisor</span> <span class="ln">ao lado do</span> <span class="ln">seu negócio.</span></h1>
-      <p class="lede">Eu ajudo empresários a pensar o negócio, organizar o crescimento e colocar em prática. Você escolhe até onde quer que eu vá junto.</p>
-      <div class="actions">
-        <a class="btn primary" href="#formas">Ver como posso ajudar</a>
-        <a class="btn ghost js-whats" href="https://ig.me/m/frigojr" target="_blank" rel="noopener">Chamar no WhatsApp</a>
-      </div>
+<main>
+  <div class="wrap hero">
+    <h1>Seu negócio não precisa de <span class="dim">mais um curso.</span></h1>
+    <p class="lede">Precisa de alguém que pense, organize e <strong>coloque a mão na massa junto com você.</strong> Eu sou advisor de negócios e trabalho dentro da sua realidade, ao vivo, até o plano virar resultado.</p>
+    <div class="actions">
+      <a class="btn primary" href="#formas">Ver como posso ajudar</a>
+      <a class="btn ghost js-whats" href="https://ig.me/m/frigojr" target="_blank" rel="noopener">Chamar no WhatsApp</a>
     </div>
+    <div class="proof">
+      <div><b>20+</b>anos de estratégia e negócios</div>
+      <div><b>200+</b>empresas atendidas</div>
+      <div><b>BR</b>atendimento em todo o Brasil</div>
+    </div>
+  </div>
 
-    <section class="stop" id="dores">
+  <div class="manifesto" id="manifesto">
+    <div class="wrap">
+      <ul>
+        <li class="no"><span>Não é curso.</span></li>
+        <li class="no"><span>Não é vídeo gravado.</span></li>
+        <li class="yes"><span>É mão na massa.</span></li>
+      </ul>
+      <p>Eu entro no seu negócio, entendo seus números, sento com você e sua equipe e trabalho junto até a estratégia sair do papel. Nada de fórmula pronta.</p>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="wrap">
       <h2>Você se reconhece?</h2>
       <ul class="pains">
         <li>Trabalha muito, mas o negócio não cresce no ritmo que deveria.</li>
         <li>Investe em marketing e não sabe o que isso devolve em vendas.</li>
         <li>Tem ideias demais e não sabe por onde começar.</li>
-        <li>Sente que está sozinho para tomar as decisões importantes.</li>
+        <li>Já fez curso, assistiu aula, leu livro. E nada mudou na prática.</li>
       </ul>
-      <p>É para isso que existe um advisor: alguém de fora, com experiência, que enxerga o negócio inteiro e caminha com você.</p>
-    </section>
+    </div>
+  </section>
 
-    <section class="stop" id="formas">
+  <section class="block">
+    <div class="wrap">
+      <h2>Conteúdo você encontra em qualquer lugar. Execução, não.</h2>
+      <div class="versus" role="table" aria-label="Comparação entre curso e advisor">
+        <div class="vrow vhead" role="row"><div role="columnheader">Curso ou vídeo gravado</div><div role="columnheader">Advisor</div></div>
+        <div class="vrow" role="row"><div role="cell">Conteúdo igual para todo mundo</div><div role="cell">Solução pensada para o seu negócio</div></div>
+        <div class="vrow" role="row"><div role="cell">Você assiste e aplica sozinho</div><div role="cell">Ao vivo, com você e sua equipe</div></div>
+        <div class="vrow" role="row"><div role="cell">Teoria e motivação</div><div role="cell">Plano, execução e números</div></div>
+        <div class="vrow" role="row"><div role="cell">Acaba quando a aula termina</div><div role="cell">Continua até o plano virar rotina</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="formas">
+    <div class="wrap">
       <h2>Quatro formas de trabalharmos juntos</h2>
-      <p class="intro">Cada uma resolve uma etapa do crescimento. Você pode contratar só uma ou combinar as que fizerem sentido, porque elas se completam.</p>
+      <p class="intro">Cada uma resolve uma etapa do crescimento. Contrate só uma ou combine as que fizerem sentido: elas se completam.</p>
 
       <ol class="ladder">
         <li class="pillar">
-          <div class="step"><span class="bars" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span>Etapa 1 de 4</div>
           <p class="name">Direção</p>
           <h3>Eu te ajudo a pensar o negócio</h3>
-          <p>Qual é o propósito do seu negócio, para quem ele existe e onde você quer chegar. Saímos com clareza para decidir.</p>
-          <p class="when">Para quem está começando, recomeçando ou sente que perdeu o rumo.</p>
-          <button class="pick" type="button" data-pick="Direção: pensar o negócio">Quero começar por aqui</button>
+          <p>Propósito, público e aonde você quer chegar. Você sai com clareza para decidir.</p>
+          <p class="when">Para quem está começando, recomeçando ou perdeu o rumo.</p>
+          <button class="btn ghost sm pick" type="button" data-pick="Direção: pensar o negócio">Começar por aqui</button>
         </li>
         <li class="pillar">
-          <div class="step"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i></span>Etapa 2 de 4</div>
           <p class="name">Estrutura</p>
           <h3>Eu te mostro como fazer e organizar</h3>
-          <p>Um plano claro: prioridades, processos, vendas, marketing, metas e os números que você precisa acompanhar.</p>
-          <p class="when">Para quem sabe aonde quer ir, mas não sabe como organizar o caminho.</p>
-          <button class="pick" type="button" data-pick="Estrutura: organizar o negócio">Quero começar por aqui</button>
+          <p>Prioridades, processos, vendas, marketing, metas e os números que você precisa acompanhar.</p>
+          <p class="when">Para quem sabe aonde quer ir, mas não sabe organizar o caminho.</p>
+          <button class="btn ghost sm pick" type="button" data-pick="Estrutura: organizar o negócio">Começar por aqui</button>
         </li>
         <li class="pillar">
-          <div class="step"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Etapa 3 de 4</div>
           <p class="name">Workshop</p>
           <h3>A gente faz junto</h3>
-          <p>Encontros práticos com você e sua equipe para tirar o plano do papel. Vocês aprendem fazendo, e o conhecimento fica na empresa.</p>
+          <p>Encontros práticos com você e sua equipe. Vocês aprendem fazendo, e o conhecimento fica na empresa.</p>
           <p class="when">Para quem tem equipe e quer que ela ganhe autonomia.</p>
-          <button class="pick" type="button" data-pick="Workshop: fazer junto">Quero começar por aqui</button>
+          <button class="btn ghost sm pick" type="button" data-pick="Workshop: fazer junto">Começar por aqui</button>
         </li>
         <li class="pillar">
-          <div class="step"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>Etapa 4 de 4</div>
           <p class="name">Execução</p>
           <h3>Eu faço para você</h3>
           <p>Eu assumo a execução: marketing, conteúdo, campanhas e rotina comercial, com acompanhamento de resultado.</p>
           <p class="when">Para quem precisa de resultado e não tem tempo ou equipe para executar.</p>
-          <button class="pick" type="button" data-pick="Execução: fazer por você">Quero começar por aqui</button>
+          <button class="btn sm pick" type="button" data-pick="Execução: fazer por você">Começar por aqui</button>
         </li>
       </ol>
 
       <div class="combos">
-        <div><strong>Precisa de clareza antes de investir?</strong><span>Comece pela Direção.</span></div>
-        <div><strong>Já sabe o que quer, mas falta método?</strong><span>Estrutura e Workshop.</span></div>
-        <div><strong>Quer crescer sem parar a operação?</strong><span>Estrutura e Execução.</span></div>
-        <div><strong>Quer o caminho completo?</strong><span>As quatro, uma depois da outra.</span></div>
+        <div><strong>Precisa de clareza antes de investir?</strong><span>Direção</span></div>
+        <div><strong>Já sabe o que quer, mas falta método?</strong><span>Estrutura + Workshop</span></div>
+        <div><strong>Quer crescer sem parar a operação?</strong><span>Estrutura + Execução</span></div>
+        <div><strong>Quer o caminho completo?</strong><span>As quatro, em sequência</span></div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="stop" id="experiencia">
+  <div class="quote">
+    <div class="wrap">
+      <p>Plano bom é plano que <span>sai do papel.</span></p>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="wrap">
       <h2>Experiência de quem já fez</h2>
       <p class="intro">Mais de 20 anos dentro de empresas de todos os tamanhos, de grandes indústrias a negócios familiares.</p>
-      <dl class="facts">
-        <div><dt>20+ anos</dt><dd>em estratégia, marketing, vendas e gestão</dd></div>
-        <div><dt>200+</dt><dd>empresas atendidas em todo o Brasil</dd></div>
-      </dl>
-      <ul class="done">
-        <li>Estratégias de venda que aumentaram a conversão em até 65%.</li>
-        <li>Campanhas que somaram mais de R$ 10 milhões em investimento.</li>
-        <li>Reposicionamento de marcas que precisavam voltar a crescer.</li>
-        <li>Lançamento de produtos e criação de novas fontes de receita.</li>
-        <li>Programas de fidelização que fizeram o cliente voltar.</li>
-        <li>Expansão de redes, parcerias e equipes comerciais.</li>
-      </ul>
-      <p class="sectors">Setores: indústria, varejo, automotivo, imobiliário, educação, alimentação, serviços e tecnologia.</p>
-    </section>
-
-    <section class="stop" id="diagnostico">
-      <h2>Vamos conversar sobre o seu negócio</h2>
-      <p class="intro">Responda em um minuto. A mensagem chega direto para mim e eu te respondo pessoalmente.</p>
-      <div class="diag">
-        <form id="diag-form" novalidate>
-          <div class="row">
-            <label class="f">Seu nome<input type="text" name="nome" autocomplete="name" required></label>
-            <label class="f">Seu WhatsApp<input type="tel" name="whats" autocomplete="tel" inputmode="tel" placeholder="(00) 00000-0000" required></label>
-          </div>
-          <div class="row">
-            <label class="f">Cidade e estado<input type="text" name="cidade" autocomplete="address-level2" required></label>
-            <label class="f">Seu negócio ou área de atuação<input type="text" name="empresa" required></label>
-          </div>
-
-          <fieldset>
-            <legend>Qual forma de trabalho mais te interessa?</legend>
-            <div class="chips" id="formato">
-              <label><input type="radio" name="formato" value="Direção: pensar o negócio"><span>Direção</span></label>
-              <label><input type="radio" name="formato" value="Estrutura: organizar o negócio"><span>Estrutura</span></label>
-              <label><input type="radio" name="formato" value="Workshop: fazer junto"><span>Workshop</span></label>
-              <label><input type="radio" name="formato" value="Execução: fazer por você"><span>Execução</span></label>
-              <label><input type="radio" name="formato" value="Ainda não sei"><span>Ainda não sei</span></label>
-            </div>
-          </fieldset>
-
-          <fieldset>
-            <legend>Você já investe em marketing?</legend>
-            <div class="chips">
-              <label><input type="radio" name="investe" value="Sim"><span>Sim</span></label>
-              <label><input type="radio" name="investe" value="Às vezes"><span>Às vezes</span></label>
-              <label><input type="radio" name="investe" value="Não"><span>Não</span></label>
-            </div>
-          </fieldset>
-
-          <fieldset>
-            <legend>Você acredita que marketing gera vendas?</legend>
-            <div class="chips">
-              <label><input type="radio" name="acredita" value="Sim"><span>Sim</span></label>
-              <label><input type="radio" name="acredita" value="Tenho dúvidas"><span>Tenho dúvidas</span></label>
-              <label><input type="radio" name="acredita" value="Não"><span>Não</span></label>
-            </div>
-          </fieldset>
-
-          <p class="err" id="diag-err" role="alert"></p>
-          <div class="actions">
-            <button class="btn primary" type="submit">Enviar mensagem</button>
-          </div>
-          <p class="note" id="diag-note">Ao enviar, abrimos a conversa com a sua mensagem já escrita.</p>
-        </form>
+      <div class="exp">
+        <div class="stats">
+          <div><b>20+</b><span>anos em estratégia, marketing, vendas e gestão</span></div>
+          <div><b>200+</b><span>empresas atendidas em todo o Brasil</span></div>
+        </div>
+        <div>
+          <ul class="done">
+            <li>Estratégias de venda que aumentaram a conversão em até 65%.</li>
+            <li>Campanhas que somaram mais de R$ 10 milhões em investimento.</li>
+            <li>Reposicionamento de marcas que precisavam voltar a crescer.</li>
+            <li>Lançamento de produtos e criação de novas fontes de receita.</li>
+            <li>Programas de fidelização que fizeram o cliente voltar.</li>
+            <li>Expansão de redes, parcerias e equipes comerciais.</li>
+          </ul>
+          <p class="sectors">Indústria, varejo, automotivo, imobiliário, educação, alimentação, serviços e tecnologia.</p>
+        </div>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
 
-  <footer>
+  <div class="contact" id="contato">
+    <div class="wrap contact-grid">
+      <div class="side">
+        <h2>Vamos colocar a mão na massa?</h2>
+        <p class="intro">Responda em um minuto. A mensagem chega direto para mim e eu te respondo pessoalmente.</p>
+        <a class="btn ghost js-whats" href="https://ig.me/m/frigojr" target="_blank" rel="noopener">Prefiro chamar no WhatsApp</a>
+      </div>
+
+      <form id="diag-form" novalidate>
+        <div class="row">
+          <label class="f">Seu nome<input type="text" name="nome" autocomplete="name" required></label>
+          <label class="f">Seu WhatsApp<input type="tel" name="whats" autocomplete="tel" inputmode="tel" placeholder="(00) 00000-0000" required></label>
+        </div>
+        <div class="row">
+          <label class="f">Cidade e estado<input type="text" name="cidade" autocomplete="address-level2" required></label>
+          <label class="f">Seu negócio ou área<input type="text" name="empresa" required></label>
+        </div>
+
+        <fieldset>
+          <legend>Qual forma de trabalho mais te interessa?</legend>
+          <div class="chips">
+            <label><input type="radio" name="formato" value="Direção: pensar o negócio"><span>Direção</span></label>
+            <label><input type="radio" name="formato" value="Estrutura: organizar o negócio"><span>Estrutura</span></label>
+            <label><input type="radio" name="formato" value="Workshop: fazer junto"><span>Workshop</span></label>
+            <label><input type="radio" name="formato" value="Execução: fazer por você"><span>Execução</span></label>
+            <label><input type="radio" name="formato" value="Ainda não sei"><span>Ainda não sei</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Você já investe em marketing?</legend>
+          <div class="chips">
+            <label><input type="radio" name="investe" value="Sim"><span>Sim</span></label>
+            <label><input type="radio" name="investe" value="Às vezes"><span>Às vezes</span></label>
+            <label><input type="radio" name="investe" value="Não"><span>Não</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Você acredita que marketing gera vendas?</legend>
+          <div class="chips">
+            <label><input type="radio" name="acredita" value="Sim"><span>Sim</span></label>
+            <label><input type="radio" name="acredita" value="Tenho dúvidas"><span>Tenho dúvidas</span></label>
+            <label><input type="radio" name="acredita" value="Não"><span>Não</span></label>
+          </div>
+        </fieldset>
+
+        <p class="err" id="diag-err" role="alert"></p>
+        <div class="actions">
+          <button class="btn primary" type="submit">Enviar mensagem</button>
+        </div>
+        <p class="note" id="diag-note">Ao enviar, abrimos a conversa com a sua mensagem já escrita.</p>
+      </form>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
     <div>Frigo Jr, advisor de negócios. Atendimento em todo o Brasil.</div>
     <nav>
       <a href="https://instagram.com/frigojr" target="_blank" rel="noopener">Instagram</a>
       <a href="https://www.linkedin.com/in/frigo-jr" target="_blank" rel="noopener">LinkedIn</a>
       <a href="mailto:frigo@freego.com.br">frigo@freego.com.br</a>
     </nav>
-  </footer>
-</div>
+  </div>
+</footer>
 
 <script>
   // Número do WhatsApp com DDI e DDD, só dígitos (ex: 5547999999999).
@@ -332,12 +406,18 @@
     a.href = contactUrl("Olá, Frigo! Vim pelo seu site e quero conversar sobre o meu negócio.");
   });
 
-  // "Quero começar por aqui" marca a forma no formulário e leva até ele
+  // o manifesto risca "curso" e "vídeo gravado" quando aparece na tela
+  const man = document.getElementById("manifesto");
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { man.classList.add("on"); o.disconnect(); } }), {threshold:.45}).observe(man);
+  } else { man.classList.add("on"); }
+
+  // "Começar por aqui" marca a forma no formulário e leva até ele
   document.querySelectorAll(".pick").forEach(b => {
     b.addEventListener("click", () => {
       const r = document.querySelector('input[name="formato"][value="' + b.dataset.pick + '"]');
       if (r) r.checked = true;
-      document.getElementById("diagnostico").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+      document.getElementById("contato").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
       setTimeout(() => document.querySelector('input[name="nome"]').focus({preventScroll:true}), 600);
     });
   });
