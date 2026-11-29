@@ -47,14 +47,18 @@ export async function onRequestPost({ request, env }) {
     <p style="margin:0 0 6px;color:#5A6170">Nota geral <b style="color:#0B1E3A">${esc(b.total)}/100</b> · desafio: <b>${esc(b.challenge)}</b></p>
     <p style="margin:0 0 18px;color:#B23A2A"><b>O que está travando:</b> ${esc(b.gargalo)}</p>
     <table style="border-collapse:collapse;margin-bottom:18px">
+      ${row("Tipo", esc(b.modo || "Já tem negócio"))}
       ${row("Nome", esc(b.nome))}
       ${row("Negócio", esc(b.negocio))}
-      ${row("Segmento", esc(b.segmento))}
+      ${b.segmento ? row("Segmento", esc(b.segmento)) : ""}
       ${b.instagram ? row("Instagram", `<a href="https://instagram.com/${esc(b.instagram)}">@${esc(b.instagram)}</a>`) : ""}
       ${row("WhatsApp", leadWa ? `<a href="${leadWa}">${esc(b.whats)}</a>` : esc(b.whats))}
       ${row("E-mail", `<a href="mailto:${esc(email)}">${esc(email)}</a>`)}
-      ${row("Equipe", esc(b.equipe))}
-      ${row("Faturamento hoje", esc(b.faturamento))}
+      ${b.cidade ? row("Cidade", esc(b.cidade)) : ""}
+      ${b.equipe ? row("Equipe", esc(b.equipe)) : ""}
+      ${b.faturamento ? row("Faturamento hoje", esc(b.faturamento)) : ""}
+      ${b.perfil ? Object.entries({ invest:"Pode investir", tempo:"Tempo", oferta:"Quer vender", canal:"Clientes", skill:"Ponto forte", risco:"Como quer começar" }).map(([k, l]) => b.perfil[k] ? row(l, esc(b.perfil[k])) : "").join("") : ""}
+      ${(b.modelos || []).length ? row("Modelos sugeridos", esc(b.modelos.join(", "))) : ""}
 
     </table>
     ${b.seis ? `<h3 style="font-family:Georgia,serif;font-weight:normal;color:#0B1E3A;margin:0 0 6px">O que gostaria que acontecesse em 6 meses</h3><p style="margin:0 0 18px;padding:12px 14px;background:#F1EDE4">${esc(b.seis)}</p>` : ""}
@@ -82,7 +86,7 @@ export async function onRequestPost({ request, env }) {
   try {
     await send(env, {
       from, to: [env.LEAD_EMAIL], reply_to: email,
-      subject: `Novo diagnóstico: ${b.negocio} (${b.total}/100)`,
+      subject: `Novo diagnóstico${b.modo === "Quer abrir um negócio" ? " (quer abrir)" : ""}: ${b.nome} | ${b.negocio} (${b.total}/100)`,
       html: leadHtml, attachments,
     });
   } catch (e) {

@@ -149,6 +149,14 @@
   @media (min-width:700px){.frentes div{grid-template-columns:140px 1fr}}
   .frentes b{font-family:var(--serif);font-weight:400;font-size:1.4rem;color:var(--navy)}
   .frentes p{margin:0;color:var(--gray)}
+  .models{margin-top:20px;display:grid;gap:14px}
+  @media (min-width:860px){.models{grid-template-columns:repeat(3,1fr)}}
+  .models div{background:var(--white);border:1px solid var(--line);padding:24px 24px 22px;display:flex;flex-direction:column}
+  .models small{font-weight:600;color:var(--brass);font-size:.82rem}
+  .models h3{margin-top:6px;font-size:1.5rem}
+  .models p{margin:8px 0 0;color:var(--gray)}
+  .models p.fit{margin-top:auto;padding-top:14px;color:var(--ink);font-size:.95rem}
+  .models p.fit b{font-weight:600}
   .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
   /* resultado */
   .result-head{display:grid;gap:32px;align-items:center}
@@ -194,13 +202,29 @@
 <main class="wrap">
   <section class="step intro" data-step="intro">
     <h1>Diagnóstico 360° do seu negócio <em>em poucos minutos.</em></h1>
-    <p class="lead">Responda perguntas rápidas sobre <strong>o dia a dia do seu negócio</strong>. No final você vê <strong>onde está o gargalo</strong>, o que fazer primeiro e como eu posso te ajudar, e <strong>baixa tudo em PDF.</strong></p>
+    <p class="lead">Responda perguntas rápidas e de um toque. No final você vê <strong>o que está travando</strong> (ou <strong>o que falta para abrir</strong>, se o negócio ainda é um plano), o que fazer primeiro e como eu posso te ajudar, e <strong>baixa tudo em PDF.</strong></p>
     <ul class="facts">
-      <li><b>6 áreas</b><span>do seu negócio, de estratégia a pessoas</span></li>
-      <li><b>3 minutos</b><span>respostas de um toque</span></li>
-      <li><b>PDF</b><span>com o seu diagnóstico</span></li>
+      <li><b>Já tem negócio</b><span>diagnóstico 360°, de estratégia a pessoas</span></li>
+      <li><b>Vai abrir</b><span>prontidão e negócios que combinam com o seu perfil</span></li>
+      <li><b>PDF</b><span>com o seu diagnóstico, em 3 minutos</span></li>
     </ul>
     <div class="actions"><button class="btn solid" type="button" data-go="next">Começar o diagnóstico</button></div>
+  </section>
+
+  <section class="step" data-step="kind" hidden>
+    <p class="area-name">Para começar</p>
+    <fieldset class="q" style="margin-top:12px">
+      <legend>Você já tem um negócio?</legend>
+      <div class="opts list">
+        <label><input type="radio" name="kind" value="existing"><span><b style="font-weight:600">Sim, já tenho um negócio</b></span></label>
+        <label><input type="radio" name="kind" value="starter"><span><b style="font-weight:600">Ainda não, quero abrir um</b></span></label>
+      </div>
+    </fieldset>
+    <p class="err" role="alert"></p>
+    <div class="actions">
+      <button class="btn line" type="button" data-go="prev">Voltar</button>
+      <button class="btn solid" type="button" data-go="next">Continuar</button>
+    </div>
   </section>
 
   <div id="questions"></div>
@@ -253,7 +277,7 @@
       </label>
     </div>
     <div class="row">
-      <label class="f">WhatsApp<input type="tel" id="whats" autocomplete="tel" inputmode="tel" placeholder="(00) 00000-0000"></label>
+      <label class="f">WhatsApp<input type="tel" id="whats" class="mask-whats" autocomplete="tel" inputmode="tel" placeholder="(00) 00000-0000"></label>
       <label class="f">E-mail<input type="email" id="email" autocomplete="email" inputmode="email" placeholder="voce@empresa.com.br"></label>
     </div>
     <div class="row">
@@ -293,6 +317,34 @@
     </div>
   </section>
 
+  <div id="starter-questions"></div>
+
+  <section class="step" data-step="sinfo" hidden>
+    <div class="progress"><span>Última etapa</span><div class="track"><div class="fill" style="width:100%"></div></div></div>
+    <h1 style="font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.06">Últimos dados para o seu diagnóstico</h1>
+    <p class="lead">Na próxima tela você vê o resultado e <strong>baixa o PDF na hora.</strong> Seus dados são usados <strong>só para o diagnóstico</strong> e para falar com você sobre ele.</p>
+    <div class="row">
+      <label class="f">Seu nome<input type="text" id="s_nome" autocomplete="name"></label>
+      <label class="f">Cidade e estado<input type="text" id="s_cidade" autocomplete="address-level2"></label>
+    </div>
+    <div class="row">
+      <label class="f">WhatsApp<input type="tel" id="s_whats" class="mask-whats" autocomplete="tel" inputmode="tel" placeholder="(00) 00000-0000"></label>
+      <label class="f">E-mail<input type="email" id="s_email" autocomplete="email" inputmode="email" placeholder="voce@email.com"></label>
+    </div>
+    <label class="f" style="margin-top:20px"><span>Qual ideia ou área você tem em mente? <span class="opt-tag">(opcional)</span></span>
+      <textarea id="s_ideia" rows="2" placeholder="Ex.: uma cafeteria, consultoria de RH, loja de roupas online"></textarea>
+    </label>
+    <label class="f" style="margin-top:20px"><span>O que você gostaria que acontecesse nos próximos 6 meses? <span class="opt-tag">(opcional)</span></span>
+      <textarea id="s_seis" rows="3" placeholder="Ex.: ter o negócio aberto, validar a ideia, sair do emprego com segurança"></textarea>
+    </label>
+    <label class="trap" aria-hidden="true">Não preencha<input type="text" id="s_site_url" tabindex="-1" autocomplete="off"></label>
+    <p class="err" id="sinfo-err" role="alert"></p>
+    <div class="actions">
+      <button class="btn line" type="button" data-go="prev">Voltar</button>
+      <button class="btn solid" type="button" id="see2">Ver meu diagnóstico</button>
+    </div>
+  </section>
+
   <section class="step" data-step="result" hidden id="result"></section>
 </main>
 
@@ -300,47 +352,41 @@
   const WHATSAPP = "5515991875005";
   const waUrl = (text) => "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(text);
 
-  // 0 = acontece (dor presente), 1 = às vezes, 2 = não acontece
+  /* ===================== CONTEÚDO: QUEM JÁ TEM NEGÓCIO ===================== */
   const ANSWERS = ["Sim, acontece", "Às vezes", "Não acontece"];
   const AREAS = [
     { key:"Estratégia", frente:"Direção",
-      pains:["Sinto que trabalho muito, mas o negócio não sai do lugar.",
-             "Não tenho claro onde quero que o negócio esteja daqui a 1 ano."],
+      pains:["Sinto que trabalho muito, mas o negócio não sai do lugar.", "Não tenho claro onde quero que o negócio esteja daqui a 1 ano."],
       insight:"Sem um rumo claro, o esforço se espalha e o negócio cresce menos do que poderia.",
       cost:"Enquanto o rumo não está claro, cada decisão é tomada no improviso e o esforço não vira crescimento.",
       steps:["Definir aonde o negócio quer chegar em 12 meses, em números","Escolher o público e a oferta que mais trazem resultado","Cortar o que consome energia e não leva ao objetivo"],
       gain:"ter foco no que traz resultado, e não no que só ocupa o seu tempo." },
     { key:"Marketing", frente:"Execução",
-      pains:["Invisto (ou já investi) em marketing e não sei se deu retorno.",
-             "Os clientes chegam de forma irregular: tem mês bom e mês fraco."],
+      pains:["Invisto (ou já investi) em marketing e não sei se deu retorno.", "Os clientes chegam de forma irregular: tem mês bom e mês fraco."],
       insight:"O marketing ainda não funciona como um canal previsível de clientes, e o investimento não está ligado às vendas.",
       cost:"Sem medir, você continua investindo no escuro e depende dos meses bons para compensar os fracos.",
       steps:["Medir de onde vêm os clientes e quanto custa cada um","Concentrar o investimento nos canais que dão retorno","Criar uma rotina constante de conteúdo e campanhas"],
       gain:"ter um marketing que atraia clientes com constância e um retorno que você consiga acompanhar." },
     { key:"Vendas", frente:"Estrutura",
-      pains:["Perco vendas por falta de acompanhamento do cliente.",
-             "Não sei exatamente quanto vendi na semana nem quanto falta para a meta."],
+      pains:["Perco vendas por falta de acompanhamento do cliente.", "Não sei exatamente quanto vendi na semana nem quanto falta para a meta."],
       insight:"Existem vendas ficando pelo caminho por falta de processo e de acompanhamento.",
       cost:"Cada cliente sem acompanhamento é uma venda que pode ir para o concorrente.",
       steps:["Desenhar as etapas da venda, do primeiro contato ao fechamento","Criar uma rotina de acompanhamento de clientes","Definir metas semanais e acompanhar os números"],
       gain:"recuperar oportunidades e ter um faturamento mais previsível." },
     { key:"Operação", frente:"Estrutura",
-      pains:["Se eu me afasto por uma semana, o negócio trava.",
-             "Passo o dia apagando incêndios que outras pessoas poderiam resolver."],
+      pains:["Se eu me afasto por uma semana, o negócio trava.", "Passo o dia apagando incêndios que outras pessoas poderiam resolver."],
       insight:"O negócio depende demais de você, e o seu tempo vai para a operação em vez da gestão.",
       cost:"Enquanto tudo depende de você, o negócio só cresce até onde o seu dia aguenta.",
       steps:["Listar o que só você faz e o que pode ser delegado","Documentar os processos que mais geram incêndios","Criar uma rotina de gestão semanal com a equipe"],
       gain:"ter um negócio que não dependa de você o tempo todo e tempo para pensar o crescimento." },
     { key:"Finanças", frente:"Estrutura",
-      pains:["O dinheiro entra, mas no fim do mês não sobra.",
-             "Não sei qual produto ou serviço realmente me dá lucro."],
+      pains:["O dinheiro entra, mas no fim do mês não sobra.", "Não sei qual produto ou serviço realmente me dá lucro."],
       insight:"Falta clareza sobre margem e caixa, e isso faz o dinheiro escapar sem você perceber.",
       cost:"Todo mês sem margem e caixa claros é dinheiro que escapa sem você ver.",
       steps:["Calcular a margem real dos principais produtos ou serviços","Montar uma previsão de caixa simples para os próximos meses","Separar e controlar custos fixos e variáveis"],
       gain:"saber onde ganha e onde perde, para fazer o dinheiro sobrar." },
     { key:"Pessoas", frente:"Workshop",
-      pains:["As funções da equipe não são claras: todo mundo faz um pouco de tudo.",
-             "Tenho dificuldade de encontrar, treinar ou manter boas pessoas."],
+      pains:["As funções da equipe não são claras: todo mundo faz um pouco de tudo.", "Tenho dificuldade de encontrar, treinar ou manter boas pessoas."],
       insight:"A equipe ainda não tem papéis e rotinas claras, e por isso depende de você para quase tudo.",
       cost:"Sem papéis claros, o seu tempo vai para resolver o que a equipe poderia resolver sozinha.",
       steps:["Definir funções e responsabilidades de cada pessoa","Criar rotinas e indicadores simples para a equipe","Treinar na prática, dentro do dia a dia do negócio"],
@@ -353,128 +399,308 @@
     gain:"ter mais tempo para olhar o negócio de forma macro e planejar o próximo nível."
   };
   const CHALLENGES = [
-    ["Fazer sobrar dinheiro no fim do mês", "Finanças"],
-    ["Vender mais, com previsibilidade", "Vendas"],
-    ["Ter retorno do que invisto em marketing", "Marketing"],
-    ["Organizar a equipe e as funções", "Pessoas"],
-    ["Sair da operação e ter mais tempo", "Operação"],
-    ["Definir o rumo do negócio", "Estratégia"]
+    ["Fazer sobrar dinheiro no fim do mês", "Finanças"], ["Vender mais, com previsibilidade", "Vendas"],
+    ["Ter retorno do que invisto em marketing", "Marketing"], ["Organizar a equipe e as funções", "Pessoas"],
+    ["Sair da operação e ter mais tempo", "Operação"], ["Definir o rumo do negócio", "Estratégia"]
   ];
+
+  /* ===================== CONTEÚDO: QUEM VAI ABRIR ===================== */
+  const S_ANSWERS = ["Sim, é o meu caso", "Em parte", "Não é o meu caso"];
+  const S_AREAS = [
+    { key:"Ideia", frente:"Direção",
+      pains:["Tenho vontade de empreender, mas ainda não sei exatamente o que abrir.", "Não sei explicar em uma frase por que alguém compraria de mim e não do concorrente."],
+      insight:"A ideia ainda não está clara, e abrir assim é o caminho mais caro para descobrir o que funciona.",
+      cost:"Abrir sem clareza é gastar dinheiro e energia testando no escuro.",
+      steps:["Listar o que você sabe fazer, gosta e o mercado paga","Escolher uma ideia e escrever a proposta em uma frase","Definir para quem é o negócio"],
+      gain:"ter clareza do que abrir e por quê." },
+    { key:"Mercado", frente:"Direção",
+      pains:["Tenho uma ideia, mas não sei se alguém pagaria por ela.", "Não sei quem são os concorrentes nem quanto eles cobram."],
+      insight:"Ainda falta validar se existe cliente disposto a pagar pela sua ideia.",
+      cost:"Sem validar antes, você pode investir num negócio que ninguém procura.",
+      steps:["Conversar com possíveis clientes antes de investir","Mapear concorrentes, preços e diferenciais","Testar a oferta em pequena escala"],
+      gain:"começar sabendo que existe demanda real." },
+    { key:"Dinheiro", frente:"Estrutura",
+      pains:["Não sei quanto preciso investir para começar.", "Não sei por quanto tempo consigo me manter até o negócio dar lucro."],
+      insight:"Faltam números: quanto investir, quanto custa manter e quando o negócio se paga.",
+      cost:"Sem esses números, o dinheiro pode acabar antes de o negócio decolar.",
+      steps:["Calcular o investimento inicial e o capital de giro","Montar uma projeção simples de receitas e custos","Definir quanto tempo você consegue se manter até o lucro"],
+      gain:"abrir com o dinheiro planejado, e não no susto." },
+    { key:"Tempo", frente:"Estrutura",
+      pains:["Não sei quanto tempo consigo dedicar ao negócio por semana.", "Tenho receio de largar a renda atual para empreender."],
+      insight:"Ainda não está claro como o negócio cabe na sua rotina e na sua renda atual.",
+      cost:"Sem planejar a transição, a pressão financeira atropela as decisões.",
+      steps:["Definir quantas horas por semana você pode dedicar","Planejar a transição: começar em paralelo ou com dedicação total","Montar uma reserva para o período de transição"],
+      gain:"fazer a transição com segurança." },
+    { key:"Gestão", frente:"Workshop",
+      pains:["Nunca vendi, negociei ou cuidei das contas de um negócio.", "Não sei por onde começar: CNPJ, preço, divulgação, fornecedores."],
+      insight:"Falta prática nas partes do negócio que vão além do produto: vender, precificar e controlar.",
+      cost:"Quem abre sem saber vender e controlar aprende errando, e errar custa caro.",
+      steps:["Aprender a precificar e calcular margem","Montar um processo simples de vendas e divulgação","Organizar o básico: CNPJ, fornecedores e controle de caixa"],
+      gain:"começar sabendo cuidar do dia a dia do negócio." }
+  ];
+  const S_READY = {
+    insight:"Você já tem boa parte do que precisa. O ponto agora é abrir com estrutura, para não perder fôlego nos primeiros meses.",
+    cost:"Quem está pronto e abre sem estrutura perde tempo e dinheiro corrigindo o que dava para prever.",
+    steps:["Fechar o plano de abertura com números e prazos","Montar processos de venda e controle desde o primeiro dia","Planejar o lançamento e os primeiros clientes"],
+    gain:"abrir com tudo no lugar e crescer com consistência desde o início."
+  };
+  const PROFILE = [
+    { title:"Recursos", qs:[
+      { id:"invest", q:"Quanto você pode investir para começar?", o:["Até R$ 10 mil","De R$ 10 mil a R$ 50 mil","De R$ 50 mil a R$ 150 mil","Acima de R$ 150 mil"] },
+      { id:"tempo", q:"Quanto tempo você pode dedicar?", o:["Algumas horas por semana","Meio período","Dedicação total"] } ] },
+    { title:"Modelo", qs:[
+      { id:"oferta", q:"O que você se imagina vendendo?", o:["Um serviço","Produtos","Alimentação","Ainda não sei"] },
+      { id:"canal", q:"Onde estariam os seus clientes?", o:["Perto de mim, no local","Online, em qualquer lugar","Os dois"] } ] },
+    { title:"Você", qs:[
+      { id:"skill", q:"Qual é o seu ponto mais forte?", o:["Vender e me relacionar","Uma profissão ou técnica","Gestão e organização","Criatividade e comunicação","Ainda estou descobrindo"] },
+      { id:"risco", q:"Como você prefere começar?", o:["Pequeno, testando aos poucos","Com risco moderado","Grande, para crescer rápido"] } ] }
+  ];
+  // pontuação dos modelos a partir do perfil (índices das respostas)
+  const MODELS = [
+    { name:"Serviço especializado", why:"Começa com pouco investimento e transforma o que você já sabe fazer em renda.",
+      fit:(p) => [p.oferta===0 && "você quer vender um serviço", p.skill===1 && "usa a sua profissão ou técnica", p.invest<=1 && "cabe no investimento que você indicou", p.risco===0 && "permite começar pequeno"] },
+    { name:"Negócio online", why:"Dá para começar em paralelo, com custo baixo e alcance além da sua cidade.",
+      fit:(p) => [p.canal===1 && "seus clientes estariam online", p.skill===3 && "aproveita sua criatividade e comunicação", p.tempo<=1 && "combina com o tempo que você tem", p.invest<=1 && "pede pouco investimento inicial"] },
+    { name:"Comércio local", why:"Atende uma demanda perto de você, com venda direta e relacionamento.",
+      fit:(p) => [p.oferta===1 && "você quer vender produtos", p.canal!==1 && "seus clientes estariam perto de você", p.skill===0 && "aproveita o seu talento para vender", p.invest>=1 && "o investimento disponível comporta estoque"] },
+    { name:"Alimentação", ok:(p) => p.oferta === 2 || (p.invest >= 1 && p.tempo === 2), why:"Demanda constante, mas pede rotina intensa e controle rígido de custos.",
+      fit:(p) => [p.oferta===2 && "você se imagina na alimentação", p.tempo===2 && "você tem dedicação total", p.invest>=1 && "o investimento comporta a estrutura", p.canal!==1 && "atende clientes no local"] },
+    { name:"Franquia", ok:(p) => p.invest >= 2, why:"Modelo testado e suporte da marca, em troca de investimento maior e regras a seguir.",
+      fit:(p) => [p.invest>=2 && "o investimento disponível comporta uma franquia", p.skill===2 && "aproveita o seu lado de gestão", p.risco<=1 && "reduz o risco de começar do zero", p.tempo===2 && "você tem dedicação total"] },
+    { name:"Revenda e distribuição", why:"Começa com estoque enxuto e cresce conforme a carteira de clientes.",
+      fit:(p) => [p.skill===0 && "aproveita o seu talento para vender", p.oferta===1 && "você quer trabalhar com produtos", p.invest<=2 && "dá para começar com pouco estoque", p.canal===2 && "funciona no local e online"] }
+  ];
+
   const FRENTES = {
     "Direção":"Eu te ajudo a pensar o negócio: propósito, público e aonde você quer chegar.",
     "Estrutura":"Eu te mostro como fazer e organizar: plano de ação, processos, metas e indicadores.",
-    "Workshop":"A gente faz junto: encontros práticos com você e sua equipe, dentro do negócio.",
+    "Workshop":"A gente faz junto: encontros práticos, com você e sua equipe, dentro do negócio.",
     "Execução":"Eu faço para você: marketing, campanhas e rotina comercial com acompanhamento de resultado."
   };
   const ORDER = ["Direção","Estrutura","Workshop","Execução"];
 
-  // perguntas
+  /* ===================== MONTAGEM DAS ETAPAS ===================== */
+  const qHtml = (name, q, opts, cls) => `
+    <fieldset class="q"><legend>${q}</legend>
+      <div class="opts ${cls}">${opts.map((o, k) => `<label><input type="radio" name="${name}" value="${k}"><span>${o}</span></label>`).join("")}</div>
+    </fieldset>`;
+  const stepHtml = (label, total, idx, area, hint, body) => `
+    <div class="progress"><span>${label}</span><div class="track"><div class="fill" style="width:${Math.round(idx / total * 100)}%"></div></div></div>
+    <p class="area-name">${area}</p>${hint ? `<p class="hint">${hint}</p>` : ""}
+    ${body}
+    <p class="err" role="alert"></p>
+    <div class="actions"><button class="btn line" type="button" data-go="prev">Voltar</button><button class="btn solid" type="button" data-go="next">Próxima</button></div>`;
+  const addStep = (box, name, html) => { const s = document.createElement("section"); s.className = "step"; s.hidden = true; s.dataset.step = name; s.innerHTML = html; box.appendChild(s); };
+
   const qBox = document.getElementById("questions");
-  AREAS.forEach((a, i) => {
-    const s = document.createElement("section");
-    s.className = "step"; s.hidden = true; s.dataset.step = "q" + i;
-    s.innerHTML = `
-      <div class="progress"><span>${i + 1} de ${AREAS.length}</span><div class="track"><div class="fill" style="width:${Math.round(i / (AREAS.length + 1) * 100)}%"></div></div></div>
-      <p class="area-name">${a.key}</p>
-      <p class="hint">Isso acontece no seu negócio?</p>
-      ${a.pains.map((q, j) => `
-        <fieldset class="q">
-          <legend>${q}</legend>
-          <div class="opts three">${ANSWERS.map((o, k) => `<label><input type="radio" name="a${i}q${j}" value="${k}"><span>${o}</span></label>`).join("")}</div>
-        </fieldset>`).join("")}
-      <p class="err" role="alert"></p>
-      <div class="actions">
-        <button class="btn line" type="button" data-go="prev">Voltar</button>
-        <button class="btn solid" type="button" data-go="next">Próxima</button>
-      </div>`;
-    qBox.appendChild(s);
-  });
+  AREAS.forEach((a, i) => addStep(qBox, "q" + i, stepHtml(`${i + 1} de ${AREAS.length}`, AREAS.length + 1, i, a.key, "Isso acontece no seu negócio?", a.pains.map((q, j) => qHtml(`a${i}q${j}`, q, ANSWERS, "three")).join(""))));
   document.getElementById("challenge-opts").innerHTML = CHALLENGES.map(([t], k) => `<label><input type="radio" name="challenge" value="${k}"><span>${t}</span></label>`).join("");
 
-  const steps = [...document.querySelectorAll(".step")];
-  let cur = 0;
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const show = (n) => {
-    steps[cur].hidden = true; cur = n; steps[cur].hidden = false;
-    window.scrollTo({top: 0, behavior: reduce ? "auto" : "smooth"});
+  const sBox = document.getElementById("starter-questions");
+  const sTotal = S_AREAS.length + PROFILE.length + 1;
+  S_AREAS.forEach((a, i) => addStep(sBox, "s" + i, stepHtml(`${i + 1} de ${sTotal - 1}`, sTotal, i, a.key, "Isso descreve o seu momento?", a.pains.map((q, j) => qHtml(`s${i}q${j}`, q, S_ANSWERS, "three")).join(""))));
+  PROFILE.forEach((g, i) => addStep(sBox, "p" + i, stepHtml(`${S_AREAS.length + i + 1} de ${sTotal - 1}`, sTotal, S_AREAS.length + i, "Seu perfil: " + g.title.toLowerCase(), "", g.qs.map(q => qHtml("pf_" + q.id, q.q, q.o, "list")).join(""))));
+
+  /* ===================== NAVEGAÇÃO ===================== */
+  const byName = (n) => document.querySelector(`.step[data-step="${n}"]`);
+  const FLOW = {
+    existing: ["intro","kind", ...AREAS.map((_, i) => "q" + i), "challenge", "info", "result"],
+    starter: ["intro","kind", ...S_AREAS.map((_, i) => "s" + i), ...PROFILE.map((_, i) => "p" + i), "sinfo", "result"]
   };
+  const kind = () => (document.querySelector('input[name="kind"]:checked') || {}).value || "existing";
+  let curName = "intro";
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const go = (n) => { byName(curName).hidden = true; curName = n; byName(n).hidden = false; window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); };
+  const move = (dir) => { const f = FLOW[kind()]; const i = f.indexOf(curName); const n = f[i + dir]; if (n) go(n); };
   const complete = (st) => [...st.querySelectorAll("fieldset")].every(f => f.querySelector("input:checked"));
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-go]"); if (!b) return;
-    if (b.dataset.go === "prev") return show(cur - 1);
-    const st = steps[cur];
+    if (b.dataset.go === "prev") return move(-1);
+    const st = byName(curName);
     if (st.querySelector("fieldset") && !complete(st)) { st.querySelector(".err").textContent = "Escolha uma resposta para continuar."; return; }
     if (st.querySelector(".err")) st.querySelector(".err").textContent = "";
-    show(cur + 1);
+    move(1);
   });
   document.querySelector("main").addEventListener("change", (e) => {
-    const st = steps[cur];
+    const st = byName(curName);
     if (e.target.type !== "radio" || !st.querySelector("fieldset") || !complete(st)) return;
     st.querySelector(".err").textContent = "";
-    setTimeout(() => { if (steps[cur] === st) show(cur + 1); }, 350);
+    const at = curName; setTimeout(() => { if (curName === at) move(1); }, 350);
   });
 
   document.getElementById("instagram").addEventListener("input", (e) => { e.target.value = e.target.value.replace(/^@+/, ""); });
-  document.querySelector('[data-step="info"]').addEventListener("input", () => { document.getElementById("info-err").textContent = ""; });
-  document.querySelector('[data-step="info"]').addEventListener("change", () => { document.getElementById("info-err").textContent = ""; });
-  document.getElementById("whats").addEventListener("input", (e) => {
+  ["info","sinfo"].forEach(n => ["input","change"].forEach(ev => byName(n).addEventListener(ev, () => { byName(n).querySelector(".err").textContent = ""; })));
+  document.querySelectorAll(".mask-whats").forEach(el => el.addEventListener("input", (e) => {
     const v = e.target.value.replace(/\D/g, "").slice(0, 11);
     e.target.value = v.length > 6 ? `(${v.slice(0,2)}) ${v.slice(2, v.length - 4)}-${v.slice(-4)}` : v.length > 2 ? `(${v.slice(0,2)}) ${v.slice(2)}` : v;
-  });
+  }));
 
+  /* ===================== ANÁLISE ===================== */
   const level = (p) => p < 40 ? {t:"Atenção", c:1} : p < 75 ? {t:"Em desenvolvimento", c:2} : {t:"Bem estruturado", c:3};
+  const sAreaLevel = (p) => p < 40 ? {t:"Atenção", c:1} : p < 75 ? {t:"Em parte", c:2} : {t:"Resolvido", c:3};
+  const sLevel = (p) => p < 40 ? {t:"Ainda no começo", c:1} : p < 75 ? {t:"No caminho", c:2} : {t:"Pronto para estruturar", c:3};
   const esc = (t) => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const bold = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
   const plain = (t) => t.replace(/\*\*/g, "");
-  const lc1 = (t) => t.charAt(0).toLowerCase() + t.slice(1);
+  const quote = (t) => { const s = (t || "").replace(/[.!?\s]+$/, ""); return s ? `“${s.length > 160 ? s.slice(0, 157).trim() + "..." : s}”` : ""; };
+  const answers = (list, prefix) => list.map((a, i) => {
+    const v = a.pains.map((_, j) => +document.querySelector(`input[name="${prefix}${i}q${j}"]:checked`).value);
+    return { ...a, answers: v, p: Math.round(v.reduce((x, y) => x + y, 0) / (v.length * 2) * 100) };
+  });
+  const toldFrom = (scores) => { const t = []; scores.forEach(s => s.pains.forEach((q, j) => { if (s.answers[j] < 2) t.push({ q, area: s.key, sev: s.answers[j] }); })); return t.sort((a, b) => a.sev - b.sev); };
   let R = null;
 
-  function analyse(lead){
-    const scores = AREAS.map((a, i) => {
-      const v = a.pains.map((_, j) => +document.querySelector(`input[name="a${i}q${j}"]:checked`).value);
-      return { ...a, answers: v, p: Math.round(v.reduce((x, y) => x + y, 0) / (v.length * 2) * 100) };
-    });
+  function analyseExisting(lead){
+    const scores = answers(AREAS, "a");
     const total = Math.round(scores.reduce((x, s) => x + s.p, 0) / scores.length);
     const ch = CHALLENGES[+document.querySelector('input[name="challenge"]:checked').value];
-    const told = [];
-    scores.forEach(s => s.pains.forEach((q, j) => { if (s.answers[j] < 2) told.push({ q, area: s.key, sev: s.answers[j] }); }));
-    told.sort((a, b) => a.sev - b.sev);
+    const told = toldFrom(scores);
     const high = total >= 85 && !told.some(t => t.sev === 0);
-    // o gargalo é a área mais frágil (em empate, a que a pessoa escolheu como desafio); a segunda é o desafio escolhido
     const sorted = [...scores].sort((a, b) => a.p - b.p || (b.key === ch[1]) - (a.key === ch[1]));
     const chArea = scores.find(s => s.key === ch[1]);
-    const second = sorted[0].key === chArea.key ? sorted[1] : chArea;
-    const prio = [sorted[0], second];
+    const prio = [sorted[0], sorted[0].key === chArea.key ? sorted[1] : chArea];
     const path = high ? ["Direção", "Estrutura"] : ORDER.filter(f => prio.some(p => p.frente === f));
-    const first = lead.nome.split(" ")[0];
-    const s6 = lead.seis.replace(/[.!?\s]+$/, ""); const q6 = s6 ? `“${s6.length > 160 ? s6.slice(0, 157).trim() + "..." : s6}”` : "";
+    const first = lead.nome.split(" ")[0], q6 = quote(lead.seis);
     const a1 = prio[0].key.toLowerCase(), a2 = prio[1].key.toLowerCase();
     const pitch = high ? [
       `${first}, o seu negócio está bem estruturado, e isso é raro. O próximo nível não é consertar, é **otimizar**.`,
       `Enxugar processos, automatizar rotinas e tirar de você o que a equipe pode fazer. O resultado é **mais tempo para olhar o negócio de forma macro**: expansão, novas receitas e os próximos anos.`,
       ...(q6 ? [`Para os próximos 6 meses, você disse que gostaria de: ${q6}. Otimizar a operação é o que libera o seu tempo para trabalhar nisso.`] : []),
-      `Você disse que quer **${lc1(ch[0])}**. É por aí que eu começaria, junto com você.`
+      `Você disse que quer **${ch[0].charAt(0).toLowerCase() + ch[0].slice(1)}**. É por aí que eu começaria, junto com você.`
     ] : [
-      `${first}, o que está travando o seu negócio hoje é **${a1}**${a2 !== a1 ? `, e logo em seguida **${a2}**` : ""}. Você mesmo disse que o que mais quer é **${lc1(ch[0])}**, e isso não acontece enquanto esses pontos não forem resolvidos.`,
+      `${first}, o que está travando o seu negócio hoje é **${a1}**${a2 !== a1 ? `, e logo em seguida **${a2}**` : ""}. Você mesmo disse que o que mais quer é **${ch[0].charAt(0).toLowerCase() + ch[0].slice(1)}**, e isso não acontece enquanto esses pontos não forem resolvidos.`,
       ...(q6 ? [`Para os próximos 6 meses, você disse que gostaria de: ${q6}. Para chegar lá, o primeiro passo é **destravar ${a1} e ${a2}**.`] : []),
-`Os primeiros passos parecem simples no papel. O difícil é fazer acontecer no meio da rotina, com o negócio rodando. **É exatamente aí que eu entro**: com um plano feito para o seu negócio e a mão na massa junto com você para colocá-lo em prática.`
+      `Os primeiros passos parecem simples no papel. O difícil é fazer acontecer no meio da rotina, com o negócio rodando. **É exatamente aí que eu entro**: com um plano feito para o seu negócio e a mão na massa junto com você para colocá-lo em prática.`
     ];
-    return { ...lead, scores, total, challenge: ch[0], told, high, prio, path, pitch, date: new Date().toLocaleDateString("pt-BR") };
+    return { mode:"existing", ...lead, scores, total, challenge: ch[0], told, high, prio, path, pitch, models: [],
+      lv: high ? {t:"Bem estruturado", c:3} : level(total), levelOf: level,
+      head: high ? "está bem estruturado." : ({1:"pede atenção.", 2:"está em desenvolvimento.", 3:"está bem estruturado."})[level(total).c],
+      stuckLabel: high ? "O que limita o próximo salto" : "O que está travando o seu negócio",
+      stuckTitle: high ? "O seu tempo na operação" : prio[0].key + (prio[1].key !== prio[0].key ? " e " + a2 : ""),
+      detail: (p) => high ? OPTIMIZE : p, todoBlocks: high ? [["Otimização", OPTIMIZE]] : prio.map(p => [p.key, p]),
+      now: [lead.faturamento + " por mês", lead.equipe], want: lead.seis || ch[0], wantLabel: lead.seis ? "Em 6 meses, você gostaria de" : "O que você mais quer",
+      title: lead.negocio, subtitle: lead.segmento + (lead.instagram ? "   |   @" + lead.instagram : ""),
+      cols: [["Equipe", lead.equipe], ["Faturamento hoje", lead.faturamento + "/mês"], ["Segmento", lead.segmento]],
+      chartTitle: "Visão 360° por área", stepTwo: `Prioridades, metas e o passo a passo para destravar ${high ? "o próximo salto" : a1}.`,
+      date: new Date().toLocaleDateString("pt-BR") };
   }
-  const detail = (p) => R.high ? OPTIMIZE : p;
+
+  function analyseStarter(lead){
+    const scores = answers(S_AREAS, "s");
+    const total = Math.round(scores.reduce((x, s) => x + s.p, 0) / scores.length);
+    const told = toldFrom(scores);
+    const ready = total >= 85 && !told.some(t => t.sev === 0);
+    const sorted = [...scores].sort((a, b) => a.p - b.p);
+    const prio = [sorted[0], sorted[1]];
+    const P = {}; PROFILE.forEach(g => g.qs.forEach(q => { P[q.id] = +document.querySelector(`input[name="pf_${q.id}"]:checked`).value; }));
+    const PT = {}; PROFILE.forEach(g => g.qs.forEach(q => { PT[q.id] = q.o[P[q.id]]; }));
+    const models = MODELS.filter(m => !m.ok || m.ok(P)).map(m => { const r = m.fit(P).filter(Boolean); return { ...m, reasons: r, score: r.length }; })
+      .sort((a, b) => b.score - a.score).slice(0, 3);
+    const path = ready ? ["Estrutura", "Execução"] : ORDER.filter(f => f === "Direção" || prio.some(p => p.frente === f));
+    const first = lead.nome.split(" ")[0], q6 = quote(lead.seis);
+    const a1 = prio[0].key.toLowerCase(), a2 = prio[1].key.toLowerCase();
+    const pitch = ready ? [
+      `${first}, você está mais preparado do que a maioria de quem decide empreender. O próximo passo não é testar no escuro, é **abrir com estrutura**.`,
+      ...(q6 ? [`Para os próximos 6 meses, você disse que gostaria de: ${q6}. Com o plano de abertura certo, esse é o objetivo que guia cada decisão.`] : []),
+      `Pelo seu perfil, os modelos que mais combinam com você são **${models[0].name.toLowerCase()}** e **${models[1].name.toLowerCase()}**. **É aí que eu entro**: para transformar a sua ideia em um plano com números, processos e lançamento.`
+    ] : [
+      `${first}, antes de abrir, o que mais pede atenção é **${a1}** e **${a2}**. ${prio[0].insight}`,
+      ...(q6 ? [`Para os próximos 6 meses, você disse que gostaria de: ${q6}. Para chegar lá, o primeiro passo é **resolver ${a1} e ${a2} antes de investir**.`] : []),
+      `Pelo seu perfil, os modelos que mais combinam com você são **${models[0].name.toLowerCase()}** e **${models[1].name.toLowerCase()}**.`,
+      `Abrir sem plano é a forma mais cara de aprender. **É exatamente aí que eu entro**: te ajudo a escolher o negócio certo para o seu perfil, validar antes de investir e abrir com os números no lugar.`
+    ];
+    const lv = ready ? sLevel(100) : sLevel(total);
+    return { mode:"starter", ...lead, scores, total, told, high: ready, prio, path, pitch, models, profile: PT,
+      challenge: lead.ideia ? "Abrir: " + lead.ideia : "Abrir o próprio negócio",
+      lv, levelOf: sAreaLevel,
+      head: ({1:"está no começo do caminho.", 2:"está no caminho para abrir.", 3:"está pronto para estruturar a abertura."})[lv.c],
+      stuckLabel: ready ? "O que falta para abrir bem" : "O que falta antes de abrir",
+      stuckTitle: ready ? "Estrutura para a abertura" : prio[0].key + " e " + a2,
+      detail: (p) => ready ? S_READY : p, todoBlocks: ready ? [["Abertura", S_READY]] : prio.map(p => [p.key, p]),
+      now: ["Investimento: " + PT.invest.charAt(0).toLowerCase() + PT.invest.slice(1), "Tempo: " + PT.tempo.toLowerCase()],
+      want: lead.seis || (lead.ideia ? "Abrir " + lead.ideia : "Abrir o próprio negócio"), wantLabel: lead.seis ? "Em 6 meses, você gostaria de" : "O que você quer",
+      title: lead.nome, subtitle: (lead.ideia ? "Ideia: " + lead.ideia : "Futuro empreendedor") + (lead.cidade ? "   |   " + lead.cidade : ""),
+      cols: [["Investimento", PT.invest], ["Tempo", PT.tempo], ["Perfil", PT.skill]],
+      chartTitle: "Prontidão por área", stepTwo: "Escolha do modelo, validação da ideia e plano de abertura com números.",
+      date: new Date().toLocaleDateString("pt-BR") };
+  }
+
+  /* ===================== RESULTADO NA TELA ===================== */
+  function renderResult(){
+    const g = R.detail(R.prio[0]);
+    const talkMsg = R.mode === "starter"
+      ? `Olá, Frigo! Fiz o diagnóstico no seu site para quem quer abrir um negócio (prontidão ${R.total}/100) e quero conversar sobre o resultado.`
+      : `Olá, Frigo! Fiz o diagnóstico 360° no seu site (${R.negocio}, nota ${R.total}/100) e quero conversar sobre o resultado.`;
+    document.getElementById("result").innerHTML = `
+      <div class="result-head">
+        <div>
+          <p class="area-name">${R.mode === "starter" ? "Diagnóstico para quem vai empreender" : "Diagnóstico de " + esc(R.negocio)}</p>
+          <h1>${esc(R.nome.split(" ")[0])}, ${R.mode === "starter" ? "você" : "seu negócio"} <em style="font-style:italic;color:var(--brass)">${R.head}</em></h1>
+        </div>
+        <div class="score" style="--p:${R.total}"><div><b>${R.total}</b><span>de 100</span></div></div>
+      </div>
+
+      <div class="stuck">
+        <p class="label">${R.stuckLabel}</p>
+        <h2>${R.high ? R.stuckTitle : `${R.prio[0].key}${R.prio[1].key !== R.prio[0].key ? ` <span>e ${R.prio[1].key.toLowerCase()}</span>` : ""}`}</h2>
+        <p>${g.insight}</p>
+        <p class="cost">${g.cost}</p>
+      </div>
+
+      <div class="bars">
+        ${R.scores.map(s => { const l = R.levelOf(s.p); return `<div class="bar-row"><b>${s.key}</b><div class="bar-track"><div class="bar-fill f${l.c}" style="width:${Math.max(s.p, 3)}%"></div></div><span class="lvl l${l.c}">${l.t}</span></div>`; }).join("")}
+      </div>
+
+      ${R.mode === "starter" ? `<div class="block">
+        <h2>Negócios que combinam com o seu perfil</h2>
+        <div class="models">${R.models.map((m, i) => `<div><small>${i === 0 ? "Mais indicado" : "Também combina"}</small><h3>${m.name}</h3><p>${m.why}</p>${m.reasons.length ? `<p class="fit"><b>Por que combina:</b> ${m.reasons.slice(0, 3).join(", ")}.</p>` : ""}</div>`).join("")}</div>
+      </div>` : ""}
+
+      <div class="block">
+        <h2>O que fazer primeiro</h2>
+        <div class="gain">${R.todoBlocks.map(([name, d]) => `<div><h3>${name}</h3><ol class="todo">${d.steps.map(t => `<li>${t}</li>`).join("")}</ol><p class="up">${d.gain}</p></div>`).join("")}</div>
+      </div>
+
+      <div class="statement">
+        <p class="s1">Parece simples no papel.</p>
+        <p class="s2">${R.mode === "starter" ? "O difícil é tirar do papel sem perder dinheiro, tempo e fôlego no caminho." : "O difícil é fazer acontecer no meio da rotina, com o negócio rodando."}</p>
+        <p class="s3">É aí que um advisor faz a diferença.</p>
+      </div>
+
+      ${R.told.length ? `<div class="block"><h2>O que você me contou</h2>
+        <ul class="told">${R.told.map(t => `<li>${esc(t.q)}<small class="${t.sev === 0 ? "l1" : "l2"}">${R.mode === "starter" ? (t.sev === 0 ? "É o meu caso" : "Em parte") : (t.sev === 0 ? "Acontece" : "Às vezes")}</small></li>`).join("")}</ul></div>` : ""}
+
+      <div class="block">
+        <h2>Minha recomendação</h2>
+        <div class="pitch">${R.pitch.map(t => `<p>${bold(t)}</p>`).join("")}</div>
+        <div class="frentes">${R.path.map(f => `<div><b>${f}</b><p>${FRENTES[f]}</p></div>`).join("")}</div>
+      </div>
+
+      <div class="actions"><button class="btn solid" type="button" id="pdf">Baixar diagnóstico em PDF</button></div>
+      <p class="sent" id="sent" role="status"></p>
+
+      <div class="cta-box">
+        <h2>${R.mode === "starter" ? "O diagnóstico mostrou o caminho. Agora é tirar a ideia do papel." : "O diagnóstico mostrou o caminho. Agora é colocar a mão na massa."}</h2>
+        <p>Em uma conversa, eu leio o seu resultado com você, aprofundo os pontos de atenção e mostro, na prática, <strong>por onde começar</strong>. Nada de curso ou fórmula pronta: <strong>um plano para ${R.mode === "starter" ? "o seu futuro negócio" : "o seu negócio"}</strong>, feito junto com você.</p>
+        <div class="actions" style="margin-top:24px"><a class="btn solid" href="${waUrl(talkMsg)}" target="_blank" rel="noopener">Quero conversar sobre o meu diagnóstico</a></div>
+      </div>`;
+    document.getElementById("pdf").addEventListener("click", async () => {
+      const b = document.getElementById("pdf"); const t = b.textContent; b.textContent = "Gerando PDF..."; b.disabled = true;
+      try { const d = await buildPdf(); d.save(fileName()); } catch (_) { alert("Não foi possível gerar o PDF. Tente de novo."); }
+      b.textContent = t; b.disabled = false;
+    });
+    go("result");
+    sendReport();
+  }
 
   document.getElementById("see").addEventListener("click", () => {
     const lead = {
-      nome: document.getElementById("nome").value.trim(),
-      negocio: document.getElementById("negocio").value.trim(),
+      nome: document.getElementById("nome").value.trim(), negocio: document.getElementById("negocio").value.trim(),
       segmento: document.getElementById("segmento").value,
       instagram: document.getElementById("instagram").value.trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i, "").replace(/^@/, "").replace(/\/.*$/, ""),
-      whats: document.getElementById("whats").value.trim(),
-      email: document.getElementById("email").value.trim(),
-      equipe: document.getElementById("equipe").value,
-      faturamento: document.getElementById("faturamento").value,
-      seis: document.getElementById("seis").value.trim().slice(0, 600),
-      resolver: document.getElementById("resolver").value.trim().slice(0, 1200)
+      whats: document.getElementById("whats").value.trim(), email: document.getElementById("email").value.trim(),
+      equipe: document.getElementById("equipe").value, faturamento: document.getElementById("faturamento").value,
+      seis: document.getElementById("seis").value.trim().slice(0, 600), resolver: document.getElementById("resolver").value.trim().slice(0, 1200)
     };
     const miss = [];
     if (!lead.nome) miss.push("seu nome"); if (!lead.negocio) miss.push("o nome do negócio"); if (!lead.segmento) miss.push("o segmento");
@@ -483,96 +709,40 @@
     if (!lead.equipe) miss.push("o tamanho da equipe"); if (!lead.faturamento) miss.push("o faturamento atual");
     if (miss.length) { document.getElementById("info-err").textContent = "Falta preencher " + miss.join(", ") + "."; return; }
     if (document.getElementById("site_url").value) return;
-
-    R = analyse(lead);
-    const lv = level(R.total);
-    const head = R.high ? "está bem estruturado." : ({1:"pede atenção.", 2:"está em desenvolvimento.", 3:"está bem estruturado."})[lv.c];
-    const talkMsg = `Olá, Frigo! Fiz o diagnóstico 360° no seu site (${R.negocio}, nota ${R.total}/100) e quero conversar sobre o resultado.`;
-    const g = detail(R.prio[0]);
-
-    document.getElementById("result").innerHTML = `
-      <div class="result-head">
-        <div>
-          <p class="area-name">Diagnóstico de ${esc(R.negocio)}</p>
-          <h1>${esc(R.nome.split(" ")[0])}, seu negócio <em style="font-style:italic;color:var(--brass)">${head}</em></h1>
-        </div>
-        <div class="score" style="--p:${R.total}"><div><b>${R.total}</b><span>de 100</span></div></div>
-      </div>
-
-      <div class="stuck">
-        <p class="label">${R.high ? "O que limita o próximo salto" : "O que está travando o seu negócio"}</p>
-        <h2>${R.high ? "O seu tempo na operação" : `${R.prio[0].key}${R.prio[1].key !== R.prio[0].key ? ` <span>e ${R.prio[1].key.toLowerCase()}</span>` : ""}`}</h2>
-        <p>${g.insight}</p>
-        <p class="cost">${g.cost}</p>
-      </div>
-
-      <div class="bars">
-        ${R.scores.map(s => { const l = level(s.p); return `
-          <div class="bar-row"><b>${s.key}</b><div class="bar-track"><div class="bar-fill f${l.c}" style="width:${Math.max(s.p, 3)}%"></div></div><span class="lvl l${l.c}">${l.t}</span></div>`; }).join("")}
-      </div>
-
-      <div class="block">
-        <h2>O que fazer primeiro</h2>
-        <div class="gain">${(R.high ? [R.prio[0]] : R.prio).map(p => { const d = detail(p); return `<div><h3>${R.high ? "Otimização" : p.key}</h3><ol class="todo">${d.steps.map(t => `<li>${t}</li>`).join("")}</ol><p class="up">${d.gain}</p></div>`; }).join("")}</div>
-      </div>
-
-      <div class="statement">
-        <p class="s1">Parece simples no papel.</p>
-        <p class="s2">O difícil é fazer acontecer no meio da rotina, com o negócio rodando.</p>
-        <p class="s3">É aí que um advisor faz a diferença.</p>
-      </div>
-
-      ${R.told.length ? `<div class="block">
-        <h2>O que você me contou</h2>
-        <ul class="told">${R.told.map(t => `<li>${esc(t.q)}<small class="${t.sev === 0 ? "l1" : "l2"}">${t.sev === 0 ? "Acontece" : "Às vezes"}</small></li>`).join("")}</ul>
-      </div>` : ""}
-
-      <div class="block">
-        <h2>Minha recomendação</h2>
-        <div class="pitch">
-          ${R.pitch.map(t => `<p>${bold(t)}</p>`).join("")}
-        </div>
-        <div class="goal">
-          <div class="now"><small>Hoje</small><b>${esc(R.faturamento)} por mês</b></div>
-          <div class="arrow" aria-hidden="true"></div>
-          <div class="then"><small>${R.seis ? "Em 6 meses, você gostaria de" : "O que você mais quer"}</small><b>${esc(R.seis || R.challenge)}</b></div>
-        </div>
-        <div class="frentes">${R.path.map(f => `<div><b>${f}</b><p>${FRENTES[f]}</p></div>`).join("")}</div>
-      </div>
-
-      <div class="actions">
-        <button class="btn solid" type="button" id="pdf">Baixar diagnóstico em PDF</button>
-      </div>
-      <p class="sent" id="sent" role="status"></p>
-
-      <div class="cta-box">
-        <h2>O diagnóstico mostrou o caminho. Agora é colocar a mão na massa.</h2>
-        <p>Em uma conversa, eu leio o seu resultado com você, aprofundo os pontos de atenção e mostro, na prática, <strong>por onde começar a destravar ${esc(R.high ? "o próximo salto" : R.prio[0].key.toLowerCase())}</strong>. Nada de curso ou fórmula pronta: <strong>um plano para o seu negócio</strong>, feito e executado junto com você.</p>
-        <div class="actions" style="margin-top:24px"><a class="btn solid" href="${waUrl(talkMsg)}" target="_blank" rel="noopener">Quero conversar sobre o meu diagnóstico</a></div>
-      </div>`;
-
-    document.getElementById("pdf").addEventListener("click", async () => {
-      const b = document.getElementById("pdf"); const t = b.textContent; b.textContent = "Gerando PDF..."; b.disabled = true;
-      try { const d = await buildPdf(); d.save(fileName()); } catch (_) { alert("Não foi possível gerar o PDF. Tente de novo."); }
-      b.textContent = t; b.disabled = false;
-    });
-    show(steps.length - 1);
-    sendReport();
+    R = analyseExisting(lead); renderResult();
   });
 
-  const fileName = () => "diagnostico-" + (R.negocio.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-zA-Z0-9]+/g, "-").replace(/(^-|-$)/g, "").toLowerCase() || "negocio") + ".pdf";
+  document.getElementById("see2").addEventListener("click", () => {
+    const lead = {
+      nome: document.getElementById("s_nome").value.trim(), cidade: document.getElementById("s_cidade").value.trim(),
+      whats: document.getElementById("s_whats").value.trim(), email: document.getElementById("s_email").value.trim(),
+      ideia: document.getElementById("s_ideia").value.trim().slice(0, 200), seis: document.getElementById("s_seis").value.trim().slice(0, 600),
+      negocio: "", segmento: "", instagram: "", equipe: "", faturamento: "", resolver: ""
+    };
+    const miss = [];
+    if (!lead.nome) miss.push("seu nome");
+    if (lead.whats.replace(/\D/g, "").length < 10) miss.push("um WhatsApp com DDD");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email)) miss.push("um e-mail válido");
+    if (miss.length) { document.getElementById("sinfo-err").textContent = "Falta preencher " + miss.join(", ") + "."; return; }
+    if (document.getElementById("s_site_url").value) return;
+    R = analyseStarter(lead); renderResult();
+  });
 
-  // envia o relatório por e-mail (para o Frigo e para o visitante)
+  const fileName = () => "diagnostico-" + ((R.mode === "starter" ? R.nome : R.negocio).normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-zA-Z0-9]+/g, "-").replace(/(^-|-$)/g, "").toLowerCase() || "negocio") + ".pdf";
+
+  /* ===================== ENVIO POR E-MAIL ===================== */
   async function sendReport(){
     try {
       const d = await buildPdf();
       const pdf = d.output("datauristring").split(",")[1];
       const res = await fetch("/api/diagnostico", { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify({
-        nome:R.nome, negocio:R.negocio, segmento:R.segmento, instagram:R.instagram, whats:R.whats, email:R.email,
-        equipe:R.equipe, faturamento:R.faturamento, seis:R.seis, resolver:R.resolver,
+        modo: R.mode === "starter" ? "Quer abrir um negócio" : "Já tem negócio",
+        nome:R.nome, negocio:R.negocio || (R.ideia ? "Ideia: " + R.ideia : "Ainda não tem negócio"), segmento:R.segmento, instagram:R.instagram,
+        whats:R.whats, email:R.email, cidade:R.cidade || "", equipe:R.equipe, faturamento:R.faturamento, seis:R.seis, resolver:R.resolver,
+        perfil: R.profile || null, modelos: R.models.map(m => m.name),
         total:R.total, challenge:R.challenge, scores:R.scores.map(s => ({ area:s.key, nota:s.p })),
-        told:R.told.map(t => ({ dor:t.q, frequencia: t.sev === 0 ? "Acontece" : "Às vezes" })),
-        gargalo: R.high ? "Tempo na operação (negócio bem estruturado)" : R.prio.map(p => p.key).join(" e "),
+        told:R.told.map(t => ({ dor:t.q, frequencia: t.sev === 0 ? (R.mode === "starter" ? "É o caso" : "Acontece") : (R.mode === "starter" ? "Em parte" : "Às vezes") })),
+        gargalo: R.high ? R.stuckTitle : R.prio.map(p => p.key).join(" e "),
         prio:R.prio.map(p => p.key), path:R.path, pitch:R.pitch.map(plain), pdf, filename:fileName()
       })});
       const j = res.ok ? await res.json() : {};
@@ -580,6 +750,7 @@
     } catch (_) {}
   }
 
+  /* ===================== PDF ===================== */
   function loadJsPDF(){
     return new Promise((ok, fail) => {
       if (window.jspdf) return ok();
@@ -594,6 +765,8 @@
     const W = 210, M = 18, CW = W - 2 * M; let y = 0;
     const NAVY = [11,30,58], GRAY = [90,97,112], BRASS = [156,122,62], GOLD = [212,178,118], LINE = [226,223,215], INK = [21,24,30], PAPER = [241,237,228];
     const COL = {1:[178,58,42], 2:[156,122,62], 3:[47,107,79]};
+    const SOFT = {1:[201,120,102], 2:[196,165,110], 3:[110,150,126]};
+    const ST = R.mode === "starter";
     const header = (sub) => {
       d.setFillColor(...NAVY); d.rect(0, 0, W, 30, "F");
       d.setTextColor(255,255,255); d.setFont("times","normal"); d.setFontSize(20); d.text("Frigo Jr", M, 15);
@@ -617,39 +790,31 @@
       });
       y += lh;
     };
-    const para = (t, x, maxW, size, color, style = "normal", lh = 4.5) => {
-      d.setFont("helvetica", style); d.setFontSize(size); d.setTextColor(...color);
-      const l = d.splitTextToSize(t, maxW); d.text(l, x, y); y += l.length * lh; return l.length;
-    };
 
-    // ---------- página 1: nota e o que está travando
-    header("Diagnóstico 360° do negócio");
+    // ---------- página 1
+    header(ST ? "Diagnóstico para quem vai empreender" : "Diagnóstico 360° do negócio");
     y = 44;
-    d.setFont("helvetica","normal"); d.setTextColor(...GRAY); d.setFontSize(10); d.text(`Preparado para ${R.nome}`, M, y);
-    y += 9; d.setTextColor(...NAVY); d.setFont("times","normal"); d.setFontSize(24); d.text(R.negocio, M, y);
-    y += 7; d.setFont("helvetica","normal"); d.setFontSize(10); d.setTextColor(...GRAY); d.text(R.segmento + (R.instagram ? "   |   @" + R.instagram : ""), M, y);
-    const lv = level(R.total);
+    d.setFont("helvetica","normal"); d.setTextColor(...GRAY); d.setFontSize(10); d.text(ST ? "Diagnóstico de prontidão para empreender" : `Preparado para ${R.nome}`, M, y);
+    y += 9; d.setTextColor(...NAVY); d.setFont("times","normal"); d.setFontSize(24); d.text(R.title, M, y);
+    y += 7; d.setFont("helvetica","normal"); d.setFontSize(10); d.setTextColor(...GRAY); d.text(d.splitTextToSize(R.subtitle, CW)[0], M, y);
     y += 15; d.setFont("times","normal"); d.setFontSize(38); d.setTextColor(...NAVY); d.text(String(R.total), M, y);
     const tw = d.getTextWidth(String(R.total));
     d.setFont("helvetica","normal"); d.setFontSize(10); d.setTextColor(...GRAY); d.text("de 100", M + tw + 3, y);
-    d.setFontSize(13); d.setTextColor(...COL[R.high ? 3 : lv.c]); d.text(`Nota geral: ${R.high ? "Bem estruturado" : lv.t}`, W - M, y - 2, {align:"right"});
+    d.setFontSize(13); d.setTextColor(...COL[R.lv.c]); d.text(`${ST ? "Prontidão" : "Nota geral"}: ${R.lv.t}`, W - M, y - 2, {align:"right"});
 
-    // caixa "o que está travando"
-    y += 9; const g = detail(R.prio[0]); const top = y;
-    const tTitle = R.high ? "O seu tempo na operação" : R.prio[0].key + (R.prio[1].key !== R.prio[0].key ? " e " + R.prio[1].key.toLowerCase() : "");
+    y += 9; const g = R.detail(R.prio[0]); const top = y;
     d.setFont("helvetica","normal"); d.setFontSize(10);
     const il = d.splitTextToSize(g.insight, CW - 16), cl = d.splitTextToSize(g.cost, CW - 16);
     const boxH = 26 + il.length * 4.6 + cl.length * 4.6;
     d.setFillColor(...PAPER); d.rect(M, top, CW, boxH, "F"); d.setFillColor(...BRASS); d.rect(M, top, 1.6, boxH, "F");
-    y = top + 9; d.setFont("helvetica","bold"); d.setFontSize(8.5); d.setTextColor(...BRASS); d.text(R.high ? "O QUE LIMITA O PRÓXIMO SALTO" : "O QUE ESTÁ TRAVANDO O SEU NEGÓCIO", M + 8, y);
-    y += 9; d.setFont("times","normal"); d.setFontSize(19); d.setTextColor(...NAVY); d.text(tTitle, M + 8, y);
+    y = top + 9; d.setFont("helvetica","bold"); d.setFontSize(8.5); d.setTextColor(...BRASS); d.text(R.stuckLabel.toUpperCase(), M + 8, y);
+    y += 9; d.setFont("times","normal"); d.setFontSize(19); d.setTextColor(...NAVY); d.text(R.stuckTitle, M + 8, y);
     y += 7; d.setFont("helvetica","normal"); d.setFontSize(10); d.setTextColor(...INK); d.text(il, M + 8, y); y += il.length * 4.6;
     d.setFont("helvetica","bold"); d.setTextColor(...COL[1]); d.text(cl, M + 8, y);
     y = top + boxH + 12;
 
-    title("Visão 360° por área"); y += 6;
+    title(R.chartTitle); y += 6;
     {
-      const SOFT = {1:[201,120,102], 2:[196,165,110], 3:[110,150,126]};
       const cx = M + 40, cy = y + 37, r = 26, n = R.scores.length;
       const pt = (i, rr) => { const a = (-90 + i * 360 / n) * Math.PI / 180; return [cx + rr * Math.cos(a), cy + rr * Math.sin(a)]; };
       d.setLineWidth(0.15); d.setDrawColor(232,229,222);
@@ -659,17 +824,16 @@
       const segs = P.slice(1).map((q, i) => [q[0] - P[i][0], q[1] - P[i][1]]);
       try { d.saveGraphicsState(); d.setGState(new d.GState({ opacity: 0.12 })); d.setFillColor(...NAVY); d.lines(segs, P[0][0], P[0][1], [1, 1], "F", true); d.restoreGraphicsState(); } catch (_) {}
       d.setLineWidth(0.4); d.setDrawColor(...NAVY); d.lines(segs, P[0][0], P[0][1], [1, 1], "S", true);
-      P.forEach(([x, yy], i) => { d.setFillColor(...SOFT[level(R.scores[i].p).c]); d.circle(x, yy, 0.9, "F"); });
+      P.forEach(([x, yy], i) => { d.setFillColor(...SOFT[R.levelOf(R.scores[i].p).c]); d.circle(x, yy, 0.9, "F"); });
       d.setLineWidth(0.2);
       R.scores.forEach((s, i) => {
-        const [lx, ly] = pt(i, r + 5); const c = Math.cos((-90 + i * 360 / n) * Math.PI / 180);
+        const ang = (-90 + i * 360 / n); const [lx, ly] = pt(i, r + 5); const c = Math.cos(ang * Math.PI / 180), sn = Math.sin(ang * Math.PI / 180);
         d.setFont("helvetica","normal"); d.setFontSize(8); d.setTextColor(...GRAY);
-        d.text(s.key, lx, ly + (i === 0 ? -1 : i === n / 2 ? 3.3 : 1.3), { align: c > 0.3 ? "left" : c < -0.3 ? "right" : "center" });
+        d.text(s.key, lx, ly + (sn < -0.9 ? -1 : sn > 0.9 ? 3.3 : 1.3), { align: c > 0.3 ? "left" : c < -0.3 ? "right" : "center" });
       });
-      // medidores à direita, finos e sem números
       const lx0 = M + 96; let ry = y + 8;
       R.scores.forEach(s => {
-        const l = level(s.p);
+        const l = R.levelOf(s.p);
         d.setFont("helvetica","normal"); d.setFontSize(9.5); d.setTextColor(...INK); d.text(s.key, lx0, ry);
         d.setFontSize(8); d.setTextColor(...SOFT[l.c]); d.text(l.t, W - M, ry, { align: "right" });
         const full = W - M - lx0;
@@ -680,38 +844,45 @@
       y += 76;
     }
 
-    y += 4; const cols = [["Equipe", R.equipe], ["Faturamento hoje", R.faturamento + "/mês"], ["Segmento", R.segmento]];
-    const cw3 = CW / 3;
+    y += 4; const cw3 = CW / 3;
     d.setDrawColor(...LINE); d.line(M, y - 4, W - M, y - 4);
-    y += 2; cols.forEach(([k, v], i) => { d.setFont("helvetica","normal"); d.setFontSize(8.5); d.setTextColor(...GRAY); d.text(k, M + i * cw3, y);
-      d.setFont("helvetica","bold"); d.setFontSize(10); d.setTextColor(...NAVY); d.text(d.splitTextToSize(v, cw3 - 4), M + i * cw3, y + 5); });
-    y += 18; title("Seu desafio principal"); y += 7;
-    d.setFont("times","italic"); d.setFontSize(15); d.setTextColor(...BRASS); d.text(`"${R.challenge}"`, M, y);
-    if (R.resolver) { y += 7; d.setFont("helvetica","normal"); d.setFontSize(9.5); d.setTextColor(...INK);
-      const rl = d.splitTextToSize("O que precisa resolver: " + R.resolver, CW).slice(0, 2); d.text(rl, M, y); y += (rl.length - 1) * 4.4; }
+    y += 2; R.cols.forEach(([k, v], i) => { d.setFont("helvetica","normal"); d.setFontSize(8.5); d.setTextColor(...GRAY); d.text(k, M + i * cw3, y);
+      d.setFont("helvetica","bold"); d.setFontSize(10); d.setTextColor(...NAVY); d.text(d.splitTextToSize(v || "-", cw3 - 4), M + i * cw3, y + 5); });
+    y += 18;
+    if (!ST) {
+      title("Seu desafio principal"); y += 7;
+      d.setFont("times","italic"); d.setFontSize(15); d.setTextColor(...BRASS); d.text(`"${R.challenge}"`, M, y);
+      if (R.resolver) { y += 7; d.setFont("helvetica","normal"); d.setFontSize(9.5); d.setTextColor(...INK);
+        const rl = d.splitTextToSize("O que precisa resolver: " + R.resolver, CW).slice(0, 2); d.text(rl, M, y); }
+    } else if (R.ideia) {
+      title("Sua ideia"); y += 7;
+      d.setFont("times","italic"); d.setFontSize(15); d.setTextColor(...BRASS); d.text(d.splitTextToSize(`"${R.ideia}"`, CW).slice(0, 2), M, y);
+    }
 
-    // ---------- página 2: o que fazer primeiro + o que você contou
+    // ---------- página 2
     d.addPage(); header("O que fazer primeiro"); y = 46;
     title("O que fazer primeiro"); y += 9;
-    const blocks = R.high ? [["Otimização", OPTIMIZE]] : R.prio.map(p => [p.key, p]);
-    const colW = blocks.length > 1 ? (CW - 8) / 2 : CW; const y0 = y; let hMax = 0;
-    blocks.forEach(([name, p], i) => {
-      const x = M + i * (colW + 8); y = y0;
-      d.setFont("helvetica","bold"); d.setFontSize(11.5); d.setTextColor(...BRASS); d.text(name, x, y); y += 7;
-      p.steps.forEach((st, k) => {
-        d.setFillColor(...NAVY); d.circle(x + 2.6, y - 1.3, 2.6, "F");
-        d.setFont("helvetica","bold"); d.setFontSize(8); d.setTextColor(255,255,255); d.text(String(k + 1), x + 2.6, y - 0.2, {align:"center"});
-        d.setFont("helvetica","normal"); d.setFontSize(9.8); d.setTextColor(...INK);
-        const l = d.splitTextToSize(st, colW - 9); d.text(l, x + 8, y); y += l.length * 4.5 + 3;
+    {
+      const blocks = R.todoBlocks;
+      const colW = blocks.length > 1 ? (CW - 8) / 2 : CW; const y0 = y; let hMax = 0;
+      blocks.forEach(([name, p], i) => {
+        const x = M + i * (colW + 8); y = y0;
+        d.setFont("helvetica","bold"); d.setFontSize(11.5); d.setTextColor(...BRASS); d.text(name, x, y); y += 7;
+        p.steps.forEach((st, k) => {
+          d.setFillColor(...NAVY); d.circle(x + 2.6, y - 1.3, 2.6, "F");
+          d.setFont("helvetica","bold"); d.setFontSize(8); d.setTextColor(255,255,255); d.text(String(k + 1), x + 2.6, y - 0.2, {align:"center"});
+          d.setFont("helvetica","normal"); d.setFontSize(9.8); d.setTextColor(...INK);
+          const l = d.splitTextToSize(st, colW - 9); d.text(l, x + 8, y); y += l.length * 4.5 + 3;
+        });
+        y += 1; rich(`**O objetivo:** ${p.gain}`, x, colW, 9.8, INK, BRASS);
+        hMax = Math.max(hMax, y - y0);
       });
-      y += 1; rich(`**O objetivo:** ${p.gain}`, x, colW, 9.8, INK, BRASS);
-      hMax = Math.max(hMax, y - y0);
-    });
-    y = y0 + hMax + 6;
+      y = y0 + hMax + 6;
+    }
     {
       const t1 = "Parece simples no papel.";
       d.setFont("times","normal"); d.setFontSize(14.5);
-      const t2 = d.splitTextToSize("O difícil é fazer acontecer no meio da rotina, com o negócio rodando.", CW - 20);
+      const t2 = d.splitTextToSize(ST ? "O difícil é tirar do papel sem perder dinheiro, tempo e fôlego no caminho." : "O difícil é fazer acontecer no meio da rotina, com o negócio rodando.", CW - 20);
       const h = 14 + 9 + t2.length * 6.4 + 10 + 6;
       d.setFillColor(...NAVY); d.rect(M, y, CW, h, "F"); d.setFillColor(...GOLD); d.rect(M, y, 1.8, h, "F");
       let ty = y + 15;
@@ -720,8 +891,18 @@
       d.setFont("times","italic"); d.setFontSize(18); d.setTextColor(...GOLD); d.text("É aí que um advisor faz a diferença.", M + 10, ty);
       y += h + 12;
     }
-
-    if (R.told.length) {
+    if (ST) {
+      title("Negócios que combinam com o seu perfil"); y += 4;
+      R.models.forEach((m, i) => {
+        y += 6;
+        d.setFont("helvetica","bold"); d.setFontSize(8); d.setTextColor(...BRASS); d.text(i === 0 ? "MAIS INDICADO" : "TAMBÉM COMBINA", M, y);
+        d.setFont("times","normal"); d.setFontSize(14); d.setTextColor(...NAVY); d.text(m.name, M, y + 6);
+        d.setFont("helvetica","normal"); d.setFontSize(9.5); d.setTextColor(...GRAY);
+        const l = d.splitTextToSize(m.why + (m.reasons.length ? " Combina porque " + m.reasons.slice(0, 2).join(" e ") + "." : ""), CW - 62);
+        d.text(l, M + 62, y + 1.5); y += Math.max(9, l.length * 4.4) + 3;
+        d.setDrawColor(...LINE); d.line(M, y, W - M, y);
+      });
+    } else if (R.told.length) {
       title("O que você me contou"); y += 3;
       R.told.slice(0, 7).forEach(t => {
         d.setFont("helvetica","normal"); d.setFontSize(9.5);
@@ -732,9 +913,9 @@
       });
     }
 
-    // ---------- página 3: a recomendação (o momento de encantar)
+    // ---------- página 3: recomendação
     d.addPage(); header("Minha recomendação"); y = 46;
-    d.setFont("helvetica","bold"); d.setFontSize(8.5); d.setTextColor(...BRASS); d.text(`PARA ${R.negocio.toUpperCase()}`, M, y);
+    d.setFont("helvetica","bold"); d.setFontSize(8.5); d.setTextColor(...BRASS); d.text(`PARA ${(ST ? R.nome : R.negocio).toUpperCase()}`, M, y);
     y += 9; title("Minha recomendação"); y += 6;
     {
       const boxTop = y, startY = y + 12;
@@ -745,30 +926,7 @@
       y = startY; R.pitch.forEach((t, i) => { rich(t, M + 9, CW - 18, sizes[i], i === 0 ? [255,255,255] : [205,212,226], i === 0 ? GOLD : [255,255,255]); y += 3.4; });
       y = boxTop + pH + 12;
     }
-
-    // hoje → o que a pessoa quer
-    {
-      title("Onde você está e aonde quer chegar"); y += 7;
-      const bw2 = (CW - 22) / 2;
-      d.setFont("times","italic"); d.setFontSize(12.5);
-      const want = d.splitTextToSize(R.seis || R.challenge, bw2 - 12).slice(0, 6);
-      d.setFont("times","normal"); d.setFontSize(14);
-      const fatL = d.splitTextToSize(R.faturamento + " por mês", bw2 - 12);
-      const bh2 = Math.max(18 + want.length * 5.4, 25 + fatL.length * 6);
-      d.setFillColor(...PAPER); d.rect(M, y, bw2, bh2, "F");
-      d.setFont("helvetica","bold"); d.setFontSize(8); d.setTextColor(...GRAY); d.text("HOJE", M + 6, y + 8);
-      d.setFont("times","normal"); d.setFontSize(14); d.setTextColor(...NAVY); d.text(fatL, M + 6, y + 17);
-      d.setFont("helvetica","normal"); d.setFontSize(9); d.setTextColor(...GRAY); d.text(R.equipe, M + 6, y + 17 + fatL.length * 6);
-      const ax = M + bw2 + 4; d.setDrawColor(...BRASS); d.setLineWidth(0.9); d.line(ax, y + bh2 / 2, ax + 12, y + bh2 / 2);
-      d.setFillColor(...BRASS); d.triangle(ax + 14, y + bh2 / 2, ax + 10, y + bh2 / 2 - 2.6, ax + 10, y + bh2 / 2 + 2.6, "F"); d.setLineWidth(0.2);
-      const gx = M + bw2 + 22; d.setFillColor(...NAVY); d.rect(gx, y, bw2, bh2, "F");
-      d.setFont("helvetica","bold"); d.setFontSize(8); d.setTextColor(...GOLD); d.text(R.seis ? "EM 6 MESES, VOCÊ GOSTARIA DE" : "O QUE VOCÊ MAIS QUER", gx + 6, y + 8);
-      d.setFont("times","italic"); d.setFontSize(12.5); d.setTextColor(255,255,255); d.text(want, gx + 6, y + 16);
-      y += bh2 + 7;
-      rich(R.high ? `O caminho: **otimizar a operação** para o seu tempo ir para o crescimento.` : `O caminho: **destravar ${R.prio[0].key.toLowerCase()}${R.prio[1].key !== R.prio[0].key ? " e " + R.prio[1].key.toLowerCase() : ""}**, com um plano claro e execução ao seu lado.`, M, CW, 10.2, INK, NAVY);
-      y += 8;
-    }
-
+    y += 2;
     title("As frentes que vou usar com você"); y += 8;
     R.path.forEach(f => {
       d.setFillColor(...BRASS); d.rect(M, y - 4, 1.4, 6, "F");
@@ -777,14 +935,13 @@
       const l = d.splitTextToSize(FRENTES[f], CW - 40); d.text(l, M + 40, y); y += Math.max(l.length * 4.5, 5) + 6;
     });
 
-    // ---------- página 4: como vamos fazer + por que comigo + contato
-    d.addPage(); header("Próximos passos"); y = 46;
-    title("Como vamos fazer juntos"); y += 12;
+    // ---------- página 4: próximos passos
+    y += 10; title("Como vamos fazer juntos"); y += 12;
     {
       const stepsR = [
-        ["Conversa de diagnóstico", "Leio o seu resultado com você e aprofundamos números, dores e objetivos."],
-        ["Plano sob medida", R.high ? "Prioridades e metas para otimizar a operação e liberar o seu tempo." : `Prioridades, metas e o passo a passo para destravar ${R.prio[0].key.toLowerCase()}.`],
-        ["Mão na massa", "Execução junto com você e sua equipe, com acompanhamento de perto."]
+        ["Conversa de diagnóstico", ST ? "Leio o seu resultado com você e aprofundamos ideia, recursos e objetivos." : "Leio o seu resultado com você e aprofundamos números, dores e objetivos."],
+        ["Plano sob medida", R.stepTwo],
+        ["Mão na massa", ST ? "Abertura feita junto com você, com acompanhamento de perto nos primeiros passos." : "Execução junto com você e sua equipe, com acompanhamento de perto."]
       ];
       const sw3 = CW / 3; const cy0 = y;
       d.setDrawColor(...BRASS); d.setLineWidth(0.6); d.line(M + 5, cy0, M + 2 * sw3 + 5, cy0); d.setLineWidth(0.2);
@@ -799,10 +956,10 @@
       });
       y = cy0 + hM + 14;
     }
-
+    d.addPage(); header("Próximos passos"); y = 46;
     title("Por que comigo"); y += 8;
     {
-      const why = [["20+ anos", "em estratégia, marketing, vendas e gestão"], ["200+", "empresas atendidas, de todos os portes"], ["Ao vivo", "nada de curso ou vídeo gravado"], ["Sob medida", "um plano para o seu negócio, não uma fórmula"]];
+      const why = [["20+ anos", "em estratégia, marketing, vendas e gestão"], ["200+", "empresas atendidas, de todos os portes"], ["Ao vivo", "nada de curso ou vídeo gravado"], ["Sob medida", "um plano para você, não uma fórmula"]];
       const w4 = CW / 4;
       why.forEach(([k, v], i) => {
         const x = M + i * w4;
@@ -811,11 +968,10 @@
       });
       y += 28;
     }
-
     {
       const ct = y, chH = 78;
       d.setFillColor(...NAVY); d.rect(M, ct, CW, chH, "F"); d.setFillColor(...GOLD); d.rect(M, ct, CW, 1.6, "F");
-      y = ct + 17; d.setFont("times","normal"); d.setFontSize(22); d.setTextColor(255,255,255); d.text("Vamos colocar a mão na massa?", M + 10, y);
+      y = ct + 17; d.setFont("times","normal"); d.setFontSize(22); d.setTextColor(255,255,255); d.text(ST ? "Vamos tirar a sua ideia do papel?" : "Vamos colocar a mão na massa?", M + 10, y);
       y += 9; d.setFont("helvetica","normal"); d.setFontSize(10.4); d.setTextColor(205,212,226);
       const cl2 = d.splitTextToSize(`${R.nome.split(" ")[0]}, o diagnóstico mostrou o caminho. Agora é fazer acontecer. Me chame no WhatsApp: eu leio o seu resultado com você e mostro, na prática, por onde começar.`, CW - 20);
       d.text(cl2, M + 10, y); y += cl2.length * 4.8 + 2;
@@ -823,7 +979,7 @@
       y += 8; const bw = 92, bh = 13;
       d.setFillColor(31,168,85); d.rect(M + 10, y, bw, bh, "F");
       d.setFont("helvetica","bold"); d.setFontSize(11); d.setTextColor(255,255,255); d.text("Falar com o Frigo no WhatsApp", M + 10 + bw / 2, y + 8.3, {align:"center"});
-      d.link(M + 10, y, bw, bh, { url: waUrl(`Olá, Frigo! Recebi o diagnóstico 360° de ${R.negocio} (nota ${R.total}/100) e quero conversar sobre o resultado.`) });
+      d.link(M + 10, y, bw, bh, { url: waUrl(ST ? `Olá, Frigo! Recebi o meu diagnóstico para abrir um negócio (prontidão ${R.total}/100) e quero conversar sobre o resultado.` : `Olá, Frigo! Recebi o diagnóstico 360° de ${R.negocio} (nota ${R.total}/100) e quero conversar sobre o resultado.`) });
       d.setDrawColor(...GOLD); d.setLineWidth(0.4); d.rect(M + 10 + bw + 6, y, 52, bh, "S"); d.setLineWidth(0.2);
       d.setTextColor(...GOLD); d.text("frigojr.com.br", M + 10 + bw + 6 + 26, y + 8.3, {align:"center"});
       d.link(M + 10 + bw + 6, y, 52, bh, { url: "https://frigojr.com.br" });
