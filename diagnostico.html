@@ -105,7 +105,7 @@
   .gain h3{font-size:1.45rem}
   .gain p{margin:8px 0 0;color:var(--gray)}
   .gain p.up{color:var(--ink)}
-  .gain p.up::before{content:"O ganho: ";font-weight:600;color:var(--green)}
+  .gain p.up::before{content:"O objetivo: ";font-weight:600;color:var(--brass)}
   .pitch{margin-top:20px;background:var(--navy);color:#DCE2EC;padding:clamp(26px,4vw,40px)}
   .pitch p{margin:0;font-size:1.12rem;line-height:1.6}
   .pitch p + p{margin-top:14px}
@@ -153,18 +153,18 @@
   @media (min-width:760px){.result-head{grid-template-columns:1fr auto}}
   .result-head h1{font-size:clamp(2.3rem,5vw,3.6rem);line-height:1.05}
   .score{width:168px;height:168px;border-radius:50%;display:grid;place-items:center;text-align:center;background:conic-gradient(var(--navy) calc(var(--p)*1%), var(--line) 0)}
-  .score div{width:136px;height:136px;border-radius:50%;background:var(--bg);display:grid;place-content:center}
+  .score div{width:156px;height:156px;border-radius:50%;background:var(--bg);display:grid;place-content:center}
   .score b{font-family:var(--serif);font-weight:400;font-size:3rem;line-height:1;color:var(--navy)}
   .score span{font-size:.85rem;color:var(--gray)}
   .bars{margin-top:48px;border-top:1px solid var(--line)}
   .bar-row{display:grid;grid-template-columns:120px 1fr 120px;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
   @media (max-width:560px){.bar-row{grid-template-columns:96px 1fr;}.bar-row .lvl{grid-column:2}}
-  .bar-row b{font-weight:600}
-  .bar-track{height:10px;background:var(--line)}
+  .bar-row b{font-weight:500}
+  .bar-track{height:4px;background:#ECE9E2;border-radius:2px;overflow:hidden}
   .bar-fill{height:100%}
-  .lvl{font-size:.9rem;font-weight:600}
-  .l1{color:var(--red)}.l2{color:var(--brass)}.l3{color:var(--green)}
-  .f1{background:var(--red)}.f2{background:var(--brass)}.f3{background:var(--green)}
+  .lvl{font-size:.88rem;font-weight:500}
+  .l1{color:#B8634F}.l2{color:#A88A52}.l3{color:#5E8A70}
+  .f1{background:#C97866}.f2{background:#C4A56E}.f3{background:#6E967E}
   .block{margin-top:64px}
   .block h2{font-size:clamp(1.9rem,3.6vw,2.6rem)}
   .prio{margin-top:24px;display:grid;gap:14px}
@@ -316,48 +316,48 @@
       insight:"Sem um rumo claro, o esforço se espalha e o negócio cresce menos do que poderia.",
       cost:"Enquanto o rumo não está claro, cada decisão é tomada no improviso e o esforço não vira crescimento.",
       steps:["Definir aonde o negócio quer chegar em 12 meses, em números","Escolher o público e a oferta que mais trazem resultado","Cortar o que consome energia e não leva ao objetivo"],
-      gain:"foco total no que traz resultado, e não no que só ocupa o seu tempo." },
+      gain:"ter foco no que traz resultado, e não no que só ocupa o seu tempo." },
     { key:"Marketing", frente:"Execução",
       pains:["Invisto (ou já investi) em marketing e não sei se deu retorno.",
              "Os clientes chegam de forma irregular: tem mês bom e mês fraco."],
       insight:"O marketing ainda não funciona como um canal previsível de clientes, e o investimento não está ligado às vendas.",
       cost:"Sem medir, você continua investindo no escuro e depende dos meses bons para compensar os fracos.",
       steps:["Medir de onde vêm os clientes e quanto custa cada um","Concentrar o investimento nos canais que dão retorno","Criar uma rotina constante de conteúdo e campanhas"],
-      gain:"um marketing que atrai clientes todo mês, com retorno que você acompanha." },
+      gain:"ter um marketing que atraia clientes com constância e um retorno que você consiga acompanhar." },
     { key:"Vendas", frente:"Estrutura",
       pains:["Perco vendas por falta de acompanhamento do cliente.",
              "Não sei exatamente quanto vendi na semana nem quanto falta para a meta."],
       insight:"Existem vendas ficando pelo caminho por falta de processo e de acompanhamento.",
       cost:"Cada cliente sem acompanhamento é uma venda que pode ir para o concorrente.",
       steps:["Desenhar as etapas da venda, do primeiro contato ao fechamento","Criar uma rotina de acompanhamento de clientes","Definir metas semanais e acompanhar os números"],
-      gain:"oportunidades recuperadas e um faturamento que você consegue prever." },
+      gain:"recuperar oportunidades e ter um faturamento mais previsível." },
     { key:"Operação", frente:"Estrutura",
       pains:["Se eu me afasto por uma semana, o negócio trava.",
              "Passo o dia apagando incêndios que outras pessoas poderiam resolver."],
       insight:"O negócio depende demais de você, e o seu tempo vai para a operação em vez da gestão.",
       cost:"Enquanto tudo depende de você, o negócio só cresce até onde o seu dia aguenta.",
       steps:["Listar o que só você faz e o que pode ser delegado","Documentar os processos que mais geram incêndios","Criar uma rotina de gestão semanal com a equipe"],
-      gain:"um negócio que roda sem você e tempo livre para pensar o crescimento." },
+      gain:"ter um negócio que não dependa de você o tempo todo e tempo para pensar o crescimento." },
     { key:"Finanças", frente:"Estrutura",
       pains:["O dinheiro entra, mas no fim do mês não sobra.",
              "Não sei qual produto ou serviço realmente me dá lucro."],
       insight:"Falta clareza sobre margem e caixa, e isso faz o dinheiro escapar sem você perceber.",
       cost:"Todo mês sem margem e caixa claros é dinheiro que escapa sem você ver.",
       steps:["Calcular a margem real dos principais produtos ou serviços","Montar uma previsão de caixa simples para os próximos meses","Separar e controlar custos fixos e variáveis"],
-      gain:"saber onde ganha, onde perde e fazer sobrar dinheiro de verdade." },
+      gain:"saber onde ganha e onde perde, para fazer o dinheiro sobrar." },
     { key:"Pessoas", frente:"Workshop",
       pains:["As funções da equipe não são claras: todo mundo faz um pouco de tudo.",
              "Tenho dificuldade de encontrar, treinar ou manter boas pessoas."],
       insight:"A equipe ainda não tem papéis e rotinas claras, e por isso depende de você para quase tudo.",
       cost:"Sem papéis claros, o seu tempo vai para resolver o que a equipe poderia resolver sozinha.",
       steps:["Definir funções e responsabilidades de cada pessoa","Criar rotinas e indicadores simples para a equipe","Treinar na prática, dentro do dia a dia do negócio"],
-      gain:"um time que entrega com autonomia e não depende de você para tudo." }
+      gain:"ter um time que entregue com autonomia, sem depender de você para tudo." }
   ];
   const OPTIMIZE = {
     insight:"Nada crítico está travando o negócio. O que limita o próximo salto é o tempo que a operação ainda toma de você.",
     cost:"Negócio bem estruturado que não otimiza para de crescer, porque o dono continua preso no dia a dia.",
     steps:["Mapear e enxugar os processos que mais tomam tempo","Automatizar rotinas repetitivas","Reservar tempo fixo para estratégia, expansão e novas receitas"],
-    gain:"mais tempo para olhar o negócio de forma macro e planejar o próximo nível."
+    gain:"ter mais tempo para olhar o negócio de forma macro e planejar o próximo nível."
   };
   const CHALLENGES = [
     ["Fazer sobrar dinheiro no fim do mês", "Finanças"],
@@ -459,12 +459,12 @@
     const pitch = high ? [
       `${first}, o seu negócio está bem estruturado, e isso é raro. O próximo nível não é consertar, é **otimizar**.`,
       `Enxugar processos, automatizar rotinas e tirar de você o que a equipe pode fazer. O resultado é **mais tempo para olhar o negócio de forma macro**: expansão, novas receitas e os próximos anos.`,
-      ...(goal ? [`Você quer chegar a **${lc1(lead.meta)}** por mês em 12 meses. Com a operação otimizada, o seu tempo vai para o que faz esse salto acontecer.`] : []),
+      ...(goal ? [`Você quer chegar a **${lc1(lead.meta)}** por mês em 12 meses. Otimizar a operação é o que libera o seu tempo para trabalhar nesse objetivo.`] : []),
       `Você disse que quer **${lc1(ch[0])}**. É por aí que eu começaria, junto com você.`
     ] : [
       `${first}, o que está travando o seu negócio hoje é **${a1}**${a2 !== a1 ? `, e logo em seguida **${a2}**` : ""}. Você mesmo disse que o que mais quer é **${lc1(ch[0])}**, e isso não acontece enquanto esses pontos não forem resolvidos.`,
-      ...(goal ? [`Você quer sair de **${lc1(lead.faturamento)}** para **${lc1(lead.meta)}** por mês em 12 meses. Esse salto não vem de trabalhar mais. Vem de **destravar ${a1} e ${a2}**.`] : []),
-      `Os primeiros passos parecem simples no papel. O difícil é fazer acontecer no meio da rotina, com o negócio rodando. **É exatamente aí que eu entro**: com um plano feito para o seu negócio e a mão na massa junto com você até virar resultado.`
+      ...(goal ? [`Você quer sair de **${lc1(lead.faturamento)}** para **${lc1(lead.meta)}** por mês em 12 meses. Para esse salto, o primeiro passo é **destravar ${a1} e ${a2}**.`] : []),
+`Os primeiros passos parecem simples no papel. O difícil é fazer acontecer no meio da rotina, com o negócio rodando. **É exatamente aí que eu entro**: com um plano feito para o seu negócio e a mão na massa junto com você para colocá-lo em prática.`
     ];
     return { ...lead, scores, total, challenge: ch[0], told, high, prio, path, pitch, date: new Date().toLocaleDateString("pt-BR") };
   }
@@ -542,7 +542,7 @@
         ${!/não informar/.test(R.faturamento + R.meta) ? `<div class="goal">
           <div class="now"><small>Hoje</small><b>${esc(R.faturamento)} por mês</b></div>
           <div class="arrow" aria-hidden="true"></div>
-          <div class="then"><small>Em 12 meses</small><b>${esc(R.meta)} por mês</b></div>
+          <div class="then"><small>Sua meta em 12 meses</small><b>${esc(R.meta)} por mês</b></div>
         </div>` : ""}
         <div class="frentes">${R.path.map(f => `<div><b>${f}</b><p>${FRENTES[f]}</p></div>`).join("")}</div>
       </div>
@@ -656,35 +656,35 @@
 
     title("Visão 360° por área"); y += 6;
     {
-      const cx = M + 40, cy = y + 37, r = 27, n = R.scores.length;
+      const SOFT = {1:[201,120,102], 2:[196,165,110], 3:[110,150,126]};
+      const cx = M + 40, cy = y + 37, r = 26, n = R.scores.length;
       const pt = (i, rr) => { const a = (-90 + i * 360 / n) * Math.PI / 180; return [cx + rr * Math.cos(a), cy + rr * Math.sin(a)]; };
-      d.setLineWidth(0.25); d.setDrawColor(...LINE);
-      [1/3, 2/3, 1].forEach(f => { for (let i = 0; i < n; i++) { const [x1, y1] = pt(i, r * f), [x2, y2] = pt((i + 1) % n, r * f); d.line(x1, y1, x2, y2); } });
+      d.setLineWidth(0.15); d.setDrawColor(232,229,222);
+      [0.25, 0.5, 0.75, 1].forEach(f => { for (let i = 0; i < n; i++) { const [x1, y1] = pt(i, r * f), [x2, y2] = pt((i + 1) % n, r * f); d.line(x1, y1, x2, y2); } });
       for (let i = 0; i < n; i++) { const [x, yy] = pt(i, r); d.line(cx, cy, x, yy); }
       const P = R.scores.map((s, i) => pt(i, r * Math.max(s.p, 8) / 100));
       const segs = P.slice(1).map((q, i) => [q[0] - P[i][0], q[1] - P[i][1]]);
-      try { d.saveGraphicsState(); d.setGState(new d.GState({ opacity: 0.22 })); d.setFillColor(...BRASS); d.lines(segs, P[0][0], P[0][1], [1, 1], "F", true); d.restoreGraphicsState(); } catch (_) {}
-      d.setLineWidth(0.8); d.setDrawColor(...NAVY); d.lines(segs, P[0][0], P[0][1], [1, 1], "S", true);
-      P.forEach(([x, yy], i) => { d.setFillColor(...COL[level(R.scores[i].p).c]); d.circle(x, yy, 1.3, "F"); });
+      try { d.saveGraphicsState(); d.setGState(new d.GState({ opacity: 0.12 })); d.setFillColor(...NAVY); d.lines(segs, P[0][0], P[0][1], [1, 1], "F", true); d.restoreGraphicsState(); } catch (_) {}
+      d.setLineWidth(0.4); d.setDrawColor(...NAVY); d.lines(segs, P[0][0], P[0][1], [1, 1], "S", true);
+      P.forEach(([x, yy], i) => { d.setFillColor(...SOFT[level(R.scores[i].p).c]); d.circle(x, yy, 0.9, "F"); });
       d.setLineWidth(0.2);
       R.scores.forEach((s, i) => {
-        const [lx, ly] = pt(i, r + 5.5); const c = Math.cos((-90 + i * 360 / n) * Math.PI / 180);
-        d.setFont("helvetica","bold"); d.setFontSize(8.5); d.setTextColor(...INK);
-        d.text(s.key, lx, ly + (i === 0 ? -1 : i === n / 2 ? 3.5 : 1.5), { align: c > 0.3 ? "left" : c < -0.3 ? "right" : "center" });
+        const [lx, ly] = pt(i, r + 5); const c = Math.cos((-90 + i * 360 / n) * Math.PI / 180);
+        d.setFont("helvetica","normal"); d.setFontSize(8); d.setTextColor(...GRAY);
+        d.text(s.key, lx, ly + (i === 0 ? -1 : i === n / 2 ? 3.3 : 1.3), { align: c > 0.3 ? "left" : c < -0.3 ? "right" : "center" });
       });
-      // medidores à direita, sem números
-      const lx0 = M + 96; let ry = y + 7;
+      // medidores à direita, finos e sem números
+      const lx0 = M + 96; let ry = y + 8;
       R.scores.forEach(s => {
         const l = level(s.p);
-        d.setFont("helvetica","bold"); d.setFontSize(10); d.setTextColor(...INK); d.text(s.key, lx0, ry);
-        const segsN = 10, gap = 0.9, sw = (W - M - lx0 - gap * (segsN - 1)) / segsN, on = Math.max(Math.round(s.p / 10), 1);
-        for (let k = 0; k < segsN; k++) { d.setFillColor(...(k < on ? COL[l.c] : LINE)); d.rect(lx0 + k * (sw + gap), ry + 2.2, sw, 2.6, "F"); }
-        d.setFont("helvetica","bold"); d.setFontSize(7.6);
-        const pw = d.getTextWidth(l.t) + 6; d.setFillColor(...COL[l.c]); d.roundedRect(W - M - pw, ry - 3.9, pw, 4.8, 2.4, 2.4, "F");
-        d.setTextColor(255,255,255); d.text(l.t, W - M - pw / 2, ry - 0.5, { align: "center" });
-        ry += 11.2;
+        d.setFont("helvetica","normal"); d.setFontSize(9.5); d.setTextColor(...INK); d.text(s.key, lx0, ry);
+        d.setFontSize(8); d.setTextColor(...SOFT[l.c]); d.text(l.t, W - M, ry, { align: "right" });
+        const full = W - M - lx0;
+        d.setFillColor(238,235,228); d.rect(lx0, ry + 2.4, full, 1.2, "F");
+        d.setFillColor(...SOFT[l.c]); d.rect(lx0, ry + 2.4, full * Math.max(s.p, 4) / 100, 1.2, "F");
+        ry += 10.6;
       });
-      y += 78;
+      y += 76;
     }
 
     y += 4; const cols = [["Equipe", R.equipe], ["Faturamento hoje", R.faturamento + (/não/.test(R.faturamento) ? "" : "/mês")], ["Meta em 12 meses", R.meta + (/não/.test(R.meta) ? "" : "/mês")]];
@@ -711,7 +711,7 @@
         d.setFont("helvetica","normal"); d.setFontSize(9.8); d.setTextColor(...INK);
         const l = d.splitTextToSize(st, colW - 9); d.text(l, x + 8, y); y += l.length * 4.5 + 3;
       });
-      y += 1; rich(`**O ganho:** ${p.gain}`, x, colW, 9.8, INK, [47,107,79]);
+      y += 1; rich(`**O objetivo:** ${p.gain}`, x, colW, 9.8, INK, BRASS);
       hMax = Math.max(hMax, y - y0);
     });
     y = y0 + hMax + 6;
@@ -756,7 +756,7 @@
     // hoje → 12 meses
     const goal = !/não informar/.test(R.faturamento + R.meta);
     if (goal) {
-      title("Onde você está e aonde vamos chegar"); y += 7;
+      title("Onde você está e aonde quer chegar"); y += 7;
       const bw2 = (CW - 22) / 2, bh2 = 30;
       d.setFillColor(...PAPER); d.rect(M, y, bw2, bh2, "F");
       d.setFont("helvetica","bold"); d.setFontSize(8); d.setTextColor(...GRAY); d.text("HOJE", M + 6, y + 8);
@@ -764,7 +764,7 @@
       const ax = M + bw2 + 4; d.setDrawColor(...BRASS); d.setLineWidth(0.9); d.line(ax, y + bh2 / 2, ax + 12, y + bh2 / 2);
       d.setFillColor(...BRASS); d.triangle(ax + 14, y + bh2 / 2, ax + 10, y + bh2 / 2 - 2.6, ax + 10, y + bh2 / 2 + 2.6, "F"); d.setLineWidth(0.2);
       const gx = M + bw2 + 22; d.setFillColor(...NAVY); d.rect(gx, y, bw2, bh2, "F");
-      d.setFont("helvetica","bold"); d.setFontSize(8); d.setTextColor(...GOLD); d.text("EM 12 MESES", gx + 6, y + 8);
+      d.setFont("helvetica","bold"); d.setFontSize(8); d.setTextColor(...GOLD); d.text("SUA META EM 12 MESES", gx + 6, y + 8);
       d.setFont("times","normal"); d.setFontSize(14); d.setTextColor(255,255,255); d.text(d.splitTextToSize(R.meta + " por mês", bw2 - 12), gx + 6, y + 17);
       y += bh2 + 7;
       d.setFont("helvetica","normal"); d.setFontSize(10); d.setTextColor(...INK);
@@ -787,7 +787,7 @@
       const stepsR = [
         ["Conversa de diagnóstico", "Leio o seu resultado com você e aprofundamos números, dores e objetivos."],
         ["Plano sob medida", R.high ? "Prioridades e metas para otimizar a operação e liberar o seu tempo." : `Prioridades, metas e o passo a passo para destravar ${R.prio[0].key.toLowerCase()}.`],
-        ["Mão na massa", "Execução junto com você e sua equipe, com acompanhamento até virar rotina."]
+        ["Mão na massa", "Execução junto com você e sua equipe, com acompanhamento de perto."]
       ];
       const sw3 = CW / 3; const cy0 = y;
       d.setDrawColor(...BRASS); d.setLineWidth(0.6); d.line(M + 5, cy0, M + 2 * sw3 + 5, cy0); d.setLineWidth(0.2);
