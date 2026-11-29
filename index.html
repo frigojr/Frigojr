@@ -68,6 +68,10 @@
   nav.main{display:none;gap:30px;font-size:.96rem}
   nav.main a{text-decoration:none;color:var(--gray)}
   nav.main a:hover{color:var(--navy)}
+  nav.main a.nav-diag{color:var(--brass);font-weight:600}
+  nav.main a.nav-diag:hover{color:var(--navy)}
+  .skip{margin:22px 0 0;font-size:.95rem;color:var(--gray)}
+  .skip a{color:var(--navy);font-weight:600;text-decoration-color:var(--brass);text-underline-offset:3px}
   @media (min-width:980px){nav.main{display:flex}}
   @media (max-width:520px){.brand span{display:none}}
 
@@ -76,7 +80,7 @@
   @media (min-width:1000px){.hero{grid-template-columns:1.15fr .85fr;gap:72px}}
   .hero h1{font-size:clamp(2.9rem,6.4vw,5.6rem);line-height:1.02;letter-spacing:-.025em;color:var(--navy)}
   .hero h1 em{font-style:italic;font-weight:300;color:var(--brass);display:block}
-  .hero h1 .x{background-image:linear-gradient(var(--red),var(--red));background-repeat:no-repeat;background-position:0 58%;background-size:100% .06em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .hero h1 .x{white-space:nowrap;background-image:linear-gradient(var(--red),var(--red));background-repeat:no-repeat;background-position:0 58%;background-size:100% .06em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
   @media (prefers-reduced-motion:no-preference){
     .hero h1 .x{background-size:0% .06em;animation:strike .7s .5s cubic-bezier(.6,.1,.2,1) forwards}
     @keyframes strike{to{background-size:100% .06em}}
@@ -292,6 +296,7 @@
       <a href="#metodo">Método</a>
       <a href="#resultados">Resultados</a>
       <a href="#experiencia">Experiência</a>
+      <a class="nav-diag" href="/diagnostico">Diagnóstico grátis</a>
     </nav>
     <a class="btn solid sm" href="#contato">Agendar conversa</a>
   </div>
@@ -304,7 +309,7 @@
       <p class="lead">Sou advisor de negócios. <strong>Penso, organizo e coloco a mão na massa</strong> junto com você, ao vivo e dentro da sua realidade, até a estratégia <strong>virar resultado.</strong></p>
       <div class="actions">
         <a class="btn solid" href="#contato">Agendar uma conversa</a>
-        <a class="btn line" href="#metodo">Conhecer o método</a>
+        <a class="btn line" href="/diagnostico">Diagnóstico grátis em 3 minutos</a>
       </div>
     </div>
 
@@ -598,10 +603,10 @@
 
       <div class="diag-offer">
         <div>
-          <h3>Ainda não sabe do que o seu negócio precisa?</h3>
-          <p>Faça uma <strong>avaliação gratuita de poucos minutos</strong>: 12 perguntas sobre estratégia, marketing, vendas, operação, finanças e pessoas. No final você recebe um <strong>diagnóstico do seu negócio em PDF</strong>, com o que priorizar e como eu posso te ajudar.</p>
+          <h3>Em 3 minutos, descubra o que está travando o seu negócio.</h3>
+          <p>12 perguntas diretas. Um <strong>diagnóstico 360° em PDF</strong> com a nota de cada área, <strong>onde está o gargalo</strong> e <strong>o que fazer primeiro.</strong> Gratuito, sem enrolação e sem precisar falar com ninguém.</p>
         </div>
-        <a class="btn solid" href="/diagnostico">Fazer meu diagnóstico</a>
+        <a class="btn solid" href="/diagnostico">Quero meu diagnóstico grátis</a>
       </div>
     </div>
   </section>
