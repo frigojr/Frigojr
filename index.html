@@ -225,6 +225,24 @@
   .wheel text{font-family:var(--sans);font-size:13.5px;font-weight:600;fill:#DCE2EC;text-anchor:middle}
   .wheel text.ppl{fill:var(--navy)}
   .wheel text.c1{font-family:var(--serif);font-weight:400;font-size:21px;fill:var(--white)}
+  .wheel-wrap{position:relative}
+  .wheel path,.wheel text:not(.c1){cursor:pointer;transition:fill .2s,opacity .2s}
+  .wheel path:hover,.wheel path.on{fill:#22457A}
+  .wheel path.ppl:hover,.wheel path.ppl.on{fill:#E2C48E}
+  .wheel text:not(.c1){text-decoration:underline;text-decoration-style:dotted;text-underline-offset:4px;text-decoration-thickness:1px}
+  .wheel path:focus{outline:none}
+  .wheel path:focus-visible{stroke:var(--brass-lt);stroke-width:2}
+  .tip-open .wheel-hint{visibility:hidden}
+  .wheel-hint{margin:14px 0 0;text-align:center;font-size:.9rem;color:#8FA0BC}
+  .wheel-tip{position:absolute;z-index:5;width:min(360px,90vw);width:min(300px,86vw);padding:20px 22px 18px;background:var(--white);color:var(--ink);border-top:3px solid var(--brass-lt);box-shadow:0 24px 48px -18px #000A;font-size:.95rem;line-height:1.5}
+  .wheel-tip[hidden]{display:none}
+  .wheel-tip h4{margin:0;font-family:var(--serif);font-weight:500;font-size:1.45rem;color:var(--navy)}
+  .wheel-tip p{margin:6px 0 0;color:var(--gray)}
+  .wheel-tip ul{margin:12px 0 0;padding:10px 0 0;list-style:none;border-top:1px solid var(--line)}
+  .wheel-tip li{position:relative;padding-left:18px;margin:4px 0}
+  .wheel-tip li::before{content:"";position:absolute;left:2px;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--brass)}
+  .wheel-tip .x{position:absolute;top:8px;right:10px;border:0;background:none;font-size:1.3rem;line-height:1;color:var(--gray);cursor:pointer;padding:4px}
+  @media (prefers-reduced-motion:no-preference){.wheel-tip:not([hidden]){animation:tipin .18s ease-out}@keyframes tipin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
   .view-text{display:grid;gap:36px}
   .view-text h3{color:var(--white);font-size:2rem}
   .view-text p{margin:12px 0 0;color:#C3CBDA;font-size:1.1rem;max-width:34em}
@@ -520,7 +538,7 @@
       <p class="lead">Mais de 20 anos dentro de empresas de todos os tamanhos me ensinaram que <strong>nenhum problema mora sozinho.</strong> Vendas, marketing, operação, finanças e equipe estão sempre conectados.</p>
 
       <div class="view">
-        <div class="wheel-wrap"><svg class="wheel" viewBox="0 0 400 400" role="img" aria-label="Visão 360 graus do negócio: estratégia, marketing, vendas, operação, finanças e pessoas"><circle cx="200" cy="200" r="182" class="ring"/><path d="M203.9,50.1 A150,150 0 0 1 327.9,121.6 L263.1,161.3 A74,74 0 0 0 201.9,126.0 Z"/><path d="M331.8,128.4 A150,150 0 0 1 331.8,271.6 L265.0,235.3 A74,74 0 0 0 265.0,164.7 Z"/><path d="M327.9,278.4 A150,150 0 0 1 203.9,349.9 L201.9,274.0 A74,74 0 0 0 263.1,238.7 Z"/><path d="M196.1,349.9 A150,150 0 0 1 72.1,278.4 L136.9,238.7 A74,74 0 0 0 198.1,274.0 Z"/><path d="M68.2,271.6 A150,150 0 0 1 68.2,128.4 L135.0,164.7 A74,74 0 0 0 135.0,235.3 Z"/><path class="ppl" d="M72.1,121.6 A150,150 0 0 1 196.1,50.1 L198.1,126.0 A74,74 0 0 0 136.9,161.3 Z"/><text x="256.0" y="108.0">Estratégia</text><text x="312.0" y="205.0">Marketing</text><text x="256.0" y="302.0">Vendas</text><text x="144.0" y="302.0">Operação</text><text x="88.0" y="205.0">Finanças</text><text x="144.0" y="108.0" class="ppl">Pessoas</text><text x="200" y="194" class="c1">Seu</text><text x="200" y="218" class="c1">negócio</text></svg></div>
+        <div class="wheel-wrap" id="wheel-wrap"><svg class="wheel" viewBox="0 0 400 400" role="group" aria-label="Visão 360 graus do negócio: estratégia, marketing, vendas, operação, finanças e pessoas"><circle cx="200" cy="200" r="182" class="ring"/><path d="M203.9,50.1 A150,150 0 0 1 327.9,121.6 L263.1,161.3 A74,74 0 0 0 201.9,126.0 Z"/><path d="M331.8,128.4 A150,150 0 0 1 331.8,271.6 L265.0,235.3 A74,74 0 0 0 265.0,164.7 Z"/><path d="M327.9,278.4 A150,150 0 0 1 203.9,349.9 L201.9,274.0 A74,74 0 0 0 263.1,238.7 Z"/><path d="M196.1,349.9 A150,150 0 0 1 72.1,278.4 L136.9,238.7 A74,74 0 0 0 198.1,274.0 Z"/><path d="M68.2,271.6 A150,150 0 0 1 68.2,128.4 L135.0,164.7 A74,74 0 0 0 135.0,235.3 Z"/><path class="ppl" d="M72.1,121.6 A150,150 0 0 1 196.1,50.1 L198.1,126.0 A74,74 0 0 0 136.9,161.3 Z"/><text x="256.0" y="108.0">Estratégia</text><text x="312.0" y="205.0">Marketing</text><text x="256.0" y="302.0">Vendas</text><text x="144.0" y="302.0">Operação</text><text x="88.0" y="205.0">Finanças</text><text x="144.0" y="108.0" class="ppl">Pessoas</text><text x="200" y="194" class="c1">Seu</text><text x="200" y="218" class="c1">negócio</text></svg><div class="wheel-tip" id="wheel-tip" role="dialog" aria-live="polite" hidden></div><p class="wheel-hint">Passe o mouse ou toque em uma área para ver como eu ajudo.</p></div>
         <div class="view-text">
           <div>
             <h3>Visão 360°</h3>
@@ -689,6 +707,47 @@
   document.querySelectorAll(".js-whats").forEach(a => {
     a.href = contactUrl("Olá, Frigo! Vim pelo seu site e quero conversar sobre o meu negócio.");
   });
+
+
+  // roda 360°: explicação de cada área ao passar o mouse ou tocar
+  (function(){
+    const INFO = [
+      ["Estratégia","O que você quer com esse negócio, aonde quer chegar e o que quer conquistar.",["O que você quer com o negócio","Aonde quer chegar, e em quanto tempo","O que precisa conquistar no caminho"]],
+      ["Marketing","Não é só propaganda, Instagram, YouTube ou TikTok. É como você quer que as pessoas te vejam.",["O que você quer que as pessoas saibam sobre você","Como quer ser visto pelo seu cliente","Os canais certos para levar essa mensagem"]],
+      ["Vendas","Como você está transformando interesse em venda, e se está aproveitando todas as oportunidades que tem.",["Como o interesse vira venda hoje","Oportunidades que estão ficando pelo caminho","Usar todos os canais e contatos para vender"]],
+      ["Operação","Se você está entregando um bom produto ou serviço, com uma boa experiência e um custo que faz sentido.",["Qualidade do que você entrega","Experiência do cliente do início ao fim","Quanto esforço o dia a dia exige","Se o custo da operação é compatível"]],
+      ["Finanças","Não é consultoria financeira nem tributária. É entender se o negócio dá a resposta financeira que você espera.",["Onde você ganha e onde perde","Se o retorno é compatível com o que você espera","Insights para decidir olhando os números"]],
+      ["Pessoas","Negócio é feito de pessoas, e cada uma precisa saber o que se espera dela.",["Skills e perfis que o negócio precisa","O que se espera de cada pessoa","Como montar a equipe e a lista de tarefas de cada um"]]
+    ];
+    const wrap = document.getElementById("wheel-wrap"); if (!wrap) return;
+    const svg = wrap.querySelector("svg"), tip = document.getElementById("wheel-tip");
+    const paths = [...svg.querySelectorAll("path")], labels = [...svg.querySelectorAll("text:not(.c1)")];
+    let open = -1, pinned = false;
+    const show = (i) => {
+      const [t, why, list] = INFO[i];
+      tip.innerHTML = `<button class="x" type="button" aria-label="Fechar">&times;</button><h4>${t}</h4><p>${why}</p><ul>${list.map(x => `<li>${x}</li>`).join("")}</ul>`;
+      tip.hidden = false; wrap.classList.add("tip-open");
+      paths.forEach((p, k) => p.classList.toggle("on", k === i));
+      const box = svg.getBoundingClientRect(), wb = wrap.getBoundingClientRect();
+      const tw = tip.offsetWidth, ww = wrap.clientWidth;
+      const left = Math.max((ww - tw) / 2, 0), top = box.bottom - wb.top - 24;
+      tip.style.left = left + "px"; tip.style.top = top + "px";
+      tip.querySelector(".x").onclick = () => hide(true);
+      open = i;
+    };
+    const hide = (force) => { if (pinned && !force) return; tip.hidden = true; wrap.classList.remove("tip-open"); paths.forEach(p => p.classList.remove("on")); open = -1; pinned = false; };
+    [...paths, ...labels].forEach((el, k) => {
+      const i = k % paths.length;
+      el.addEventListener("mouseenter", () => { if (!pinned) show(i); });
+      el.addEventListener("mouseleave", () => { if (!pinned) setTimeout(() => { if (!pinned && !tip.matches(":hover")) hide(); }, 120); });
+      el.addEventListener("click", (e) => { e.stopPropagation(); if (pinned && open === i) return hide(true); pinned = true; show(i); });
+    });
+    paths.forEach((p, i) => { p.setAttribute("tabindex", "0"); p.setAttribute("role", "button"); p.setAttribute("aria-label", "Como eu ajudo em " + INFO[i][0]);
+      p.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pinned = true; show(i); } if (e.key === "Escape") hide(true); }); });
+    tip.addEventListener("mouseleave", () => { if (!pinned) hide(); });
+    document.addEventListener("click", (e) => { if (!tip.hidden && !tip.contains(e.target)) hide(true); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") hide(true); });
+  })();
 
   const man = document.getElementById("manifesto");
   if ("IntersectionObserver" in window) {
