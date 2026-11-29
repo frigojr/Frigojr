@@ -48,6 +48,7 @@ export async function onRequestPost({ request, env }) {
     <p style="margin:0 0 18px;color:#B23A2A"><b>O que está travando:</b> ${esc(b.gargalo)}</p>
     <table style="border-collapse:collapse;margin-bottom:18px">
       ${row("Tipo", esc(b.modo || "Já tem negócio"))}
+      ${b.origem ? row("Origem", esc(b.origem)) : ""}
       ${row("Nome", esc(b.nome))}
       ${row("Negócio", esc(b.negocio))}
       ${b.segmento ? row("Segmento", esc(b.segmento)) : ""}

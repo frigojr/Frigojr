@@ -530,6 +530,10 @@
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const go = (n) => { byName(curName).hidden = true; curName = n; byName(n).hidden = false; window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); };
   const move = (dir) => { const f = FLOW[kind()]; const i = f.indexOf(curName); const n = f[i + dir]; if (n) go(n); };
+  const QS = new URLSearchParams(location.search);
+  const ORIGEM = (QS.get("origem") || QS.get("utm_source") || "site").slice(0, 40);
+  const startPath = (k) => { document.querySelector(`input[name="kind"][value="${k}"]`).checked = true; go(FLOW[k][2]); };
+  if (FLOW[QS.get("caminho")]) startPath(QS.get("caminho"));
   document.querySelectorAll("[data-start]").forEach(b => b.addEventListener("click", () => {
     document.querySelector(`input[name="kind"][value="${b.dataset.start}"]`).checked = true;
     go(FLOW[b.dataset.start][2]);
@@ -758,7 +762,7 @@
       const d = await buildPdf();
       const pdf = d.output("datauristring").split(",")[1];
       const res = await fetch("/api/diagnostico", { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify({
-        modo: R.mode === "starter" ? "Quer abrir um negócio" : "Já tem negócio",
+        modo: R.mode === "starter" ? "Quer abrir um negócio" : "Já tem negócio", origem: ORIGEM,
         nome:R.nome, negocio:R.negocio || (R.ideia ? "Ideia: " + R.ideia : "Ainda não tem negócio"), segmento:R.segmento, instagram:R.instagram,
         whats:R.whats, email:R.email, cidade:R.cidade || "", equipe:R.equipe, faturamento:R.faturamento, seis:R.seis, resolver:R.resolver,
         perfil: R.profile || null, modelos: R.models.map(m => m.name),

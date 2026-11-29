@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Frigo Jr | Advisor de negócios</title>
+<meta name="description" content="Faça o diagnóstico gratuito do seu negócio em 3 minutos ou fale comigo no WhatsApp. Não é curso, é mão na massa.">
+<meta property="og:title" content="Frigo Jr | Advisor de negócios">
+<meta property="og:description" content="Diagnóstico gratuito em 3 minutos para quem já tem um negócio ou quer abrir um.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://frigojr.com.br/links">
+<meta name="theme-color" content="#0B1E3A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230B1E3A'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' text-anchor='middle' fill='%23D4B276'%3EFJ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --white:#FFFFFF;--bg:#FAF8F3;--paper:#F1EDE4;--navy:#0B1E3A;--navy-2:#13294B;--ink:#15181E;--gray:#5A6170;
+    --line:#E2DFD7;--brass:#9C7A3E;--brass-lt:#D4B276;--green:#1FA855;
+    --serif:"Newsreader",Georgia,serif;--sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{background:var(--bg)}
+  body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.5;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  :focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:4px}
+  .col{max-width:460px;margin:0 auto;padding:0 20px calc(40px + env(safe-area-inset-bottom))}
+
+  /* topo */
+  .top{background:var(--navy);color:#fff;padding:calc(36px + env(safe-area-inset-top)) 20px 30px;text-align:center}
+  .avatar{width:96px;height:96px;margin:0 auto;border-radius:50%;padding:3px;background:conic-gradient(from 210deg,var(--brass-lt),#8a6a32,var(--brass-lt))}
+  .avatar div{width:100%;height:100%;border-radius:50%;background:var(--navy-2);display:grid;place-items:center;font-family:var(--serif);font-size:2.2rem;color:var(--brass-lt);overflow:hidden}
+  .avatar img{width:100%;height:100%;object-fit:cover}
+  .top h1{margin:16px 0 0;font-family:var(--serif);font-weight:400;font-size:2.1rem;line-height:1.05;letter-spacing:-.01em}
+  .top .role{margin:4px 0 0;color:#C3CBDA;font-size:.98rem}
+  .top .tag{margin:18px auto 0;max-width:22ch;font-family:var(--serif);font-size:1.45rem;line-height:1.2}
+  .top .tag s{white-space:nowrap;color:#8FA0BC;text-decoration-color:#C9583F;text-decoration-thickness:2px}
+  .top .tag em{display:block;color:var(--brass-lt)}
+  .proof{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none}
+  .proof li{padding:6px 12px;border:1px solid #2B4168;border-radius:99px;font-size:.84rem;color:#DCE2EC}
+  .proof b{color:var(--brass-lt);font-weight:600}
+
+  /* momento */
+  .ask{margin:30px 0 0;text-align:center}
+  .ask h2{margin:0;font-family:var(--serif);font-weight:400;font-size:1.75rem;line-height:1.1;color:var(--navy)}
+  .ask p{margin:6px 0 0;color:var(--gray);font-size:.95rem}
+  .tiles{display:grid;gap:12px;margin-top:18px}
+  .tile{display:block;position:relative;text-align:left;padding:20px 20px 18px;background:var(--white);border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:4px;box-shadow:0 10px 24px -18px #0B1E3A66;transition:transform .15s,box-shadow .15s}
+  .tile:nth-child(2){border-left-color:var(--brass)}
+  .tile:active{transform:scale(.985)}
+  @media (hover:hover){.tile:hover{transform:translateY(-2px);box-shadow:0 18px 32px -20px #0B1E3A88}}
+  .tile small{display:block;font-size:.8rem;font-weight:600;color:var(--brass)}
+  .tile b{display:block;margin-top:2px;font-family:var(--serif);font-weight:400;font-size:1.5rem;line-height:1.15;color:var(--navy)}
+  .tile span{display:block;margin-top:4px;color:var(--gray);font-size:.95rem}
+  .tile .go{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-weight:600;font-size:.95rem;color:var(--navy)}
+  .tile .go::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(45deg)}
+  .note{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin:14px 0 0;padding:0;list-style:none;font-size:.85rem;color:var(--gray)}
+  .note li{display:flex;align-items:center;gap:6px}
+  .note li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--brass)}
+
+  /* whatsapp */
+  .or{display:flex;align-items:center;gap:12px;margin:26px 0 14px;color:var(--gray);font-size:.88rem}
+  .or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+  .wa{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:999px;background:var(--green);color:#fff;font-weight:600;box-shadow:0 12px 24px -14px #1FA855AA;transition:background .15s}
+  .wa:hover{background:#178F47}
+  .wa .ic{width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+  .wa svg{width:20px;height:20px;fill:none;stroke:var(--green);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .wa small{display:block;font-weight:400;font-size:.8rem;opacity:.9}
+
+  /* mais */
+  .more{margin:30px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+  .more a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 4px;border-bottom:1px solid var(--line)}
+  .more b{display:block;font-weight:600;color:var(--navy)}
+  .more span{display:block;font-size:.88rem;color:var(--gray)}
+  .more a::after{content:"";flex:none;width:7px;height:7px;border-right:2px solid var(--brass);border-top:2px solid var(--brass);transform:rotate(45deg)}
+
+  .foot{margin:28px 0 0;text-align:center;font-size:.85rem;color:var(--gray)}
+  .foot a{color:var(--navy);font-weight:600}
+
+  @media (prefers-reduced-motion:no-preference){
+    .rise{opacity:0;transform:translateY(10px);animation:rise .5s cubic-bezier(.2,.7,.2,1) forwards}
+    .d1{animation-delay:.05s}.d2{animation-delay:.15s}.d3{animation-delay:.25s}.d4{animation-delay:.35s}
+    @keyframes rise{to{opacity:1;transform:none}}
+  }
+</style>
+</head>
+<body>
+  <header class="top">
+    <div class="avatar rise d1"><div aria-hidden="true">FJ</div></div>
+    <h1 class="rise d1">Frigo Jr</h1>
+    <p class="role rise d1">Advisor de negócios</p>
+    <p class="tag rise d2">Seu negócio não precisa de mais <s>um curso.</s> <em>Precisa de execução.</em></p>
+    <ul class="proof rise d2">
+      <li><b>20+</b> anos</li>
+      <li><b>200+</b> empresas</li>
+      <li>Todo o Brasil</li>
+    </ul>
+  </header>
+
+  <main class="col">
+    <section class="ask rise d3" aria-labelledby="momento">
+      <h2 id="momento">Qual é o seu momento?</h2>
+      <p>Faça o diagnóstico gratuito e descubra por onde começar.</p>
+      <div class="tiles">
+        <a class="tile" href="/diagnostico?caminho=existing&amp;origem=instagram-bio">
+          <small>Diagnóstico 360°</small>
+          <b>Já tenho um negócio</b>
+          <span>Descubra o que está travando o crescimento.</span>
+          <span class="go">Fazer o diagnóstico</span>
+        </a>
+        <a class="tile" href="/diagnostico?caminho=starter&amp;origem=instagram-bio">
+          <small>Prontidão e perfil</small>
+          <b>Quero abrir um negócio</b>
+          <span>Veja o que falta e quais negócios combinam com você.</span>
+          <span class="go">Fazer o diagnóstico</span>
+        </a>
+      </div>
+      <ul class="note">
+        <li>3 minutos</li>
+        <li>Gratuito</li>
+        <li>Resultado em PDF</li>
+      </ul>
+    </section>
+
+    <div class="rise d4">
+      <p class="or">ou, se preferir</p>
+      <a class="wa" href="https://wa.me/5515991875005?text=Ol%C3%A1%2C%20Frigo!%20Vim%20pelo%20seu%20Instagram%20e%20quero%20conversar%20sobre%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg></span>
+        <span>Fale comigo no WhatsApp<small>Eu mesmo respondo</small></span>
+      </a>
+
+      <ul class="more">
+        <li><a href="/?utm_source=instagram&amp;utm_medium=bio#metodo"><span><b>Como eu trabalho</b><span>O método em quatro frentes, do plano à execução</span></span></a></li>
+        <li><a href="https://www.linkedin.com/in/frigo-jr" target="_blank" rel="noopener"><span><b>LinkedIn</b><span>Trajetória e conteúdos</span></span></a></li>
+      </ul>
+
+      <p class="foot"><a href="/?utm_source=instagram&amp;utm_medium=bio">frigojr.com.br</a></p>
+    </div>
+  </main>
+</body>
+</html>
