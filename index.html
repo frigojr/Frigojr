@@ -607,15 +607,8 @@
             </select>
           </label>
         </div>
-        <label class="f">Quanto quer faturar por mês daqui a 12 meses?
-          <select name="meta" required>
-            <option value="" selected disabled>Selecione</option>
-              <option>Até R$ 30 mil</option>
-              <option>De R$ 30 mil a R$ 50 mil</option>
-              <option>De R$ 50 mil a R$ 70 mil</option>
-              <option>De R$ 70 mil a R$ 100 mil</option>
-              <option>Acima de R$ 100 mil</option>
-          </select>
+        <label class="f"><span>O que você gostaria que acontecesse no negócio nos próximos 6 meses? <span class="opt-tag">(opcional)</span></span>
+          <textarea name="seis" rows="3" placeholder="Ex.: ter caixa no fim do mês, contratar mais uma pessoa, abrir uma filial"></textarea>
         </label>
         <label class="f"><span>O que você mais precisa resolver no negócio? <span class="opt-tag">(opcional)</span></span>
           <textarea name="resolver" rows="3" placeholder="Conte com as suas palavras"></textarea>
@@ -727,7 +720,7 @@
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const d = new FormData(form);
-    const need = [["nome","seu nome"],["whats","seu WhatsApp"],["cidade","sua cidade"],["empresa","seu negócio ou área"],["equipe","o tamanho da equipe"],["faturamento","o faturamento"],["meta","a meta de 12 meses"]];
+    const need = [["nome","seu nome"],["whats","seu WhatsApp"],["cidade","sua cidade"],["empresa","seu negócio ou área"],["equipe","o tamanho da equipe"],["faturamento","o faturamento"]];
     const missing = need.filter(([k]) => !String(d.get(k) || "").trim()).map(([,l]) => l);
     if (missing.length){ err.textContent = "Falta preencher: " + missing.join(", ") + "."; return; }
     err.textContent = "";
@@ -740,10 +733,10 @@
       "Negócio: " + d.get("empresa") + "\n" +
       "Equipe: " + d.get("equipe") + "\n" +
       "Faturamento hoje: " + d.get("faturamento") + "\n" +
-      "Meta em 12 meses: " + d.get("meta") + "\n" +
       "Frente de interesse: " + (d.get("formato") || "não respondeu") + "\n" +
       "Já investe em marketing: " + (d.get("investe") || "não respondeu") + "\n" +
       "Acredita que marketing gera vendas: " + (d.get("acredita") || "não respondeu") +
+      (String(d.get("seis") || "").trim() ? "\n\nEm 6 meses gostaria que: " + String(d.get("seis")).trim() : "") +
       (String(d.get("resolver") || "").trim() ? "\n\nO que preciso resolver: " + String(d.get("resolver")).trim() : "");
 
     if (!WHATSAPP) {

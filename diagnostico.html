@@ -279,15 +279,8 @@
         </select>
       </label>
     </div>
-    <label class="f" style="margin-top:20px">Quanto você quer faturar por mês daqui a 12 meses?
-      <select id="meta" required>
-        <option value="" selected disabled>Selecione</option>
-          <option>Até R$ 30 mil</option>
-          <option>De R$ 30 mil a R$ 50 mil</option>
-          <option>De R$ 50 mil a R$ 70 mil</option>
-          <option>De R$ 70 mil a R$ 100 mil</option>
-          <option>Acima de R$ 100 mil</option>
-      </select>
+    <label class="f" style="margin-top:20px"><span>O que você gostaria que acontecesse no negócio nos próximos 6 meses? <span class="opt-tag">(opcional)</span></span>
+      <textarea id="seis" rows="3" placeholder="Ex.: ter caixa no fim do mês, contratar mais uma pessoa, abrir uma filial"></textarea>
     </label>
     <label class="f" style="margin-top:20px"><span>O que você mais precisa resolver no negócio? <span class="opt-tag">(opcional)</span></span>
       <textarea id="resolver" rows="3" placeholder="Conte com as suas palavras"></textarea>
@@ -454,16 +447,16 @@
     const prio = [sorted[0], second];
     const path = high ? ["Direção", "Estrutura"] : ORDER.filter(f => prio.some(p => p.frente === f));
     const first = lead.nome.split(" ")[0];
-    const goal = !/não informar/.test(lead.faturamento + lead.meta);
+    const s6 = lead.seis.replace(/[.!?\s]+$/, ""); const q6 = s6 ? `“${s6.length > 160 ? s6.slice(0, 157).trim() + "..." : s6}”` : "";
     const a1 = prio[0].key.toLowerCase(), a2 = prio[1].key.toLowerCase();
     const pitch = high ? [
       `${first}, o seu negócio está bem estruturado, e isso é raro. O próximo nível não é consertar, é **otimizar**.`,
       `Enxugar processos, automatizar rotinas e tirar de você o que a equipe pode fazer. O resultado é **mais tempo para olhar o negócio de forma macro**: expansão, novas receitas e os próximos anos.`,
-      ...(goal ? [`Você quer chegar a **${lc1(lead.meta)}** por mês em 12 meses. Otimizar a operação é o que libera o seu tempo para trabalhar nesse objetivo.`] : []),
+      ...(q6 ? [`Para os próximos 6 meses, você disse que gostaria de: ${q6}. Otimizar a operação é o que libera o seu tempo para trabalhar nisso.`] : []),
       `Você disse que quer **${lc1(ch[0])}**. É por aí que eu começaria, junto com você.`
     ] : [
       `${first}, o que está travando o seu negócio hoje é **${a1}**${a2 !== a1 ? `, e logo em seguida **${a2}**` : ""}. Você mesmo disse que o que mais quer é **${lc1(ch[0])}**, e isso não acontece enquanto esses pontos não forem resolvidos.`,
-      ...(goal ? [`Você quer sair de **${lc1(lead.faturamento)}** para **${lc1(lead.meta)}** por mês em 12 meses. Para esse salto, o primeiro passo é **destravar ${a1} e ${a2}**.`] : []),
+      ...(q6 ? [`Para os próximos 6 meses, você disse que gostaria de: ${q6}. Para chegar lá, o primeiro passo é **destravar ${a1} e ${a2}**.`] : []),
 `Os primeiros passos parecem simples no papel. O difícil é fazer acontecer no meio da rotina, com o negócio rodando. **É exatamente aí que eu entro**: com um plano feito para o seu negócio e a mão na massa junto com você para colocá-lo em prática.`
     ];
     return { ...lead, scores, total, challenge: ch[0], told, high, prio, path, pitch, date: new Date().toLocaleDateString("pt-BR") };
@@ -480,14 +473,14 @@
       email: document.getElementById("email").value.trim(),
       equipe: document.getElementById("equipe").value,
       faturamento: document.getElementById("faturamento").value,
-      meta: document.getElementById("meta").value,
+      seis: document.getElementById("seis").value.trim().slice(0, 600),
       resolver: document.getElementById("resolver").value.trim().slice(0, 1200)
     };
     const miss = [];
     if (!lead.nome) miss.push("seu nome"); if (!lead.negocio) miss.push("o nome do negócio"); if (!lead.segmento) miss.push("o segmento");
     if (lead.whats.replace(/\D/g, "").length < 10) miss.push("um WhatsApp com DDD");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email)) miss.push("um e-mail válido");
-    if (!lead.equipe) miss.push("o tamanho da equipe"); if (!lead.faturamento) miss.push("o faturamento atual"); if (!lead.meta) miss.push("a meta de faturamento");
+    if (!lead.equipe) miss.push("o tamanho da equipe"); if (!lead.faturamento) miss.push("o faturamento atual");
     if (miss.length) { document.getElementById("info-err").textContent = "Falta preencher " + miss.join(", ") + "."; return; }
     if (document.getElementById("site_url").value) return;
 
@@ -539,11 +532,11 @@
         <div class="pitch">
           ${R.pitch.map(t => `<p>${bold(t)}</p>`).join("")}
         </div>
-        ${!/não informar/.test(R.faturamento + R.meta) ? `<div class="goal">
+        <div class="goal">
           <div class="now"><small>Hoje</small><b>${esc(R.faturamento)} por mês</b></div>
           <div class="arrow" aria-hidden="true"></div>
-          <div class="then"><small>Sua meta em 12 meses</small><b>${esc(R.meta)} por mês</b></div>
-        </div>` : ""}
+          <div class="then"><small>${R.seis ? "Em 6 meses, você gostaria de" : "O que você mais quer"}</small><b>${esc(R.seis || R.challenge)}</b></div>
+        </div>
         <div class="frentes">${R.path.map(f => `<div><b>${f}</b><p>${FRENTES[f]}</p></div>`).join("")}</div>
       </div>
 
@@ -576,7 +569,7 @@
       const pdf = d.output("datauristring").split(",")[1];
       const res = await fetch("/api/diagnostico", { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify({
         nome:R.nome, negocio:R.negocio, segmento:R.segmento, instagram:R.instagram, whats:R.whats, email:R.email,
-        equipe:R.equipe, faturamento:R.faturamento, meta:R.meta, resolver:R.resolver,
+        equipe:R.equipe, faturamento:R.faturamento, seis:R.seis, resolver:R.resolver,
         total:R.total, challenge:R.challenge, scores:R.scores.map(s => ({ area:s.key, nota:s.p })),
         told:R.told.map(t => ({ dor:t.q, frequencia: t.sev === 0 ? "Acontece" : "Às vezes" })),
         gargalo: R.high ? "Tempo na operação (negócio bem estruturado)" : R.prio.map(p => p.key).join(" e "),
@@ -687,7 +680,7 @@
       y += 76;
     }
 
-    y += 4; const cols = [["Equipe", R.equipe], ["Faturamento hoje", R.faturamento + (/não/.test(R.faturamento) ? "" : "/mês")], ["Meta em 12 meses", R.meta + (/não/.test(R.meta) ? "" : "/mês")]];
+    y += 4; const cols = [["Equipe", R.equipe], ["Faturamento hoje", R.faturamento + "/mês"], ["Segmento", R.segmento]];
     const cw3 = CW / 3;
     d.setDrawColor(...LINE); d.line(M, y - 4, W - M, y - 4);
     y += 2; cols.forEach(([k, v], i) => { d.setFont("helvetica","normal"); d.setFontSize(8.5); d.setTextColor(...GRAY); d.text(k, M + i * cw3, y);
@@ -695,7 +688,7 @@
     y += 18; title("Seu desafio principal"); y += 7;
     d.setFont("times","italic"); d.setFontSize(15); d.setTextColor(...BRASS); d.text(`"${R.challenge}"`, M, y);
     if (R.resolver) { y += 7; d.setFont("helvetica","normal"); d.setFontSize(9.5); d.setTextColor(...INK);
-      const rl = d.splitTextToSize("Nas suas palavras: " + R.resolver, CW).slice(0, 3); d.text(rl, M, y); }
+      const rl = d.splitTextToSize("O que precisa resolver: " + R.resolver, CW).slice(0, 2); d.text(rl, M, y); y += (rl.length - 1) * 4.4; }
 
     // ---------- página 2: o que fazer primeiro + o que você contou
     d.addPage(); header("O que fazer primeiro"); y = 46;
@@ -753,21 +746,25 @@
       y = boxTop + pH + 12;
     }
 
-    // hoje → 12 meses
-    const goal = !/não informar/.test(R.faturamento + R.meta);
-    if (goal) {
+    // hoje → o que a pessoa quer
+    {
       title("Onde você está e aonde quer chegar"); y += 7;
-      const bw2 = (CW - 22) / 2, bh2 = 30;
+      const bw2 = (CW - 22) / 2;
+      d.setFont("times","italic"); d.setFontSize(12.5);
+      const want = d.splitTextToSize(R.seis || R.challenge, bw2 - 12).slice(0, 6);
+      d.setFont("times","normal"); d.setFontSize(14);
+      const fatL = d.splitTextToSize(R.faturamento + " por mês", bw2 - 12);
+      const bh2 = Math.max(18 + want.length * 5.4, 25 + fatL.length * 6);
       d.setFillColor(...PAPER); d.rect(M, y, bw2, bh2, "F");
       d.setFont("helvetica","bold"); d.setFontSize(8); d.setTextColor(...GRAY); d.text("HOJE", M + 6, y + 8);
-      d.setFont("times","normal"); d.setFontSize(14); d.setTextColor(...NAVY); d.text(d.splitTextToSize(R.faturamento + " por mês", bw2 - 12), M + 6, y + 17);
+      d.setFont("times","normal"); d.setFontSize(14); d.setTextColor(...NAVY); d.text(fatL, M + 6, y + 17);
+      d.setFont("helvetica","normal"); d.setFontSize(9); d.setTextColor(...GRAY); d.text(R.equipe, M + 6, y + 17 + fatL.length * 6);
       const ax = M + bw2 + 4; d.setDrawColor(...BRASS); d.setLineWidth(0.9); d.line(ax, y + bh2 / 2, ax + 12, y + bh2 / 2);
       d.setFillColor(...BRASS); d.triangle(ax + 14, y + bh2 / 2, ax + 10, y + bh2 / 2 - 2.6, ax + 10, y + bh2 / 2 + 2.6, "F"); d.setLineWidth(0.2);
       const gx = M + bw2 + 22; d.setFillColor(...NAVY); d.rect(gx, y, bw2, bh2, "F");
-      d.setFont("helvetica","bold"); d.setFontSize(8); d.setTextColor(...GOLD); d.text("SUA META EM 12 MESES", gx + 6, y + 8);
-      d.setFont("times","normal"); d.setFontSize(14); d.setTextColor(255,255,255); d.text(d.splitTextToSize(R.meta + " por mês", bw2 - 12), gx + 6, y + 17);
+      d.setFont("helvetica","bold"); d.setFontSize(8); d.setTextColor(...GOLD); d.text(R.seis ? "EM 6 MESES, VOCÊ GOSTARIA DE" : "O QUE VOCÊ MAIS QUER", gx + 6, y + 8);
+      d.setFont("times","italic"); d.setFontSize(12.5); d.setTextColor(255,255,255); d.text(want, gx + 6, y + 16);
       y += bh2 + 7;
-      d.setFont("helvetica","normal"); d.setFontSize(10); d.setTextColor(...INK);
       rich(R.high ? `O caminho: **otimizar a operação** para o seu tempo ir para o crescimento.` : `O caminho: **destravar ${R.prio[0].key.toLowerCase()}${R.prio[1].key !== R.prio[0].key ? " e " + R.prio[1].key.toLowerCase() : ""}**, com um plano claro e execução ao seu lado.`, M, CW, 10.2, INK, NAVY);
       y += 8;
     }

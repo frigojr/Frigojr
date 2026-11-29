@@ -55,8 +55,9 @@ export async function onRequestPost({ request, env }) {
       ${row("E-mail", `<a href="mailto:${esc(email)}">${esc(email)}</a>`)}
       ${row("Equipe", esc(b.equipe))}
       ${row("Faturamento hoje", esc(b.faturamento))}
-      ${row("Meta em 12 meses", esc(b.meta))}
+
     </table>
+    ${b.seis ? `<h3 style="font-family:Georgia,serif;font-weight:normal;color:#0B1E3A;margin:0 0 6px">O que gostaria que acontecesse em 6 meses</h3><p style="margin:0 0 18px;padding:12px 14px;background:#F1EDE4">${esc(b.seis)}</p>` : ""}
     ${b.resolver ? `<h3 style="font-family:Georgia,serif;font-weight:normal;color:#0B1E3A;margin:0 0 6px">O que precisa resolver (nas palavras dele)</h3><p style="margin:0 0 18px;padding:12px 14px;background:#F1EDE4">${esc(b.resolver)}</p>` : ""}
     <h3 style="font-family:Georgia,serif;font-weight:normal;color:#0B1E3A;margin:0 0 6px">Notas por área</h3>
     <table style="border-collapse:collapse;margin-bottom:18px">${scores}</table>
