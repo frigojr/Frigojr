@@ -125,6 +125,28 @@
   ol.todo li{counter-increment:t;position:relative;padding:8px 0 8px 36px;border-top:1px solid var(--line)}
   ol.todo li::before{content:counter(t);position:absolute;left:0;top:8px;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;font-size:.8rem;font-weight:600;display:grid;place-items:center}
   .gain p.up{margin-top:14px}
+  .statement{margin-top:64px;padding:clamp(28px,5vw,48px);background:var(--navy);border-left:3px solid var(--brass-lt)}
+  .statement p{margin:0;font-family:var(--serif)}
+  .statement .s1{font-size:clamp(2rem,4.4vw,2.9rem);color:#fff;line-height:1.1}
+  .statement .s2{margin-top:10px;font-size:clamp(1.25rem,2.4vw,1.6rem);color:#C3CBDA;line-height:1.3}
+  .statement .s3{margin-top:16px;font-size:clamp(1.5rem,3vw,2.1rem);font-style:italic;color:var(--brass-lt)}
+  .goal{margin-top:16px;display:grid;grid-template-columns:1fr 40px 1fr;align-items:stretch}
+  .goal > div{padding:20px 22px}
+  .goal small{display:block;font-size:.8rem;font-weight:600;letter-spacing:.02em}
+  .goal b{display:block;margin-top:6px;font-family:var(--serif);font-weight:400;font-size:1.35rem;line-height:1.2}
+  .goal .now{background:var(--white);border:1px solid var(--line)}
+  .goal .now small{color:var(--gray)}
+  .goal .then{background:var(--navy);color:#fff}
+  .goal .then small{color:var(--brass-lt)}
+  .goal .arrow{position:relative}
+  .goal .arrow::before{content:"";position:absolute;left:8px;right:12px;top:50%;height:2px;background:var(--brass)}
+  .goal .arrow::after{content:"";position:absolute;right:6px;top:calc(50% - 6px);border-left:9px solid var(--brass);border-top:6px solid transparent;border-bottom:6px solid transparent}
+  @media (max-width:560px){.goal{grid-template-columns:1fr}.goal .arrow{height:28px}.goal .arrow::before{left:50%;right:auto;top:4px;bottom:8px;width:2px;height:auto}.goal .arrow::after{right:auto;left:calc(50% - 6px);top:auto;bottom:2px;border-left:6px solid transparent;border-right:6px solid transparent;border-top:9px solid var(--brass);border-bottom:0}}
+  .frentes{margin-top:16px;display:grid;gap:0;border-top:1px solid var(--line)}
+  .frentes div{display:grid;gap:4px 24px;padding:16px 0;border-bottom:1px solid var(--line)}
+  @media (min-width:700px){.frentes div{grid-template-columns:140px 1fr}}
+  .frentes b{font-family:var(--serif);font-weight:400;font-size:1.4rem;color:var(--navy)}
+  .frentes p{margin:0;color:var(--gray)}
   .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
   /* resultado */
   .result-head{display:grid;gap:32px;align-items:center}
@@ -501,6 +523,12 @@
         <div class="gain">${(R.high ? [R.prio[0]] : R.prio).map(p => { const d = detail(p); return `<div><h3>${R.high ? "Otimização" : p.key}</h3><ol class="todo">${d.steps.map(t => `<li>${t}</li>`).join("")}</ol><p class="up">${d.gain}</p></div>`; }).join("")}</div>
       </div>
 
+      <div class="statement">
+        <p class="s1">Parece simples no papel.</p>
+        <p class="s2">O difícil é fazer acontecer no meio da rotina, com o negócio rodando.</p>
+        <p class="s3">É aí que um advisor faz a diferença.</p>
+      </div>
+
       ${R.told.length ? `<div class="block">
         <h2>O que você me contou</h2>
         <ul class="told">${R.told.map(t => `<li>${esc(t.q)}<small class="${t.sev === 0 ? "l1" : "l2"}">${t.sev === 0 ? "Acontece" : "Às vezes"}</small></li>`).join("")}</ul>
@@ -510,8 +538,13 @@
         <h2>Minha recomendação</h2>
         <div class="pitch">
           ${R.pitch.map(t => `<p>${bold(t)}</p>`).join("")}
-          <div class="fr">${R.path.map(f => `<span>${f}</span>`).join("")}</div>
         </div>
+        ${!/não informar/.test(R.faturamento + R.meta) ? `<div class="goal">
+          <div class="now"><small>Hoje</small><b>${esc(R.faturamento)} por mês</b></div>
+          <div class="arrow" aria-hidden="true"></div>
+          <div class="then"><small>Em 12 meses</small><b>${esc(R.meta)} por mês</b></div>
+        </div>` : ""}
+        <div class="frentes">${R.path.map(f => `<div><b>${f}</b><p>${FRENTES[f]}</p></div>`).join("")}</div>
       </div>
 
       <div class="actions">
@@ -621,15 +654,38 @@
     d.setFont("helvetica","bold"); d.setTextColor(...COL[1]); d.text(cl, M + 8, y);
     y = top + boxH + 12;
 
-    title("Visão por área"); y += 8;
-    R.scores.forEach(s => {
-      const l = level(s.p);
-      d.setFont("helvetica","bold"); d.setFontSize(10); d.setTextColor(...INK); d.text(s.key, M, y + 3.5);
-      d.setFillColor(...LINE); d.rect(M + 32, y, 92, 4, "F");
-      d.setFillColor(...COL[l.c]); d.rect(M + 32, y, Math.max(s.p, 3) * .92, 4, "F");
-      d.setFont("helvetica","normal"); d.setTextColor(...COL[l.c]); d.text(`${s.p}  ${l.t}`, M + 130, y + 3.5);
-      y += 9.5;
-    });
+    title("Visão 360° por área"); y += 6;
+    {
+      const cx = M + 40, cy = y + 37, r = 27, n = R.scores.length;
+      const pt = (i, rr) => { const a = (-90 + i * 360 / n) * Math.PI / 180; return [cx + rr * Math.cos(a), cy + rr * Math.sin(a)]; };
+      d.setLineWidth(0.25); d.setDrawColor(...LINE);
+      [1/3, 2/3, 1].forEach(f => { for (let i = 0; i < n; i++) { const [x1, y1] = pt(i, r * f), [x2, y2] = pt((i + 1) % n, r * f); d.line(x1, y1, x2, y2); } });
+      for (let i = 0; i < n; i++) { const [x, yy] = pt(i, r); d.line(cx, cy, x, yy); }
+      const P = R.scores.map((s, i) => pt(i, r * Math.max(s.p, 8) / 100));
+      const segs = P.slice(1).map((q, i) => [q[0] - P[i][0], q[1] - P[i][1]]);
+      try { d.saveGraphicsState(); d.setGState(new d.GState({ opacity: 0.22 })); d.setFillColor(...BRASS); d.lines(segs, P[0][0], P[0][1], [1, 1], "F", true); d.restoreGraphicsState(); } catch (_) {}
+      d.setLineWidth(0.8); d.setDrawColor(...NAVY); d.lines(segs, P[0][0], P[0][1], [1, 1], "S", true);
+      P.forEach(([x, yy], i) => { d.setFillColor(...COL[level(R.scores[i].p).c]); d.circle(x, yy, 1.3, "F"); });
+      d.setLineWidth(0.2);
+      R.scores.forEach((s, i) => {
+        const [lx, ly] = pt(i, r + 5.5); const c = Math.cos((-90 + i * 360 / n) * Math.PI / 180);
+        d.setFont("helvetica","bold"); d.setFontSize(8.5); d.setTextColor(...INK);
+        d.text(s.key, lx, ly + (i === 0 ? -1 : i === n / 2 ? 3.5 : 1.5), { align: c > 0.3 ? "left" : c < -0.3 ? "right" : "center" });
+      });
+      // medidores à direita, sem números
+      const lx0 = M + 96; let ry = y + 7;
+      R.scores.forEach(s => {
+        const l = level(s.p);
+        d.setFont("helvetica","bold"); d.setFontSize(10); d.setTextColor(...INK); d.text(s.key, lx0, ry);
+        const segsN = 10, gap = 0.9, sw = (W - M - lx0 - gap * (segsN - 1)) / segsN, on = Math.max(Math.round(s.p / 10), 1);
+        for (let k = 0; k < segsN; k++) { d.setFillColor(...(k < on ? COL[l.c] : LINE)); d.rect(lx0 + k * (sw + gap), ry + 2.2, sw, 2.6, "F"); }
+        d.setFont("helvetica","bold"); d.setFontSize(7.6);
+        const pw = d.getTextWidth(l.t) + 6; d.setFillColor(...COL[l.c]); d.roundedRect(W - M - pw, ry - 3.9, pw, 4.8, 2.4, 2.4, "F");
+        d.setTextColor(255,255,255); d.text(l.t, W - M - pw / 2, ry - 0.5, { align: "center" });
+        ry += 11.2;
+      });
+      y += 78;
+    }
 
     y += 4; const cols = [["Equipe", R.equipe], ["Faturamento hoje", R.faturamento + (/não/.test(R.faturamento) ? "" : "/mês")], ["Meta em 12 meses", R.meta + (/não/.test(R.meta) ? "" : "/mês")]];
     const cw3 = CW / 3;
@@ -659,13 +715,22 @@
       hMax = Math.max(hMax, y - y0);
     });
     y = y0 + hMax + 6;
-    d.setFont("helvetica","bold"); d.setFontSize(10); d.setFillColor(...PAPER); const noteL = d.splitTextToSize("Parece simples no papel. O difícil é fazer acontecer no meio da rotina, com o negócio rodando. É aí que um advisor faz a diferença.", CW - 12);
-    d.rect(M, y, CW, 8 + noteL.length * 4.6, "F"); y += 7;
-    d.setFont("helvetica","bold"); d.setFontSize(10); d.setTextColor(...NAVY); d.text(noteL, M + 6, y); y += noteL.length * 4.6 + 12;
+    {
+      const t1 = "Parece simples no papel.";
+      d.setFont("times","normal"); d.setFontSize(14.5);
+      const t2 = d.splitTextToSize("O difícil é fazer acontecer no meio da rotina, com o negócio rodando.", CW - 20);
+      const h = 14 + 9 + t2.length * 6.4 + 10 + 6;
+      d.setFillColor(...NAVY); d.rect(M, y, CW, h, "F"); d.setFillColor(...GOLD); d.rect(M, y, 1.8, h, "F");
+      let ty = y + 15;
+      d.setFont("times","normal"); d.setFontSize(22); d.setTextColor(255,255,255); d.text(t1, M + 10, ty); ty += 9;
+      d.setFont("times","normal"); d.setFontSize(14.5); d.setTextColor(195,203,218); d.text(t2, M + 10, ty); ty += t2.length * 6.4 + 4;
+      d.setFont("times","italic"); d.setFontSize(18); d.setTextColor(...GOLD); d.text("É aí que um advisor faz a diferença.", M + 10, ty);
+      y += h + 12;
+    }
 
     if (R.told.length) {
       title("O que você me contou"); y += 3;
-      R.told.slice(0, 10).forEach(t => {
+      R.told.slice(0, 7).forEach(t => {
         d.setFont("helvetica","normal"); d.setFontSize(9.5);
         const lines = d.splitTextToSize(t.q, CW - 30);
         y += 6.5; d.setTextColor(...INK); d.text(lines, M, y);
@@ -674,32 +739,98 @@
       });
     }
 
-    // ---------- página 3: recomendação e contato
+    // ---------- página 3: a recomendação (o momento de encantar)
     d.addPage(); header("Minha recomendação"); y = 46;
-    title("Minha recomendação"); y += 6;
-    const boxTop = y, startY = y + 10;
-    y = startY; R.pitch.forEach(t => { rich(t, M + 8, CW - 16, 10.8, [0,0,0], [0,0,0], false); y += 3.2; });
-    const pH = y + 6 - boxTop;
-    d.setFillColor(...NAVY); d.rect(M, boxTop, CW, pH, "F");
-    y = startY; R.pitch.forEach(t => { rich(t, M + 8, CW - 16, 10.8, [220,226,236], [255,255,255]); y += 3.2; });
-    y += 1; d.setFont("helvetica","bold"); d.setFontSize(9.5); d.setTextColor(...GOLD); d.text("Frentes indicadas:  " + R.path.join("  +  "), M + 8, y);
-    y = boxTop + pH + 10;
+    d.setFont("helvetica","bold"); d.setFontSize(8.5); d.setTextColor(...BRASS); d.text(`PARA ${R.negocio.toUpperCase()}`, M, y);
+    y += 9; title("Minha recomendação"); y += 6;
+    {
+      const boxTop = y, startY = y + 12;
+      const sizes = R.pitch.map((_, i) => i === 0 ? 12 : 10.8);
+      y = startY; R.pitch.forEach((t, i) => { rich(t, M + 9, CW - 18, sizes[i], [0,0,0], [0,0,0], false); y += 3.4; });
+      const pH = y + 8 - boxTop;
+      d.setFillColor(...NAVY); d.rect(M, boxTop, CW, pH, "F"); d.setFillColor(...GOLD); d.rect(M, boxTop, CW, 1.6, "F");
+      y = startY; R.pitch.forEach((t, i) => { rich(t, M + 9, CW - 18, sizes[i], i === 0 ? [255,255,255] : [205,212,226], i === 0 ? GOLD : [255,255,255]); y += 3.4; });
+      y = boxTop + pH + 12;
+    }
+
+    // hoje → 12 meses
+    const goal = !/não informar/.test(R.faturamento + R.meta);
+    if (goal) {
+      title("Onde você está e aonde vamos chegar"); y += 7;
+      const bw2 = (CW - 22) / 2, bh2 = 30;
+      d.setFillColor(...PAPER); d.rect(M, y, bw2, bh2, "F");
+      d.setFont("helvetica","bold"); d.setFontSize(8); d.setTextColor(...GRAY); d.text("HOJE", M + 6, y + 8);
+      d.setFont("times","normal"); d.setFontSize(14); d.setTextColor(...NAVY); d.text(d.splitTextToSize(R.faturamento + " por mês", bw2 - 12), M + 6, y + 17);
+      const ax = M + bw2 + 4; d.setDrawColor(...BRASS); d.setLineWidth(0.9); d.line(ax, y + bh2 / 2, ax + 12, y + bh2 / 2);
+      d.setFillColor(...BRASS); d.triangle(ax + 14, y + bh2 / 2, ax + 10, y + bh2 / 2 - 2.6, ax + 10, y + bh2 / 2 + 2.6, "F"); d.setLineWidth(0.2);
+      const gx = M + bw2 + 22; d.setFillColor(...NAVY); d.rect(gx, y, bw2, bh2, "F");
+      d.setFont("helvetica","bold"); d.setFontSize(8); d.setTextColor(...GOLD); d.text("EM 12 MESES", gx + 6, y + 8);
+      d.setFont("times","normal"); d.setFontSize(14); d.setTextColor(255,255,255); d.text(d.splitTextToSize(R.meta + " por mês", bw2 - 12), gx + 6, y + 17);
+      y += bh2 + 7;
+      d.setFont("helvetica","normal"); d.setFontSize(10); d.setTextColor(...INK);
+      rich(R.high ? `O caminho: **otimizar a operação** para o seu tempo ir para o crescimento.` : `O caminho: **destravar ${R.prio[0].key.toLowerCase()}${R.prio[1].key !== R.prio[0].key ? " e " + R.prio[1].key.toLowerCase() : ""}**, com um plano claro e execução ao seu lado.`, M, CW, 10.2, INK, NAVY);
+      y += 8;
+    }
+
+    title("As frentes que vou usar com você"); y += 8;
     R.path.forEach(f => {
-      d.setFont("times","normal"); d.setFontSize(13.5); d.setTextColor(...NAVY); d.text(f, M, y);
+      d.setFillColor(...BRASS); d.rect(M, y - 4, 1.4, 6, "F");
+      d.setFont("times","normal"); d.setFontSize(14); d.setTextColor(...NAVY); d.text(f, M + 5, y);
       d.setFont("helvetica","normal"); d.setFontSize(9.8); d.setTextColor(...GRAY);
-      const l = d.splitTextToSize(FRENTES[f], CW - 34); d.text(l, M + 34, y); y += Math.max(l.length * 4.5, 5) + 5;
+      const l = d.splitTextToSize(FRENTES[f], CW - 40); d.text(l, M + 40, y); y += Math.max(l.length * 4.5, 5) + 6;
     });
 
-    y += 8; d.setFillColor(...PAPER); d.rect(M, y, CW, 64, "F"); const ct = y;
-    y += 14; d.setFont("times","normal"); d.setFontSize(19); d.setTextColor(...NAVY); d.text("Vamos colocar a mão na massa?", M + 8, y); y += 7;
-    para("Me chame no WhatsApp para conversarmos sobre este diagnóstico. Eu leio o seu resultado com você e mostro, na prática, por onde começar. Sem curso, sem fórmula pronta.", M + 8, CW - 16, 10.2, GRAY);
-    y += 5; const bw = 92, bh = 13;
-    d.setFillColor(31,168,85); d.rect(M + 8, y, bw, bh, "F");
-    d.setFont("helvetica","bold"); d.setFontSize(11); d.setTextColor(255,255,255); d.text("Falar com o Frigo no WhatsApp", M + 8 + bw / 2, y + 8.3, {align:"center"});
-    d.link(M + 8, y, bw, bh, { url: waUrl(`Olá, Frigo! Recebi o diagnóstico 360° de ${R.negocio} (nota ${R.total}/100) e quero conversar sobre o resultado.`) });
-    d.setFillColor(...NAVY); d.rect(M + 8 + bw + 6, y, 56, bh, "F");
-    d.setTextColor(255,255,255); d.text("frigojr.com.br", M + 8 + bw + 6 + 28, y + 8.3, {align:"center"});
-    d.link(M + 8 + bw + 6, y, 56, bh, { url: "https://frigojr.com.br" });
+    // ---------- página 4: como vamos fazer + por que comigo + contato
+    d.addPage(); header("Próximos passos"); y = 46;
+    title("Como vamos fazer juntos"); y += 12;
+    {
+      const stepsR = [
+        ["Conversa de diagnóstico", "Leio o seu resultado com você e aprofundamos números, dores e objetivos."],
+        ["Plano sob medida", R.high ? "Prioridades e metas para otimizar a operação e liberar o seu tempo." : `Prioridades, metas e o passo a passo para destravar ${R.prio[0].key.toLowerCase()}.`],
+        ["Mão na massa", "Execução junto com você e sua equipe, com acompanhamento até virar rotina."]
+      ];
+      const sw3 = CW / 3; const cy0 = y;
+      d.setDrawColor(...BRASS); d.setLineWidth(0.6); d.line(M + 5, cy0, M + 2 * sw3 + 5, cy0); d.setLineWidth(0.2);
+      let hM = 0;
+      stepsR.forEach(([t, desc], i) => {
+        const x = M + i * sw3;
+        d.setFillColor(...NAVY); d.circle(x + 5, cy0, 5, "F");
+        d.setFont("times","normal"); d.setFontSize(13); d.setTextColor(...GOLD); d.text(String(i + 1), x + 5, cy0 + 1.6, { align: "center" });
+        let yy = cy0 + 13; d.setFont("helvetica","bold"); d.setFontSize(11); d.setTextColor(...NAVY); d.text(t, x, yy);
+        yy += 6; d.setFont("helvetica","normal"); d.setFontSize(9.5); d.setTextColor(...GRAY);
+        const l = d.splitTextToSize(desc, sw3 - 8); d.text(l, x, yy); hM = Math.max(hM, yy + l.length * 4.4 - cy0);
+      });
+      y = cy0 + hM + 14;
+    }
+
+    title("Por que comigo"); y += 8;
+    {
+      const why = [["20+ anos", "em estratégia, marketing, vendas e gestão"], ["200+", "empresas atendidas, de todos os portes"], ["Ao vivo", "nada de curso ou vídeo gravado"], ["Sob medida", "um plano para o seu negócio, não uma fórmula"]];
+      const w4 = CW / 4;
+      why.forEach(([k, v], i) => {
+        const x = M + i * w4;
+        d.setFont("times","normal"); d.setFontSize(20); d.setTextColor(...BRASS); d.text(k, x, y + 4);
+        d.setFont("helvetica","normal"); d.setFontSize(8.8); d.setTextColor(...GRAY); d.text(d.splitTextToSize(v, w4 - 6), x, y + 10);
+      });
+      y += 28;
+    }
+
+    {
+      const ct = y, chH = 78;
+      d.setFillColor(...NAVY); d.rect(M, ct, CW, chH, "F"); d.setFillColor(...GOLD); d.rect(M, ct, CW, 1.6, "F");
+      y = ct + 17; d.setFont("times","normal"); d.setFontSize(22); d.setTextColor(255,255,255); d.text("Vamos colocar a mão na massa?", M + 10, y);
+      y += 9; d.setFont("helvetica","normal"); d.setFontSize(10.4); d.setTextColor(205,212,226);
+      const cl2 = d.splitTextToSize(`${R.nome.split(" ")[0]}, o diagnóstico mostrou o caminho. Agora é fazer acontecer. Me chame no WhatsApp: eu leio o seu resultado com você e mostro, na prática, por onde começar.`, CW - 20);
+      d.text(cl2, M + 10, y); y += cl2.length * 4.8 + 2;
+      d.setFont("helvetica","bold"); d.setTextColor(...GOLD); d.text("A primeira conversa é sem compromisso.", M + 10, y);
+      y += 8; const bw = 92, bh = 13;
+      d.setFillColor(31,168,85); d.rect(M + 10, y, bw, bh, "F");
+      d.setFont("helvetica","bold"); d.setFontSize(11); d.setTextColor(255,255,255); d.text("Falar com o Frigo no WhatsApp", M + 10 + bw / 2, y + 8.3, {align:"center"});
+      d.link(M + 10, y, bw, bh, { url: waUrl(`Olá, Frigo! Recebi o diagnóstico 360° de ${R.negocio} (nota ${R.total}/100) e quero conversar sobre o resultado.`) });
+      d.setDrawColor(...GOLD); d.setLineWidth(0.4); d.rect(M + 10 + bw + 6, y, 52, bh, "S"); d.setLineWidth(0.2);
+      d.setTextColor(...GOLD); d.text("frigojr.com.br", M + 10 + bw + 6 + 26, y + 8.3, {align:"center"});
+      d.link(M + 10 + bw + 6, y, 52, bh, { url: "https://frigojr.com.br" });
+    }
 
     const pages = d.getNumberOfPages();
     for (let i = 1; i <= pages; i++) {
