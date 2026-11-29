@@ -267,6 +267,10 @@
   label.f{display:grid;gap:8px;font-weight:500;font-size:.95rem}
   input[type=text],input[type=tel]{width:100%;min-height:52px;padding:0 16px;background:var(--white);color:var(--ink);border:1px solid #CFCBC1;border-radius:2px;font:400 1.02rem var(--sans)}
   input[type=text]:focus,input[type=tel]:focus{border-color:var(--navy);outline:none;box-shadow:0 0 0 3px #0B1E3A1F}
+  select{width:100%;min-height:52px;padding:0 44px 0 16px;background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%230B1E3A' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 16px center;color:var(--ink);border:1px solid #CFCBC1;border-radius:2px;font:400 1.02rem var(--sans);-webkit-appearance:none;appearance:none}
+  select:focus,textarea:focus{border-color:var(--navy);outline:none;box-shadow:0 0 0 3px #0B1E3A1F}
+  select:invalid{color:#8A8F99}
+  textarea{width:100%;padding:14px 16px;background:var(--white);color:var(--ink);border:1px solid #CFCBC1;border-radius:2px;font:400 1.02rem/1.5 var(--sans);resize:vertical}
   fieldset{border:0;margin:0;padding:0;min-width:0}
   legend{font-weight:500;font-size:.95rem;margin-bottom:10px;padding:0}
   .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -351,8 +355,8 @@
     <div class="wrap">
       <div><b>20+</b><span>anos em estratégia, marketing, vendas e gestão</span></div>
       <div><b>200+</b><span>empresas atendidas</span></div>
-      <div><b>Brasil</b><span>atendimento em todo o país</span></div>
-      <div><b>Ao vivo</b><span>sob medida, sem conteúdo gravado</span></div>
+      <div><b>Todo porte</b><span>do pequeno negócio à grande empresa</span></div>
+      <div><b>Brasil</b><span>ao vivo, sob medida, em todo o país</span></div>
     </div>
   </div>
 
@@ -385,7 +389,7 @@
   <section class="method" id="metodo">
     <div class="wrap sec">
       <h2>Um método em quatro frentes</h2>
-      <p class="lead">Cada frente resolve uma etapa do crescimento. Contrate uma só ou combine as que fizerem sentido: elas foram pensadas para se completar.</p>
+      <p class="lead">Cada frente resolve uma etapa do crescimento. Contrate uma só ou combine as que fizerem sentido: elas foram pensadas para se completar. <strong>E não importa o tamanho da sua empresa:</strong> o método se adapta do negócio que está começando à indústria com centenas de pessoas.</p>
 
       <div class="axis" aria-hidden="true">
         <div class="axis-line"></div>
@@ -578,6 +582,45 @@
           <label class="f">Negócio ou área de atuação<input type="text" name="empresa" required></label>
         </div>
 
+        <div class="row">
+          <label class="f">Quantas pessoas trabalham no negócio?
+            <select name="equipe" required>
+              <option value="" selected disabled>Selecione</option>
+              <option>Só eu</option>
+              <option>2 a 5 pessoas</option>
+              <option>6 a 20 pessoas</option>
+              <option>21 a 50 pessoas</option>
+              <option>51 a 200 pessoas</option>
+              <option>Mais de 200 pessoas</option>
+            </select>
+          </label>
+          <label class="f">Faturamento mensal hoje
+            <select name="faturamento" required>
+              <option value="" selected disabled>Selecione</option>
+              <option>Até R$ 30 mil</option>
+              <option>De R$ 30 mil a R$ 100 mil</option>
+              <option>De R$ 100 mil a R$ 300 mil</option>
+              <option>De R$ 300 mil a R$ 1 milhão</option>
+              <option>Acima de R$ 1 milhão</option>
+              <option>Prefiro não informar</option>
+            </select>
+          </label>
+        </div>
+        <label class="f">Quanto quer faturar por mês daqui a 12 meses?
+          <select name="meta" required>
+            <option value="" selected disabled>Selecione</option>
+              <option>Até R$ 30 mil</option>
+              <option>De R$ 30 mil a R$ 100 mil</option>
+              <option>De R$ 100 mil a R$ 300 mil</option>
+              <option>De R$ 300 mil a R$ 1 milhão</option>
+              <option>Acima de R$ 1 milhão</option>
+              <option>Prefiro não informar</option>
+          </select>
+        </label>
+        <label class="f">O que você mais precisa resolver no negócio? <span style="font-weight:400;color:var(--gray)">(opcional)</span>
+          <textarea name="resolver" rows="3" placeholder="Conte com as suas palavras"></textarea>
+        </label>
+
         <fieldset>
           <legend>Qual frente mais te interessa?</legend>
           <div class="chips">
@@ -684,7 +727,7 @@
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const d = new FormData(form);
-    const need = [["nome","seu nome"],["whats","seu WhatsApp"],["cidade","sua cidade"],["empresa","seu negócio ou área"]];
+    const need = [["nome","seu nome"],["whats","seu WhatsApp"],["cidade","sua cidade"],["empresa","seu negócio ou área"],["equipe","o tamanho da equipe"],["faturamento","o faturamento"],["meta","a meta de 12 meses"]];
     const missing = need.filter(([k]) => !String(d.get(k) || "").trim()).map(([,l]) => l);
     if (missing.length){ err.textContent = "Falta preencher: " + missing.join(", ") + "."; return; }
     err.textContent = "";
@@ -695,9 +738,13 @@
       "WhatsApp: " + d.get("whats") + "\n" +
       "Cidade: " + d.get("cidade") + "\n" +
       "Negócio: " + d.get("empresa") + "\n" +
+      "Equipe: " + d.get("equipe") + "\n" +
+      "Faturamento hoje: " + d.get("faturamento") + "\n" +
+      "Meta em 12 meses: " + d.get("meta") + "\n" +
       "Frente de interesse: " + (d.get("formato") || "não respondeu") + "\n" +
       "Já investe em marketing: " + (d.get("investe") || "não respondeu") + "\n" +
-      "Acredita que marketing gera vendas: " + (d.get("acredita") || "não respondeu");
+      "Acredita que marketing gera vendas: " + (d.get("acredita") || "não respondeu") +
+      (String(d.get("resolver") || "").trim() ? "\n\nO que preciso resolver: " + String(d.get("resolver")).trim() : "");
 
     if (!WHATSAPP) {
       try { await navigator.clipboard.writeText(msg); note.textContent = "Mensagem copiada. Cole no direct que acabou de abrir e envie."; } catch (_) {}

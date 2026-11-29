@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Diagnóstico do seu negócio | Frigo Jr</title>
-<meta name="description" content="Responda algumas perguntas rápidas e receba um diagnóstico 360° do seu negócio em PDF, com prioridades e próximos passos.">
+<meta name="description" content="Responda perguntas rápidas sobre o dia a dia do seu negócio e receba um diagnóstico 360° em PDF, com onde está o gargalo e o que fazer primeiro.">
 <meta property="og:title" content="Diagnóstico 360° do seu negócio | Frigo Jr">
 <meta property="og:description" content="Em poucos minutos, descubra onde está o gargalo do seu negócio e receba o diagnóstico em PDF.">
 <meta property="og:type" content="website">
@@ -90,6 +90,42 @@
   input[type=tel],input[type=email]{width:100%;min-height:52px;padding:0 16px;background:var(--white);color:var(--ink);border:1px solid #CFCBC1;border-radius:2px;font:400 1.02rem var(--sans)}
   input[type=tel]:focus,input[type=email]:focus{border-color:var(--navy);outline:none;box-shadow:0 0 0 3px #0B1E3A1F}
 
+  .opts.three{grid-template-columns:1fr}
+  @media (min-width:700px){.opts.three{grid-template-columns:repeat(3,1fr)}}
+  .opts.list{grid-template-columns:1fr}
+  @media (min-width:700px){.opts.list{grid-template-columns:1fr 1fr}}
+  .opts.list span{justify-content:flex-start;text-align:left;padding:14px 18px}
+  .hint{color:var(--gray);margin:8px 0 0}
+  .told{margin-top:20px;list-style:none;padding:0;border-top:1px solid var(--line)}
+  .told li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-family:var(--serif);font-size:1.2rem;color:var(--navy)}
+  .told small{font-family:var(--sans);font-size:.82rem;font-weight:600;white-space:nowrap;padding-top:4px}
+  .gain{margin-top:20px;display:grid;gap:14px}
+  @media (min-width:760px){.gain{grid-template-columns:1fr 1fr}}
+  .gain div{background:var(--white);border:1px solid var(--line);padding:24px 26px}
+  .gain h3{font-size:1.45rem}
+  .gain p{margin:8px 0 0;color:var(--gray)}
+  .gain p.up{color:var(--ink)}
+  .gain p.up::before{content:"O ganho: ";font-weight:600;color:var(--green)}
+  .pitch{margin-top:20px;background:var(--navy);color:#DCE2EC;padding:clamp(26px,4vw,40px)}
+  .pitch p{margin:0;font-size:1.12rem;line-height:1.6}
+  .pitch p + p{margin-top:14px}
+  .pitch strong{color:#fff}
+  .pitch .fr{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
+  .pitch .fr span{border:1px solid #3A5078;padding:6px 14px;font-weight:600;color:var(--brass-lt)}
+  .sent{margin-top:16px;font-size:.95rem;color:var(--green);font-weight:600;min-height:1.4em}
+  textarea{width:100%;padding:14px 16px;background:var(--white);color:var(--ink);border:1px solid #CFCBC1;border-radius:2px;font:400 1.02rem/1.5 var(--sans);resize:vertical}
+  textarea:focus{border-color:var(--navy);outline:none;box-shadow:0 0 0 3px #0B1E3A1F}
+  .stuck{margin-top:40px;padding:clamp(24px,4vw,36px);background:var(--paper);border-left:3px solid var(--brass)}
+  .stuck .label{margin:0;font-size:.9rem;font-weight:600;color:var(--brass)}
+  .stuck h2{margin-top:8px;font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.04}
+  .stuck h2 span{font-style:italic;font-weight:300;color:var(--gray)}
+  .stuck p{margin:14px 0 0;font-size:1.12rem;max-width:38em}
+  .stuck p.cost{margin-top:10px;font-weight:600;color:var(--red)}
+  ol.todo{margin:14px 0 0;padding:0;list-style:none;counter-reset:t}
+  ol.todo li{counter-increment:t;position:relative;padding:8px 0 8px 36px;border-top:1px solid var(--line)}
+  ol.todo li::before{content:counter(t);position:absolute;left:0;top:8px;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;font-size:.8rem;font-weight:600;display:grid;place-items:center}
+  .gain p.up{margin-top:14px}
+  .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
   /* resultado */
   .result-head{display:grid;gap:32px;align-items:center}
   @media (min-width:760px){.result-head{grid-template-columns:1fr auto}}
@@ -132,22 +168,33 @@
 </header>
 
 <main class="wrap">
-  <!-- 0: apresentação -->
   <section class="step intro" data-step="intro">
     <h1>Diagnóstico 360° do seu negócio <em>em poucos minutos.</em></h1>
-    <p class="lead">Responda <strong>perguntas rápidas</strong> sobre estratégia, marketing, vendas, operação, finanças e pessoas. No final você vê <strong>onde está o gargalo</strong>, o que priorizar e como eu posso te ajudar, e pode <strong>baixar tudo em PDF.</strong></p>
+    <p class="lead">Responda perguntas rápidas sobre <strong>o dia a dia do seu negócio</strong>. No final você vê <strong>onde está o gargalo</strong>, o que fazer primeiro e como eu posso te ajudar, e <strong>baixa tudo em PDF.</strong></p>
     <ul class="facts">
       <li><b>6 áreas</b><span>do seu negócio, de estratégia a pessoas</span></li>
-      <li><b>3 minutos</b><span>em média para responder</span></li>
+      <li><b>3 minutos</b><span>respostas de um toque</span></li>
       <li><b>PDF</b><span>com o seu diagnóstico</span></li>
     </ul>
     <div class="actions"><button class="btn solid" type="button" data-go="next">Começar o diagnóstico</button></div>
   </section>
 
-  <!-- 1..6: perguntas (geradas pelo script) -->
   <div id="questions"></div>
 
-  <!-- 7: dados -->
+  <section class="step" data-step="challenge" hidden>
+    <div class="progress"><span>Quase lá</span><div class="track"><div class="fill" style="width:92%"></div></div></div>
+    <p class="area-name">Seu momento</p>
+    <fieldset class="q" style="margin-top:12px">
+      <legend>Se você pudesse resolver uma coisa amanhã, qual seria?</legend>
+      <div class="opts list" id="challenge-opts"></div>
+    </fieldset>
+    <p class="err" role="alert"></p>
+    <div class="actions">
+      <button class="btn line" type="button" data-go="prev">Voltar</button>
+      <button class="btn solid" type="button" data-go="next">Continuar</button>
+    </div>
+  </section>
+
   <section class="step" data-step="info" hidden>
     <div class="progress"><span>Última etapa</span><div class="track"><div class="fill" style="width:100%"></div></div></div>
     <h1 style="font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.06">Últimos dados para o seu diagnóstico</h1>
@@ -185,6 +232,45 @@
       <label class="f">WhatsApp<input type="tel" id="whats" autocomplete="tel" inputmode="tel" placeholder="(00) 00000-0000"></label>
       <label class="f">E-mail<input type="email" id="email" autocomplete="email" inputmode="email" placeholder="voce@empresa.com.br"></label>
     </div>
+    <div class="row">
+      <label class="f">Quantas pessoas trabalham no negócio?
+        <select id="equipe" required>
+          <option value="" selected disabled>Selecione</option>
+          <option>Só eu</option>
+          <option>2 a 5 pessoas</option>
+          <option>6 a 20 pessoas</option>
+          <option>21 a 50 pessoas</option>
+          <option>51 a 200 pessoas</option>
+          <option>Mais de 200 pessoas</option>
+        </select>
+      </label>
+      <label class="f">Quanto o negócio fatura por mês hoje?
+        <select id="faturamento" required>
+          <option value="" selected disabled>Selecione</option>
+          <option>Até R$ 30 mil</option>
+          <option>De R$ 30 mil a R$ 100 mil</option>
+          <option>De R$ 100 mil a R$ 300 mil</option>
+          <option>De R$ 300 mil a R$ 1 milhão</option>
+          <option>Acima de R$ 1 milhão</option>
+          <option>Prefiro não informar</option>
+        </select>
+      </label>
+    </div>
+    <label class="f" style="margin-top:20px">Quanto você quer faturar por mês daqui a 12 meses?
+      <select id="meta" required>
+        <option value="" selected disabled>Selecione</option>
+          <option>Até R$ 30 mil</option>
+          <option>De R$ 30 mil a R$ 100 mil</option>
+          <option>De R$ 100 mil a R$ 300 mil</option>
+          <option>De R$ 300 mil a R$ 1 milhão</option>
+          <option>Acima de R$ 1 milhão</option>
+          <option>Prefiro não informar</option>
+      </select>
+    </label>
+    <label class="f" style="margin-top:20px">O que você mais precisa resolver no negócio? <span style="font-weight:400;color:var(--gray)">(opcional)</span>
+      <textarea id="resolver" rows="3" placeholder="Conte com as suas palavras"></textarea>
+    </label>
+    <label class="trap" aria-hidden="true">Não preencha<input type="text" id="site_url" tabindex="-1" autocomplete="off"></label>
     <p class="err" id="info-err" role="alert"></p>
     <div class="actions">
       <button class="btn line" type="button" data-go="prev">Voltar</button>
@@ -192,48 +278,72 @@
     </div>
   </section>
 
-  <!-- 8: resultado -->
   <section class="step" data-step="result" hidden id="result"></section>
 </main>
 
 <script>
-  // Número do WhatsApp com DDI e DDD, só dígitos (ex: 5547999999999).
-  // Enquanto estiver vazio, o botão abre o direct do Instagram @frigojr.
   const WHATSAPP = "5515991875005";
-  const contactUrl = (text) => WHATSAPP ? "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(text) : "https://ig.me/m/frigojr";
+  const waUrl = (text) => "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(text);
 
-  const OPTIONS = ["Não", "Pouco", "Em boa parte", "Sim, totalmente"];
+  // 0 = acontece (dor presente), 1 = às vezes, 2 = não acontece
+  const ANSWERS = ["Sim, acontece", "Às vezes", "Não acontece"];
   const AREAS = [
-    { key:"Estratégia", qs:[
-      "Sei exatamente qual é o propósito do meu negócio e para quem ele existe.",
-      "Tenho objetivos claros para os próximos 12 meses."],
-      rec:"Antes de investir mais, defina com clareza propósito, público e aonde o negócio quer chegar. Sem direção, cada esforço puxa para um lado.",
-      frente:"Direção" },
-    { key:"Marketing", qs:[
-      "Meu marketing traz clientes de forma constante, não só de vez em quando.",
-      "Sei quanto invisto em marketing e quanto isso volta em vendas."],
-      rec:"O marketing precisa virar um canal previsível de clientes, com investimento medido e ligado às vendas, e não ações soltas.",
-      frente:"Execução" },
-    { key:"Vendas", qs:[
-      "Tenho um processo de vendas claro, que a equipe segue.",
-      "Acompanho metas e resultados de vendas toda semana."],
-      rec:"Organize um processo comercial simples, com etapas, metas e acompanhamento semanal. É o que transforma esforço em resultado previsível.",
-      frente:"Estrutura" },
-    { key:"Operação", qs:[
-      "Os processos do dia a dia estão organizados e documentados.",
-      "O negócio funciona bem quando eu não estou presente."],
-      rec:"Processos claros liberam o seu tempo. O objetivo é o negócio rodar bem mesmo quando você não está.",
-      frente:"Estrutura" },
-    { key:"Finanças", qs:[
-      "Sei qual é a margem de lucro dos meus principais produtos ou serviços.",
-      "Tenho previsão de caixa para os próximos meses."],
-      rec:"Conhecer margem e caixa é o que separa crescer de apenas faturar mais. Os números precisam guiar as decisões.",
-      frente:"Estrutura" },
-    { key:"Pessoas", qs:[
-      "Minha equipe sabe o que se espera dela e entrega com autonomia.",
-      "As pessoas acreditam no rumo do negócio e estão motivadas."],
-      rec:"Negócio é feito de pessoas. Equipe alinhada, com papéis claros e confiança no plano, entrega mais e depende menos de você.",
-      frente:"Workshop" }
+    { key:"Estratégia", frente:"Direção",
+      pains:["Sinto que trabalho muito, mas o negócio não sai do lugar.",
+             "Não tenho claro onde quero que o negócio esteja daqui a 1 ano."],
+      insight:"Sem um rumo claro, o esforço se espalha e o negócio cresce menos do que poderia.",
+      cost:"Enquanto o rumo não está claro, cada decisão é tomada no improviso e o esforço não vira crescimento.",
+      steps:["Definir aonde o negócio quer chegar em 12 meses, em números","Escolher o público e a oferta que mais trazem resultado","Cortar o que consome energia e não leva ao objetivo"],
+      gain:"foco total no que traz resultado, e não no que só ocupa o seu tempo." },
+    { key:"Marketing", frente:"Execução",
+      pains:["Invisto (ou já investi) em marketing e não sei se deu retorno.",
+             "Os clientes chegam de forma irregular: tem mês bom e mês fraco."],
+      insight:"O marketing ainda não funciona como um canal previsível de clientes, e o investimento não está ligado às vendas.",
+      cost:"Sem medir, você continua investindo no escuro e depende dos meses bons para compensar os fracos.",
+      steps:["Medir de onde vêm os clientes e quanto custa cada um","Concentrar o investimento nos canais que dão retorno","Criar uma rotina constante de conteúdo e campanhas"],
+      gain:"um marketing que atrai clientes todo mês, com retorno que você acompanha." },
+    { key:"Vendas", frente:"Estrutura",
+      pains:["Perco vendas por falta de acompanhamento do cliente.",
+             "Não sei exatamente quanto vendi na semana nem quanto falta para a meta."],
+      insight:"Existem vendas ficando pelo caminho por falta de processo e de acompanhamento.",
+      cost:"Cada cliente sem acompanhamento é uma venda que pode ir para o concorrente.",
+      steps:["Desenhar as etapas da venda, do primeiro contato ao fechamento","Criar uma rotina de acompanhamento de clientes","Definir metas semanais e acompanhar os números"],
+      gain:"oportunidades recuperadas e um faturamento que você consegue prever." },
+    { key:"Operação", frente:"Estrutura",
+      pains:["Se eu me afasto por uma semana, o negócio trava.",
+             "Passo o dia apagando incêndios que outras pessoas poderiam resolver."],
+      insight:"O negócio depende demais de você, e o seu tempo vai para a operação em vez da gestão.",
+      cost:"Enquanto tudo depende de você, o negócio só cresce até onde o seu dia aguenta.",
+      steps:["Listar o que só você faz e o que pode ser delegado","Documentar os processos que mais geram incêndios","Criar uma rotina de gestão semanal com a equipe"],
+      gain:"um negócio que roda sem você e tempo livre para pensar o crescimento." },
+    { key:"Finanças", frente:"Estrutura",
+      pains:["O dinheiro entra, mas no fim do mês não sobra.",
+             "Não sei qual produto ou serviço realmente me dá lucro."],
+      insight:"Falta clareza sobre margem e caixa, e isso faz o dinheiro escapar sem você perceber.",
+      cost:"Todo mês sem margem e caixa claros é dinheiro que escapa sem você ver.",
+      steps:["Calcular a margem real dos principais produtos ou serviços","Montar uma previsão de caixa simples para os próximos meses","Separar e controlar custos fixos e variáveis"],
+      gain:"saber onde ganha, onde perde e fazer sobrar dinheiro de verdade." },
+    { key:"Pessoas", frente:"Workshop",
+      pains:["As funções da equipe não são claras: todo mundo faz um pouco de tudo.",
+             "Tenho dificuldade de encontrar, treinar ou manter boas pessoas."],
+      insight:"A equipe ainda não tem papéis e rotinas claras, e por isso depende de você para quase tudo.",
+      cost:"Sem papéis claros, o seu tempo vai para resolver o que a equipe poderia resolver sozinha.",
+      steps:["Definir funções e responsabilidades de cada pessoa","Criar rotinas e indicadores simples para a equipe","Treinar na prática, dentro do dia a dia do negócio"],
+      gain:"um time que entrega com autonomia e não depende de você para tudo." }
+  ];
+  const OPTIMIZE = {
+    insight:"Nada crítico está travando o negócio. O que limita o próximo salto é o tempo que a operação ainda toma de você.",
+    cost:"Negócio bem estruturado que não otimiza para de crescer, porque o dono continua preso no dia a dia.",
+    steps:["Mapear e enxugar os processos que mais tomam tempo","Automatizar rotinas repetitivas","Reservar tempo fixo para estratégia, expansão e novas receitas"],
+    gain:"mais tempo para olhar o negócio de forma macro e planejar o próximo nível."
+  };
+  const CHALLENGES = [
+    ["Fazer sobrar dinheiro no fim do mês", "Finanças"],
+    ["Vender mais, com previsibilidade", "Vendas"],
+    ["Ter retorno do que invisto em marketing", "Marketing"],
+    ["Organizar a equipe e as funções", "Pessoas"],
+    ["Sair da operação e ter mais tempo", "Operação"],
+    ["Definir o rumo do negócio", "Estratégia"]
   ];
   const FRENTES = {
     "Direção":"Eu te ajudo a pensar o negócio: propósito, público e aonde você quer chegar.",
@@ -243,27 +353,28 @@
   };
   const ORDER = ["Direção","Estrutura","Workshop","Execução"];
 
-  // monta as etapas de perguntas
+  // perguntas
   const qBox = document.getElementById("questions");
   AREAS.forEach((a, i) => {
     const s = document.createElement("section");
     s.className = "step"; s.hidden = true; s.dataset.step = "q" + i;
-    const pct = Math.round((i) / AREAS.length * 100);
     s.innerHTML = `
-      <div class="progress"><span>${i + 1} de ${AREAS.length}</span><div class="track"><div class="fill" style="width:${pct}%"></div></div></div>
+      <div class="progress"><span>${i + 1} de ${AREAS.length}</span><div class="track"><div class="fill" style="width:${Math.round(i / (AREAS.length + 1) * 100)}%"></div></div></div>
       <p class="area-name">${a.key}</p>
-      ${a.qs.map((q, j) => `
+      <p class="hint">Isso acontece no seu negócio?</p>
+      ${a.pains.map((q, j) => `
         <fieldset class="q">
           <legend>${q}</legend>
-          <div class="opts">${OPTIONS.map((o, k) => `<label><input type="radio" name="a${i}q${j}" value="${k + 1}"><span>${o}</span></label>`).join("")}</div>
+          <div class="opts three">${ANSWERS.map((o, k) => `<label><input type="radio" name="a${i}q${j}" value="${k}"><span>${o}</span></label>`).join("")}</div>
         </fieldset>`).join("")}
       <p class="err" role="alert"></p>
       <div class="actions">
         <button class="btn line" type="button" data-go="prev">Voltar</button>
-        <button class="btn solid" type="button" data-go="next">${i === AREAS.length - 1 ? "Continuar" : "Próxima"}</button>
+        <button class="btn solid" type="button" data-go="next">Próxima</button>
       </div>`;
     qBox.appendChild(s);
   });
+  document.getElementById("challenge-opts").innerHTML = CHALLENGES.map(([t], k) => `<label><input type="radio" name="challenge" value="${k}"><span>${t}</span></label>`).join("");
 
   const steps = [...document.querySelectorAll(".step")];
   let cur = 0;
@@ -271,201 +382,333 @@
   const show = (n) => {
     steps[cur].hidden = true; cur = n; steps[cur].hidden = false;
     window.scrollTo({top: 0, behavior: reduce ? "auto" : "smooth"});
-    const first = steps[cur].querySelector("input, button.solid"); if (first && steps[cur].dataset.step === "info") first.focus({preventScroll:true});
   };
+  const complete = (st) => [...st.querySelectorAll("fieldset")].every(f => f.querySelector("input:checked"));
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-go]"); if (!b) return;
     if (b.dataset.go === "prev") return show(cur - 1);
     const st = steps[cur];
-    if (st.dataset.step.startsWith("q")) {
-      const missing = [...st.querySelectorAll("fieldset")].some(f => !f.querySelector("input:checked"));
-      if (missing) { st.querySelector(".err").textContent = "Responda as duas perguntas para continuar."; return; }
-      st.querySelector(".err").textContent = "";
-    }
+    if (st.querySelector("fieldset") && !complete(st)) { st.querySelector(".err").textContent = "Escolha uma resposta para continuar."; return; }
+    if (st.querySelector(".err")) st.querySelector(".err").textContent = "";
     show(cur + 1);
   });
-  // avança sozinho quando as duas perguntas da etapa forem respondidas
-  qBox.addEventListener("change", () => {
+  document.querySelector("main").addEventListener("change", (e) => {
     const st = steps[cur];
-    const all = [...st.querySelectorAll("fieldset")].every(f => f.querySelector("input:checked"));
-    if (all) setTimeout(() => { if (steps[cur] === st) st.querySelector('[data-go="next"]').focus({preventScroll:true}); }, 50);
+    if (e.target.type !== "radio" || !st.querySelector("fieldset") || !complete(st)) return;
+    st.querySelector(".err").textContent = "";
+    setTimeout(() => { if (steps[cur] === st) show(cur + 1); }, 350);
   });
-
 
   document.getElementById("instagram").addEventListener("input", (e) => { e.target.value = e.target.value.replace(/^@+/, ""); });
   document.querySelector('[data-step="info"]').addEventListener("input", () => { document.getElementById("info-err").textContent = ""; });
+  document.querySelector('[data-step="info"]').addEventListener("change", () => { document.getElementById("info-err").textContent = ""; });
   document.getElementById("whats").addEventListener("input", (e) => {
     const v = e.target.value.replace(/\D/g, "").slice(0, 11);
     e.target.value = v.length > 6 ? `(${v.slice(0,2)}) ${v.slice(2, v.length - 4)}-${v.slice(-4)}` : v.length > 2 ? `(${v.slice(0,2)}) ${v.slice(2)}` : v;
   });
 
-  const level = (p) => p < 40 ? {t:"Atenção", c:1} : p < 70 ? {t:"Em desenvolvimento", c:2} : {t:"Bem estruturado", c:3};
-  let report = null;
+  const level = (p) => p < 40 ? {t:"Atenção", c:1} : p < 75 ? {t:"Em desenvolvimento", c:2} : {t:"Bem estruturado", c:3};
+  const esc = (t) => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const bold = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  const plain = (t) => t.replace(/\*\*/g, "");
+  const lc1 = (t) => t.charAt(0).toLowerCase() + t.slice(1);
+  let R = null;
 
-  document.getElementById("see").addEventListener("click", () => {
-    const nome = document.getElementById("nome").value.trim();
-    const negocio = document.getElementById("negocio").value.trim();
-    const segmento = document.getElementById("segmento").value;
-    const instagram = document.getElementById("instagram").value.trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i, "").replace(/^@/, "").replace(/\/.*$/, "");
-    const whats = document.getElementById("whats").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const miss = [];
-    if (!nome) miss.push("seu nome"); if (!negocio) miss.push("o nome do negócio"); if (!segmento) miss.push("o segmento");
-    if (whats.replace(/\D/g, "").length < 10) miss.push("um WhatsApp com DDD");
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) miss.push("um e-mail válido");
-    if (miss.length) { document.getElementById("info-err").textContent = "Falta preencher " + miss.join(", ") + "."; return; }
-    document.getElementById("info-err").textContent = "";
-
+  function analyse(lead){
     const scores = AREAS.map((a, i) => {
-      const v = a.qs.map((_, j) => +document.querySelector(`input[name="a${i}q${j}"]:checked`).value);
-      const avg = v.reduce((x, y) => x + y, 0) / v.length;
-      return { ...a, p: Math.round((avg - 1) / 3 * 100) };
+      const v = a.pains.map((_, j) => +document.querySelector(`input[name="a${i}q${j}"]:checked`).value);
+      return { ...a, answers: v, p: Math.round(v.reduce((x, y) => x + y, 0) / (v.length * 2) * 100) };
     });
     const total = Math.round(scores.reduce((x, s) => x + s.p, 0) / scores.length);
-    const weak = [...scores].sort((a, b) => a.p - b.p).slice(0, 2);
-    const path = ORDER.filter(f => weak.some(w => w.frente === f));
-    report = { nome, negocio, segmento, instagram, whats, email, scores, total, weak, path, date: new Date().toLocaleDateString("pt-BR") };
+    const ch = CHALLENGES[+document.querySelector('input[name="challenge"]:checked').value];
+    const told = [];
+    scores.forEach(s => s.pains.forEach((q, j) => { if (s.answers[j] < 2) told.push({ q, area: s.key, sev: s.answers[j] }); }));
+    told.sort((a, b) => a.sev - b.sev);
+    const high = total >= 85 && !told.some(t => t.sev === 0);
+    // o gargalo é a área mais frágil (em empate, a que a pessoa escolheu como desafio); a segunda é o desafio escolhido
+    const sorted = [...scores].sort((a, b) => a.p - b.p || (b.key === ch[1]) - (a.key === ch[1]));
+    const chArea = scores.find(s => s.key === ch[1]);
+    const second = sorted[0].key === chArea.key ? sorted[1] : chArea;
+    const prio = [sorted[0], second];
+    const path = high ? ["Direção", "Estrutura"] : ORDER.filter(f => prio.some(p => p.frente === f));
+    const first = lead.nome.split(" ")[0];
+    const goal = !/não informar/.test(lead.faturamento + lead.meta);
+    const a1 = prio[0].key.toLowerCase(), a2 = prio[1].key.toLowerCase();
+    const pitch = high ? [
+      `${first}, o seu negócio está bem estruturado, e isso é raro. O próximo nível não é consertar, é **otimizar**.`,
+      `Enxugar processos, automatizar rotinas e tirar de você o que a equipe pode fazer. O resultado é **mais tempo para olhar o negócio de forma macro**: expansão, novas receitas e os próximos anos.`,
+      ...(goal ? [`Você quer chegar a **${lc1(lead.meta)}** por mês em 12 meses. Com a operação otimizada, o seu tempo vai para o que faz esse salto acontecer.`] : []),
+      `Você disse que quer **${lc1(ch[0])}**. É por aí que eu começaria, junto com você.`
+    ] : [
+      `${first}, o que está travando o seu negócio hoje é **${a1}**${a2 !== a1 ? `, e logo em seguida **${a2}**` : ""}. Você mesmo disse que o que mais quer é **${lc1(ch[0])}**, e isso não acontece enquanto esses pontos não forem resolvidos.`,
+      ...(goal ? [`Você quer sair de **${lc1(lead.faturamento)}** para **${lc1(lead.meta)}** por mês em 12 meses. Esse salto não vem de trabalhar mais. Vem de **destravar ${a1} e ${a2}**.`] : []),
+      `Os primeiros passos parecem simples no papel. O difícil é fazer acontecer no meio da rotina, com o negócio rodando. **É exatamente aí que eu entro**: com um plano feito para o seu negócio e a mão na massa junto com você até virar resultado.`
+    ];
+    return { ...lead, scores, total, challenge: ch[0], told, high, prio, path, pitch, date: new Date().toLocaleDateString("pt-BR") };
+  }
+  const detail = (p) => R.high ? OPTIMIZE : p;
 
-    const lv = level(total);
+  document.getElementById("see").addEventListener("click", () => {
+    const lead = {
+      nome: document.getElementById("nome").value.trim(),
+      negocio: document.getElementById("negocio").value.trim(),
+      segmento: document.getElementById("segmento").value,
+      instagram: document.getElementById("instagram").value.trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i, "").replace(/^@/, "").replace(/\/.*$/, ""),
+      whats: document.getElementById("whats").value.trim(),
+      email: document.getElementById("email").value.trim(),
+      equipe: document.getElementById("equipe").value,
+      faturamento: document.getElementById("faturamento").value,
+      meta: document.getElementById("meta").value,
+      resolver: document.getElementById("resolver").value.trim().slice(0, 1200)
+    };
+    const miss = [];
+    if (!lead.nome) miss.push("seu nome"); if (!lead.negocio) miss.push("o nome do negócio"); if (!lead.segmento) miss.push("o segmento");
+    if (lead.whats.replace(/\D/g, "").length < 10) miss.push("um WhatsApp com DDD");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email)) miss.push("um e-mail válido");
+    if (!lead.equipe) miss.push("o tamanho da equipe"); if (!lead.faturamento) miss.push("o faturamento atual"); if (!lead.meta) miss.push("a meta de faturamento");
+    if (miss.length) { document.getElementById("info-err").textContent = "Falta preencher " + miss.join(", ") + "."; return; }
+    if (document.getElementById("site_url").value) return;
+
+    R = analyse(lead);
+    const lv = level(R.total);
+    const head = R.high ? "está bem estruturado." : ({1:"pede atenção.", 2:"está em desenvolvimento.", 3:"está bem estruturado."})[lv.c];
+    const talkMsg = `Olá, Frigo! Fiz o diagnóstico 360° no seu site (${R.negocio}, nota ${R.total}/100) e quero conversar sobre o resultado.`;
+    const g = detail(R.prio[0]);
+
     document.getElementById("result").innerHTML = `
       <div class="result-head">
         <div>
-          <p class="area-name">Diagnóstico de ${esc(negocio)}</p>
-          <h1>${esc(nome.split(" ")[0])}, seu negócio <em style="font-style:italic;color:var(--brass)">${({1:"pede atenção.",2:"está em desenvolvimento.",3:"está bem estruturado."})[lv.c]}</em></h1>
+          <p class="area-name">Diagnóstico de ${esc(R.negocio)}</p>
+          <h1>${esc(R.nome.split(" ")[0])}, seu negócio <em style="font-style:italic;color:var(--brass)">${head}</em></h1>
         </div>
-        <div class="score" style="--p:${total}"><div><b>${total}</b><span>de 100</span></div></div>
+        <div class="score" style="--p:${R.total}"><div><b>${R.total}</b><span>de 100</span></div></div>
+      </div>
+
+      <div class="stuck">
+        <p class="label">${R.high ? "O que limita o próximo salto" : "O que está travando o seu negócio"}</p>
+        <h2>${R.high ? "O seu tempo na operação" : `${R.prio[0].key}${R.prio[1].key !== R.prio[0].key ? ` <span>e ${R.prio[1].key.toLowerCase()}</span>` : ""}`}</h2>
+        <p>${g.insight}</p>
+        <p class="cost">${g.cost}</p>
       </div>
 
       <div class="bars">
-        ${scores.map(s => { const l = level(s.p); return `
+        ${R.scores.map(s => { const l = level(s.p); return `
           <div class="bar-row"><b>${s.key}</b><div class="bar-track"><div class="bar-fill f${l.c}" style="width:${Math.max(s.p, 3)}%"></div></div><span class="lvl l${l.c}">${l.t}</span></div>`; }).join("")}
       </div>
 
       <div class="block">
-        <h2>Onde focar primeiro</h2>
-        <div class="prio">${weak.map(w => `<div><h3>${w.key}</h3><p>${w.rec}</p></div>`).join("")}</div>
+        <h2>O que fazer primeiro</h2>
+        <div class="gain">${(R.high ? [R.prio[0]] : R.prio).map(p => { const d = detail(p); return `<div><h3>${R.high ? "Otimização" : p.key}</h3><ol class="todo">${d.steps.map(t => `<li>${t}</li>`).join("")}</ol><p class="up">${d.gain}</p></div>`; }).join("")}</div>
       </div>
 
+      ${R.told.length ? `<div class="block">
+        <h2>O que você me contou</h2>
+        <ul class="told">${R.told.map(t => `<li>${esc(t.q)}<small class="${t.sev === 0 ? "l1" : "l2"}">${t.sev === 0 ? "Acontece" : "Às vezes"}</small></li>`).join("")}</ul>
+      </div>` : ""}
+
       <div class="block">
-        <h2>Como eu posso te ajudar</h2>
-        <div class="path">${path.map(f => `<div><b>${f}</b><p>${FRENTES[f]}</p></div>`).join("")}</div>
-        <p class="note">Este diagnóstico é uma leitura inicial a partir das suas respostas. Em uma conversa a gente aprofunda e monta o escopo certo para o seu momento.</p>
+        <h2>Minha recomendação</h2>
+        <div class="pitch">
+          ${R.pitch.map(t => `<p>${bold(t)}</p>`).join("")}
+          <div class="fr">${R.path.map(f => `<span>${f}</span>`).join("")}</div>
+        </div>
       </div>
 
       <div class="actions">
         <button class="btn solid" type="button" id="pdf">Baixar diagnóstico em PDF</button>
-        <a class="btn line" id="talk" href="#" target="_blank" rel="noopener">Conversar sobre o resultado</a>
       </div>
+      <p class="sent" id="sent" role="status"></p>
 
       <div class="cta-box">
-        <h2>Quer transformar o diagnóstico em plano?</h2>
-        <p>Me mande o seu resultado. Eu leio pessoalmente e te mostro por onde começar.</p>
-        <div class="actions" style="margin-top:24px"><a class="btn solid" id="talk2" href="#" target="_blank" rel="noopener">Enviar meu resultado</a></div>
+        <h2>O diagnóstico mostrou o caminho. Agora é colocar a mão na massa.</h2>
+        <p>Em uma conversa, eu leio o seu resultado com você, aprofundo os pontos de atenção e mostro, na prática, <strong>por onde começar a destravar ${esc(R.high ? "o próximo salto" : R.prio[0].key.toLowerCase())}</strong>. Nada de curso ou fórmula pronta: <strong>um plano para o seu negócio</strong>, feito e executado junto com você.</p>
+        <div class="actions" style="margin-top:24px"><a class="btn solid" href="${waUrl(talkMsg)}" target="_blank" rel="noopener">Quero conversar sobre o meu diagnóstico</a></div>
       </div>`;
 
-    const msg = `Olá, Frigo! Fiz o diagnóstico no seu site.\n\nNome: ${nome}\nNegócio: ${negocio}\nSegmento: ${segmento}${instagram ? "\nInstagram: @" + instagram : ""}\nWhatsApp: ${whats}\nE-mail: ${email}\nNota geral: ${total}/100\n` +
-      scores.map(s => `${s.key}: ${s.p}/100`).join("\n") +
-      `\n\nPrioridades: ${weak.map(w => w.key).join(" e ")}\nFrentes sugeridas: ${path.join(" + ")}`;
-    ["talk", "talk2"].forEach(id => {
-      const a = document.getElementById(id);
-      a.href = contactUrl(msg);
-      if (!WHATSAPP) a.addEventListener("click", () => { try { navigator.clipboard.writeText(msg); } catch (_) {} });
+    document.getElementById("pdf").addEventListener("click", async () => {
+      const b = document.getElementById("pdf"); const t = b.textContent; b.textContent = "Gerando PDF..."; b.disabled = true;
+      try { const d = await buildPdf(); d.save(fileName()); } catch (_) { alert("Não foi possível gerar o PDF. Tente de novo."); }
+      b.textContent = t; b.disabled = false;
     });
-    document.getElementById("pdf").addEventListener("click", makePdf);
     show(steps.length - 1);
+    sendReport();
   });
 
-  function esc(t){ return t.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+  const fileName = () => "diagnostico-" + (R.negocio.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-zA-Z0-9]+/g, "-").replace(/(^-|-$)/g, "").toLowerCase() || "negocio") + ".pdf";
 
-  // PDF vetorial com jsPDF (carregado só quando o visitante pede)
+  // envia o relatório por e-mail (para o Frigo e para o visitante)
+  async function sendReport(){
+    try {
+      const d = await buildPdf();
+      const pdf = d.output("datauristring").split(",")[1];
+      const res = await fetch("/api/diagnostico", { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify({
+        nome:R.nome, negocio:R.negocio, segmento:R.segmento, instagram:R.instagram, whats:R.whats, email:R.email,
+        equipe:R.equipe, faturamento:R.faturamento, meta:R.meta, resolver:R.resolver,
+        total:R.total, challenge:R.challenge, scores:R.scores.map(s => ({ area:s.key, nota:s.p })),
+        told:R.told.map(t => ({ dor:t.q, frequencia: t.sev === 0 ? "Acontece" : "Às vezes" })),
+        gargalo: R.high ? "Tempo na operação (negócio bem estruturado)" : R.prio.map(p => p.key).join(" e "),
+        prio:R.prio.map(p => p.key), path:R.path, pitch:R.pitch.map(plain), pdf, filename:fileName()
+      })});
+      const j = res.ok ? await res.json() : {};
+      if (j.visitor) document.getElementById("sent").textContent = `Enviamos uma cópia do diagnóstico para ${R.email}.`;
+    } catch (_) {}
+  }
+
   function loadJsPDF(){
     return new Promise((ok, fail) => {
       if (window.jspdf) return ok();
       const s = document.createElement("script"); s.src = "/assets/jspdf.umd.min.js"; s.onload = ok; s.onerror = fail; document.head.appendChild(s);
     });
   }
-  async function makePdf(){
-    const btn = document.getElementById("pdf"); const label = btn.textContent;
-    btn.textContent = "Gerando PDF..."; btn.disabled = true;
-    try { await loadJsPDF(); } catch (_) { btn.textContent = "Não foi possível gerar o PDF. Tente de novo."; btn.disabled = false; return; }
+
+  async function buildPdf(){
+    await loadJsPDF();
     const { jsPDF } = window.jspdf;
-    const d = new jsPDF({ unit: "mm", format: "a4" });
-    const W = 210, M = 18; let y = 0;
-    const NAVY = [11,30,58], GRAY = [90,97,112], BRASS = [156,122,62], LINE = [226,223,215];
+    const d = new jsPDF({ unit:"mm", format:"a4" });
+    const W = 210, M = 18, CW = W - 2 * M; let y = 0;
+    const NAVY = [11,30,58], GRAY = [90,97,112], BRASS = [156,122,62], GOLD = [212,178,118], LINE = [226,223,215], INK = [21,24,30], PAPER = [241,237,228];
     const COL = {1:[178,58,42], 2:[156,122,62], 3:[47,107,79]};
+    const header = (sub) => {
+      d.setFillColor(...NAVY); d.rect(0, 0, W, 30, "F");
+      d.setTextColor(255,255,255); d.setFont("times","normal"); d.setFontSize(20); d.text("Frigo Jr", M, 15);
+      d.setFont("helvetica","normal"); d.setFontSize(8.5); d.setTextColor(...GOLD); d.text("ADVISOR DE NEGÓCIOS", M, 21.5);
+      d.setTextColor(220,226,236); d.text(sub, W - M, 15, {align:"right"}); d.text(R.date, W - M, 21.5, {align:"right"});
+    };
+    const title = (t) => { d.setFont("times","normal"); d.setFontSize(17); d.setTextColor(...NAVY); d.text(t, M, y); };
+    const rich = (t, x, maxW, size, color, boldColor, draw = true) => {
+      d.setFontSize(size);
+      const words = t.split(/(\*\*.+?\*\*)/).flatMap(part => {
+        const b = /^\*\*.+\*\*$/.test(part); const txt = b ? part.slice(2, -2) : part;
+        return txt.split(/(\s+)/).filter(w => w).map(w => ({ w, b }));
+      });
+      let cx = x; const lh = size * 0.47;
+      words.forEach(({ w, b }) => {
+        d.setFont("helvetica", b ? "bold" : "normal");
+        const ww = d.getTextWidth(w);
+        if (/^\s+$/.test(w)) { if (cx > x) cx += ww; return; }
+        if (cx + ww > x + maxW) { cx = x; y += lh; }
+        if (draw) { d.setTextColor(...(b ? boldColor : color)); d.text(w, cx, y); } cx += ww;
+      });
+      y += lh;
+    };
+    const para = (t, x, maxW, size, color, style = "normal", lh = 4.5) => {
+      d.setFont("helvetica", style); d.setFontSize(size); d.setTextColor(...color);
+      const l = d.splitTextToSize(t, maxW); d.text(l, x, y); y += l.length * lh; return l.length;
+    };
 
-    // cabeçalho
-    d.setFillColor(...NAVY); d.rect(0, 0, W, 34, "F");
-    d.setTextColor(255,255,255); d.setFont("times","normal"); d.setFontSize(20); d.text("Frigo Jr", M, 16);
-    d.setFont("helvetica","normal"); d.setFontSize(9); d.setTextColor(212,178,118); d.text("ADVISOR DE NEGÓCIOS", M, 23);
-    d.setTextColor(220,226,236); d.text("Diagnóstico 360° do negócio", W - M, 16, {align:"right"}); d.text(report.date, W - M, 23, {align:"right"});
-
-    y = 50;
-    d.setTextColor(...GRAY); d.setFontSize(10); d.text(`Preparado para ${report.nome}`, M, y);
-    y += 9; d.setTextColor(...NAVY); d.setFont("times","normal"); d.setFontSize(24); d.text(report.negocio, M, y);
-    y += 7; d.setFont("helvetica","normal"); d.setFontSize(10); d.setTextColor(...GRAY); d.text(report.segmento + (report.instagram ? "   |   @" + report.instagram : ""), M, y);
-
-    // nota geral
-    const lv = level(report.total);
-    y += 14; d.setDrawColor(...LINE); d.line(M, y, W - M, y);
-    y += 16; d.setFont("times","normal"); d.setFontSize(40); d.setTextColor(...NAVY); d.text(String(report.total), M, y);
-    const tw = d.getTextWidth(String(report.total));
+    // ---------- página 1: nota e o que está travando
+    header("Diagnóstico 360° do negócio");
+    y = 44;
+    d.setFont("helvetica","normal"); d.setTextColor(...GRAY); d.setFontSize(10); d.text(`Preparado para ${R.nome}`, M, y);
+    y += 9; d.setTextColor(...NAVY); d.setFont("times","normal"); d.setFontSize(24); d.text(R.negocio, M, y);
+    y += 7; d.setFont("helvetica","normal"); d.setFontSize(10); d.setTextColor(...GRAY); d.text(R.segmento + (R.instagram ? "   |   @" + R.instagram : ""), M, y);
+    const lv = level(R.total);
+    y += 15; d.setFont("times","normal"); d.setFontSize(38); d.setTextColor(...NAVY); d.text(String(R.total), M, y);
+    const tw = d.getTextWidth(String(R.total));
     d.setFont("helvetica","normal"); d.setFontSize(10); d.setTextColor(...GRAY); d.text("de 100", M + tw + 3, y);
-    d.setFontSize(13); d.setTextColor(...COL[lv.c]); d.text(`Nota geral: ${lv.t}`, W - M, y - 2, {align:"right"});
-    y += 10; d.line(M, y, W - M, y);
+    d.setFontSize(13); d.setTextColor(...COL[R.high ? 3 : lv.c]); d.text(`Nota geral: ${R.high ? "Bem estruturado" : lv.t}`, W - M, y - 2, {align:"right"});
 
-    // barras por área
-    y += 12; d.setFont("times","normal"); d.setFontSize(16); d.setTextColor(...NAVY); d.text("Visão por área", M, y);
-    y += 8;
-    report.scores.forEach(s => {
+    // caixa "o que está travando"
+    y += 9; const g = detail(R.prio[0]); const top = y;
+    const tTitle = R.high ? "O seu tempo na operação" : R.prio[0].key + (R.prio[1].key !== R.prio[0].key ? " e " + R.prio[1].key.toLowerCase() : "");
+    d.setFont("helvetica","normal"); d.setFontSize(10);
+    const il = d.splitTextToSize(g.insight, CW - 16), cl = d.splitTextToSize(g.cost, CW - 16);
+    const boxH = 26 + il.length * 4.6 + cl.length * 4.6;
+    d.setFillColor(...PAPER); d.rect(M, top, CW, boxH, "F"); d.setFillColor(...BRASS); d.rect(M, top, 1.6, boxH, "F");
+    y = top + 9; d.setFont("helvetica","bold"); d.setFontSize(8.5); d.setTextColor(...BRASS); d.text(R.high ? "O QUE LIMITA O PRÓXIMO SALTO" : "O QUE ESTÁ TRAVANDO O SEU NEGÓCIO", M + 8, y);
+    y += 9; d.setFont("times","normal"); d.setFontSize(19); d.setTextColor(...NAVY); d.text(tTitle, M + 8, y);
+    y += 7; d.setFont("helvetica","normal"); d.setFontSize(10); d.setTextColor(...INK); d.text(il, M + 8, y); y += il.length * 4.6;
+    d.setFont("helvetica","bold"); d.setTextColor(...COL[1]); d.text(cl, M + 8, y);
+    y = top + boxH + 12;
+
+    title("Visão por área"); y += 8;
+    R.scores.forEach(s => {
       const l = level(s.p);
-      d.setFont("helvetica","bold"); d.setFontSize(10); d.setTextColor(21,24,30); d.text(s.key, M, y + 3.5);
+      d.setFont("helvetica","bold"); d.setFontSize(10); d.setTextColor(...INK); d.text(s.key, M, y + 3.5);
       d.setFillColor(...LINE); d.rect(M + 32, y, 92, 4, "F");
       d.setFillColor(...COL[l.c]); d.rect(M + 32, y, Math.max(s.p, 3) * .92, 4, "F");
       d.setFont("helvetica","normal"); d.setTextColor(...COL[l.c]); d.text(`${s.p}  ${l.t}`, M + 130, y + 3.5);
-      y += 10;
+      y += 9.5;
     });
 
-    // prioridades, lado a lado
-    const CW = (W - 2 * M - 8) / 2;
-    y += 6; d.setFont("times","normal"); d.setFontSize(16); d.setTextColor(...NAVY); d.text("Onde focar primeiro", M, y);
-    y += 9;
-    let hMax = 0;
-    report.weak.forEach((w, i) => {
-      const x = M + i * (CW + 8);
-      d.setFont("helvetica","bold"); d.setFontSize(11); d.setTextColor(...BRASS); d.text(w.key, x, y);
-      d.setFont("helvetica","normal"); d.setFontSize(9.5); d.setTextColor(60,66,80);
-      const lines = d.splitTextToSize(w.rec, CW); d.text(lines, x, y + 5.5);
-      hMax = Math.max(hMax, 5.5 + lines.length * 4.3);
+    y += 4; const cols = [["Equipe", R.equipe], ["Faturamento hoje", R.faturamento + (/não/.test(R.faturamento) ? "" : "/mês")], ["Meta em 12 meses", R.meta + (/não/.test(R.meta) ? "" : "/mês")]];
+    const cw3 = CW / 3;
+    d.setDrawColor(...LINE); d.line(M, y - 4, W - M, y - 4);
+    y += 2; cols.forEach(([k, v], i) => { d.setFont("helvetica","normal"); d.setFontSize(8.5); d.setTextColor(...GRAY); d.text(k, M + i * cw3, y);
+      d.setFont("helvetica","bold"); d.setFontSize(10); d.setTextColor(...NAVY); d.text(d.splitTextToSize(v, cw3 - 4), M + i * cw3, y + 5); });
+    y += 18; title("Seu desafio principal"); y += 7;
+    d.setFont("times","italic"); d.setFontSize(15); d.setTextColor(...BRASS); d.text(`"${R.challenge}"`, M, y);
+    if (R.resolver) { y += 7; d.setFont("helvetica","normal"); d.setFontSize(9.5); d.setTextColor(...INK);
+      const rl = d.splitTextToSize("Nas suas palavras: " + R.resolver, CW).slice(0, 3); d.text(rl, M, y); }
+
+    // ---------- página 2: o que fazer primeiro + o que você contou
+    d.addPage(); header("O que fazer primeiro"); y = 46;
+    title("O que fazer primeiro"); y += 9;
+    const blocks = R.high ? [["Otimização", OPTIMIZE]] : R.prio.map(p => [p.key, p]);
+    const colW = blocks.length > 1 ? (CW - 8) / 2 : CW; const y0 = y; let hMax = 0;
+    blocks.forEach(([name, p], i) => {
+      const x = M + i * (colW + 8); y = y0;
+      d.setFont("helvetica","bold"); d.setFontSize(11.5); d.setTextColor(...BRASS); d.text(name, x, y); y += 7;
+      p.steps.forEach((st, k) => {
+        d.setFillColor(...NAVY); d.circle(x + 2.6, y - 1.3, 2.6, "F");
+        d.setFont("helvetica","bold"); d.setFontSize(8); d.setTextColor(255,255,255); d.text(String(k + 1), x + 2.6, y - 0.2, {align:"center"});
+        d.setFont("helvetica","normal"); d.setFontSize(9.8); d.setTextColor(...INK);
+        const l = d.splitTextToSize(st, colW - 9); d.text(l, x + 8, y); y += l.length * 4.5 + 3;
+      });
+      y += 1; rich(`**O ganho:** ${p.gain}`, x, colW, 9.8, INK, [47,107,79]);
+      hMax = Math.max(hMax, y - y0);
     });
-    y += hMax + 6;
+    y = y0 + hMax + 6;
+    d.setFont("helvetica","bold"); d.setFontSize(10); d.setFillColor(...PAPER); const noteL = d.splitTextToSize("Parece simples no papel. O difícil é fazer acontecer no meio da rotina, com o negócio rodando. É aí que um advisor faz a diferença.", CW - 12);
+    d.rect(M, y, CW, 8 + noteL.length * 4.6, "F"); y += 7;
+    d.setFont("helvetica","bold"); d.setFontSize(10); d.setTextColor(...NAVY); d.text(noteL, M + 6, y); y += noteL.length * 4.6 + 12;
 
-    // como posso ajudar, lado a lado
-    d.setFont("times","normal"); d.setFontSize(16); d.setTextColor(...NAVY); d.text("Como eu posso te ajudar", M, y);
-    y += 5;
-    const n = report.path.length, BW = n > 1 ? (W - 2 * M - 6 * (n - 1)) / n : W - 2 * M;
-    d.setFont("helvetica","normal"); d.setFontSize(9.5);
-    const all = report.path.map(f => d.splitTextToSize(FRENTES[f], BW - 10));
-    const BH = 12 + Math.max(...all.map(l => l.length)) * 4.3;
-    report.path.forEach((f, i) => {
-      const x = M + i * (BW + 6);
-      d.setFillColor(...NAVY); d.rect(x, y, BW, BH, "F");
-      d.setFont("times","normal"); d.setFontSize(13); d.setTextColor(212,178,118); d.text(f, x + 5, y + 7.5);
-      d.setFont("helvetica","normal"); d.setFontSize(9.5); d.setTextColor(220,226,236); d.text(all[i], x + 5, y + 13);
+    if (R.told.length) {
+      title("O que você me contou"); y += 3;
+      R.told.slice(0, 10).forEach(t => {
+        d.setFont("helvetica","normal"); d.setFontSize(9.5);
+        const lines = d.splitTextToSize(t.q, CW - 30);
+        y += 6.5; d.setTextColor(...INK); d.text(lines, M, y);
+        d.setFont("helvetica","bold"); d.setTextColor(...(t.sev === 0 ? COL[1] : COL[2])); d.text(t.sev === 0 ? "Acontece" : "Às vezes", W - M, y, {align:"right"});
+        y += (lines.length - 1) * 4.4 + 2.2; d.setDrawColor(...LINE); d.line(M, y, W - M, y);
+      });
+    }
+
+    // ---------- página 3: recomendação e contato
+    d.addPage(); header("Minha recomendação"); y = 46;
+    title("Minha recomendação"); y += 6;
+    const boxTop = y, startY = y + 10;
+    y = startY; R.pitch.forEach(t => { rich(t, M + 8, CW - 16, 10.8, [0,0,0], [0,0,0], false); y += 3.2; });
+    const pH = y + 6 - boxTop;
+    d.setFillColor(...NAVY); d.rect(M, boxTop, CW, pH, "F");
+    y = startY; R.pitch.forEach(t => { rich(t, M + 8, CW - 16, 10.8, [220,226,236], [255,255,255]); y += 3.2; });
+    y += 1; d.setFont("helvetica","bold"); d.setFontSize(9.5); d.setTextColor(...GOLD); d.text("Frentes indicadas:  " + R.path.join("  +  "), M + 8, y);
+    y = boxTop + pH + 10;
+    R.path.forEach(f => {
+      d.setFont("times","normal"); d.setFontSize(13.5); d.setTextColor(...NAVY); d.text(f, M, y);
+      d.setFont("helvetica","normal"); d.setFontSize(9.8); d.setTextColor(...GRAY);
+      const l = d.splitTextToSize(FRENTES[f], CW - 34); d.text(l, M + 34, y); y += Math.max(l.length * 4.5, 5) + 5;
     });
-    y += BH;
 
-    // rodapé
-    if (y + 12 > 266) { d.addPage(); }
-    y = 266;
-    d.setDrawColor(...LINE); d.line(M, y, W - M, y);
-    d.setFont("helvetica","normal"); d.setFontSize(9); d.setTextColor(...GRAY);
-    d.text(d.splitTextToSize("Este diagnóstico é uma leitura inicial a partir das suas respostas. Em uma conversa a gente aprofunda e monta o escopo certo para o seu momento.", W - 2 * M), M, y + 6);
-    d.setTextColor(...NAVY); d.setFont("helvetica","bold"); d.text("frigojr.com.br   |   @frigojr", M, y + 17);
+    y += 8; d.setFillColor(...PAPER); d.rect(M, y, CW, 64, "F"); const ct = y;
+    y += 14; d.setFont("times","normal"); d.setFontSize(19); d.setTextColor(...NAVY); d.text("Vamos colocar a mão na massa?", M + 8, y); y += 7;
+    para("Me chame no WhatsApp para conversarmos sobre este diagnóstico. Eu leio o seu resultado com você e mostro, na prática, por onde começar. Sem curso, sem fórmula pronta.", M + 8, CW - 16, 10.2, GRAY);
+    y += 5; const bw = 92, bh = 13;
+    d.setFillColor(31,168,85); d.rect(M + 8, y, bw, bh, "F");
+    d.setFont("helvetica","bold"); d.setFontSize(11); d.setTextColor(255,255,255); d.text("Falar com o Frigo no WhatsApp", M + 8 + bw / 2, y + 8.3, {align:"center"});
+    d.link(M + 8, y, bw, bh, { url: waUrl(`Olá, Frigo! Recebi o diagnóstico 360° de ${R.negocio} (nota ${R.total}/100) e quero conversar sobre o resultado.`) });
+    d.setFillColor(...NAVY); d.rect(M + 8 + bw + 6, y, 56, bh, "F");
+    d.setTextColor(255,255,255); d.text("frigojr.com.br", M + 8 + bw + 6 + 28, y + 8.3, {align:"center"});
+    d.link(M + 8 + bw + 6, y, 56, bh, { url: "https://frigojr.com.br" });
 
-    const slug = report.negocio.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-zA-Z0-9]+/g, "-").replace(/(^-|-$)/g, "").toLowerCase() || "negocio";
-    d.save(`diagnostico-${slug}.pdf`);
-    btn.textContent = label; btn.disabled = false;
+    const pages = d.getNumberOfPages();
+    for (let i = 1; i <= pages; i++) {
+      d.setPage(i); d.setDrawColor(...LINE); d.line(M, 280, W - M, 280);
+      d.setFont("helvetica","normal"); d.setFontSize(8); d.setTextColor(...GRAY);
+      d.text("Leitura inicial a partir das suas respostas. Em uma conversa a gente aprofunda e monta o escopo certo para o seu momento.", M, 285);
+      d.text(`frigojr.com.br  |  @frigojr  |  ${i}/${pages}`, W - M, 290, {align:"right"});
+    }
+    return d;
   }
 </script>
 </body>
