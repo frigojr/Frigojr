@@ -80,6 +80,16 @@
   input[type=text]{width:100%;min-height:52px;padding:0 16px;background:var(--white);color:var(--ink);border:1px solid #CFCBC1;border-radius:2px;font:400 1.02rem var(--sans)}
   input[type=text]:focus{border-color:var(--navy);outline:none;box-shadow:0 0 0 3px #0B1E3A1F}
 
+  select{width:100%;min-height:52px;padding:0 44px 0 16px;background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%230B1E3A' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 16px center;color:var(--ink);border:1px solid #CFCBC1;border-radius:2px;font:400 1.02rem var(--sans);-webkit-appearance:none;appearance:none}
+  select:focus{border-color:var(--navy);outline:none;box-shadow:0 0 0 3px #0B1E3A1F}
+  select:invalid{color:#8A8F99}
+  .at{display:flex;align-items:stretch;border:1px solid #CFCBC1;border-radius:2px;background:var(--white)}
+  .at:focus-within{border-color:var(--navy);box-shadow:0 0 0 3px #0B1E3A1F}
+  .at > span{display:grid;place-items:center;padding:0 4px 0 16px;color:var(--gray);font-weight:500}
+  .at input{border:0!important;box-shadow:none!important;padding-left:2px!important}
+  input[type=tel],input[type=email]{width:100%;min-height:52px;padding:0 16px;background:var(--white);color:var(--ink);border:1px solid #CFCBC1;border-radius:2px;font:400 1.02rem var(--sans)}
+  input[type=tel]:focus,input[type=email]:focus{border-color:var(--navy);outline:none;box-shadow:0 0 0 3px #0B1E3A1F}
+
   /* resultado */
   .result-head{display:grid;gap:32px;align-items:center}
   @media (min-width:760px){.result-head{grid-template-columns:1fr auto}}
@@ -140,13 +150,41 @@
   <!-- 7: dados -->
   <section class="step" data-step="info" hidden>
     <div class="progress"><span>Última etapa</span><div class="track"><div class="fill" style="width:100%"></div></div></div>
-    <h1 style="font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.06">Para quem é este diagnóstico?</h1>
-    <p class="lead">Seu nome e o nome do negócio aparecem no PDF.</p>
+    <h1 style="font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.06">Últimos dados para o seu diagnóstico</h1>
+    <p class="lead">Na próxima tela você vê o resultado e <strong>baixa o PDF na hora.</strong> Seus dados são usados <strong>só para o diagnóstico</strong> e para falar com você sobre ele.</p>
     <div class="row">
       <label class="f">Seu nome<input type="text" id="nome" autocomplete="name"></label>
       <label class="f">Nome do negócio<input type="text" id="negocio" autocomplete="organization"></label>
     </div>
-    <label class="f" style="margin-top:20px">Segmento <input type="text" id="segmento" placeholder="Ex.: restaurante, loja, indústria, serviços"></label>
+    <div class="row">
+      <label class="f">Segmento
+        <select id="segmento" required>
+          <option value="" selected disabled>Selecione</option>
+          <option>Alimentação e bebidas</option>
+          <option>Mercado, padaria e conveniência</option>
+          <option>Varejo e lojas</option>
+          <option>Atacado e distribuição</option>
+          <option>Indústria</option>
+          <option>Serviços</option>
+          <option>Saúde e bem-estar</option>
+          <option>Beleza e estética</option>
+          <option>Educação</option>
+          <option>Imobiliário e construção</option>
+          <option>Automotivo</option>
+          <option>Tecnologia</option>
+          <option>Agronegócio</option>
+          <option>Turismo e hotelaria</option>
+          <option>Outro</option>
+        </select>
+      </label>
+      <label class="f">Instagram do negócio
+        <span class="at"><span aria-hidden="true">@</span><input type="text" id="instagram" placeholder="seunegocio" autocapitalize="off" autocorrect="off" spellcheck="false"></span>
+      </label>
+    </div>
+    <div class="row">
+      <label class="f">WhatsApp<input type="tel" id="whats" autocomplete="tel" inputmode="tel" placeholder="(00) 00000-0000"></label>
+      <label class="f">E-mail<input type="email" id="email" autocomplete="email" inputmode="email" placeholder="voce@empresa.com.br"></label>
+    </div>
     <p class="err" id="info-err" role="alert"></p>
     <div class="actions">
       <button class="btn line" type="button" data-go="prev">Voltar</button>
@@ -253,14 +291,29 @@
     if (all) setTimeout(() => { if (steps[cur] === st) st.querySelector('[data-go="next"]').focus({preventScroll:true}); }, 50);
   });
 
+
+  document.getElementById("instagram").addEventListener("input", (e) => { e.target.value = e.target.value.replace(/^@+/, ""); });
+  document.querySelector('[data-step="info"]').addEventListener("input", () => { document.getElementById("info-err").textContent = ""; });
+  document.getElementById("whats").addEventListener("input", (e) => {
+    const v = e.target.value.replace(/\D/g, "").slice(0, 11);
+    e.target.value = v.length > 6 ? `(${v.slice(0,2)}) ${v.slice(2, v.length - 4)}-${v.slice(-4)}` : v.length > 2 ? `(${v.slice(0,2)}) ${v.slice(2)}` : v;
+  });
+
   const level = (p) => p < 40 ? {t:"Atenção", c:1} : p < 70 ? {t:"Em desenvolvimento", c:2} : {t:"Bem estruturado", c:3};
   let report = null;
 
   document.getElementById("see").addEventListener("click", () => {
     const nome = document.getElementById("nome").value.trim();
     const negocio = document.getElementById("negocio").value.trim();
-    const segmento = document.getElementById("segmento").value.trim();
-    if (!nome || !negocio) { document.getElementById("info-err").textContent = "Preencha seu nome e o nome do negócio."; return; }
+    const segmento = document.getElementById("segmento").value;
+    const instagram = document.getElementById("instagram").value.trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i, "").replace(/^@/, "").replace(/\/.*$/, "");
+    const whats = document.getElementById("whats").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const miss = [];
+    if (!nome) miss.push("seu nome"); if (!negocio) miss.push("o nome do negócio"); if (!segmento) miss.push("o segmento");
+    if (whats.replace(/\D/g, "").length < 10) miss.push("um WhatsApp com DDD");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) miss.push("um e-mail válido");
+    if (miss.length) { document.getElementById("info-err").textContent = "Falta preencher " + miss.join(", ") + "."; return; }
     document.getElementById("info-err").textContent = "";
 
     const scores = AREAS.map((a, i) => {
@@ -271,7 +324,7 @@
     const total = Math.round(scores.reduce((x, s) => x + s.p, 0) / scores.length);
     const weak = [...scores].sort((a, b) => a.p - b.p).slice(0, 2);
     const path = ORDER.filter(f => weak.some(w => w.frente === f));
-    report = { nome, negocio, segmento, scores, total, weak, path, date: new Date().toLocaleDateString("pt-BR") };
+    report = { nome, negocio, segmento, instagram, whats, email, scores, total, weak, path, date: new Date().toLocaleDateString("pt-BR") };
 
     const lv = level(total);
     document.getElementById("result").innerHTML = `
@@ -310,7 +363,7 @@
         <div class="actions" style="margin-top:24px"><a class="btn solid" id="talk2" href="#" target="_blank" rel="noopener">Enviar meu resultado</a></div>
       </div>`;
 
-    const msg = `Olá, Frigo! Fiz o diagnóstico no seu site.\n\nNome: ${nome}\nNegócio: ${negocio}${segmento ? "\nSegmento: " + segmento : ""}\nNota geral: ${total}/100\n` +
+    const msg = `Olá, Frigo! Fiz o diagnóstico no seu site.\n\nNome: ${nome}\nNegócio: ${negocio}\nSegmento: ${segmento}${instagram ? "\nInstagram: @" + instagram : ""}\nWhatsApp: ${whats}\nE-mail: ${email}\nNota geral: ${total}/100\n` +
       scores.map(s => `${s.key}: ${s.p}/100`).join("\n") +
       `\n\nPrioridades: ${weak.map(w => w.key).join(" e ")}\nFrentes sugeridas: ${path.join(" + ")}`;
     ["talk", "talk2"].forEach(id => {
@@ -350,7 +403,7 @@
     y = 50;
     d.setTextColor(...GRAY); d.setFontSize(10); d.text(`Preparado para ${report.nome}`, M, y);
     y += 9; d.setTextColor(...NAVY); d.setFont("times","normal"); d.setFontSize(24); d.text(report.negocio, M, y);
-    if (report.segmento) { y += 7; d.setFont("helvetica","normal"); d.setFontSize(10); d.setTextColor(...GRAY); d.text(report.segmento, M, y); }
+    y += 7; d.setFont("helvetica","normal"); d.setFontSize(10); d.setTextColor(...GRAY); d.text(report.segmento + (report.instagram ? "   |   @" + report.instagram : ""), M, y);
 
     // nota geral
     const lv = level(report.total);
