@@ -102,6 +102,7 @@ td small,.sub{display:block;color:var(--mute);font-size:13px}
 .step{display:flex}.step button{flex:none;width:42px;min-height:40px;border:1px solid var(--line);background:var(--card);font-size:20px;font-weight:700;cursor:pointer;color:var(--brand)}.step button:first-child{border-radius:9px 0 0 9px}.step button:last-child{border-radius:0 9px 9px 0}.step input{border-radius:0;text-align:center!important;border-left:0;border-right:0;padding:6px 4px!important}
 .tots{margin:12px 0 0 auto;width:min(340px,100%);border-top:1px solid var(--line);padding-top:10px}.tots div{display:flex;justify-content:space-between;gap:12px;padding:3px 0;color:var(--mute)}.tots b{color:var(--ink);white-space:nowrap}.tots .g{color:var(--ink);font-size:20px;font-weight:800;padding-top:6px}.tots .g b{font-size:26px;letter-spacing:-.02em}
 .savebtn{min-width:220px;min-height:52px;font-size:17px}
+.pgrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr))}
 .it-tot{font-weight:700;text-align:right;padding-bottom:9px;white-space:nowrap}
 .x{width:40px;height:40px;border-radius:9px;border:1px solid var(--line);background:transparent;font-size:20px;cursor:pointer;color:var(--red)}
 .warn{color:var(--red);font-weight:600}
@@ -510,9 +511,8 @@ function movDlg(pid,tipo,after){const ps=S.produtos.filter(p=>!p.inativo).sort((
 function vProduto(m){const p=V.id?byId('produtos',V.id):null;const x=p||{unidade:S.config.unidades[0]||'UN',precos:{}};const cf=S.config;
  const movs=p?S.movimentos.filter(mv=>mv.produtoId===p.id).sort((a,b)=>(b.data||'').localeCompare(a.data||'')).slice(0,10):[];
  let vend=0;if(p)S.pedidos.forEach(o=>{if(vale(o))(o.itens||[]).forEach(i=>{if(i.produtoId===p.id)vend+=num(i.qtd)})});
- m.innerHTML=head(p?esc(p.descricao):'Novo produto',true)+`<form id="fp"><div class="card"><h2>Dados</h2><div class="grid">${fld('Código','codigo',x.codigo)}${fld('Descrição','descricao',x.descricao,{req:1,cls:'wide'})}
- ${sel('Grupo','grupo',x.grupo,[['','— sem grupo —'],...cf.grupos.map(g=>[g,g]),...(x.grupo&&!cf.grupos.includes(x.grupo)?[[x.grupo,x.grupo]]:[])])}${chk('Produto inativo','inativo',x.inativo)}</div></div>
- <div class="card"><h2>Preços por tabela</h2>${S.tabelas.length?`<div class="grid">${S.tabelas.map(t=>fld(t.descricao+' (R$)','pr_'+t.id,x.precos&&x.precos[t.id]!=null?fN(num(x.precos[t.id])):'',{im:'decimal'})).join('')}</div>`:'<p class="sub">Nenhuma tabela de preço ainda. Crie em <a href="#tabelas">Tabelas de preço</a> (os preços também podem ser preenchidos lá, todos de uma vez).</p>'}</div>
+ m.innerHTML=head(p?esc(p.descricao):'Novo produto',true)+`<form id="fp"><div class="card"><h2>Dados</h2><div class="grid pgrid">${fld('Código','codigo',x.codigo)}${sel('Grupo','grupo',x.grupo,[['','— sem grupo —'],...cf.grupos.map(g=>[g,g]),...(x.grupo&&!cf.grupos.includes(x.grupo)?[[x.grupo,x.grupo]]:[])])}${S.tabelas.map(t=>fld('Preço '+t.descricao+' (R$)','pr_'+t.id,x.precos&&x.precos[t.id]!=null?fN(num(x.precos[t.id])):'',{im:'decimal'})).join('')}<div class="f"><span>Situação</span>${chk('Inativo','inativo',x.inativo)}</div>
+ ${fld('Descrição','descricao',x.descricao,{req:1,cls:'wide'})}</div>${S.tabelas.length?'':'<p class="sub">Nenhuma tabela de preço ainda. Crie em <a href="#tabelas">Tabelas de preço</a> para informar o preço.</p>'}</div>
  ${p?'':`<div class="card"><h2>Estoque inicial</h2><div class="grid">${fld('Quantidade em estoque hoje','estIni','',{im:'decimal'})}</div></div>`}
  <div class="row end" style="margin-bottom:14px">${p?'<button type="button" class="btn danger" id="exc">Excluir</button>':''}<button class="btn primary">Salvar produto</button></div></form>
  ${p?`<div class="card"><div class="row between"><h2>Estoque: ${fQ(estoque(p.id))} ${esc(p.unidade||'')}</h2><div class="row"><button class="btn sm" id="me">Entrada</button><button class="btn sm" id="ma">Ajustar</button></div></div><p class="sub">Vendido em pedidos (sem orçamentos e cancelados): ${fQ(vend)}</p>
