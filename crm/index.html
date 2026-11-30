@@ -81,7 +81,7 @@ main{max-width:1100px;margin:auto;padding:20px max(4vw,16px) 40px}
 <div class="bar" id="hbar"><i style="width:0"></i></div></header>
 <nav id="nav"><a href="#hoje">Hoje</a><a href="#painel">Painel</a><a href="#clientes">Clientes</a><a href="#vendas">Vendas</a><a href="#ajustes">Ajustes</a></nav>
 <main id="main"><p class="sm">Carregando dados…</p></main>
-<div id="ov"></div><div id="toast"></div><input type="file" id="imp" accept=".json,application/json" hidden>
+<div id="ov"></div><div id="toast"></div><input type="file" id="imp" accept=".json,application/json" hidden><input type="file" id="impx" accept=".xlsx,.xls,.csv" hidden>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -100,17 +100,17 @@ const DOW=['dom','seg','ter','qua','qui','sex','sáb'],dow=s=>new Date(dnum(s)*8
 const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 const mesNome=m=>MES[+m.slice(5,7)-1]+' '+m.slice(0,4);
 const parseV=s=>{s=String(s).trim().replace(/[^\d.,]/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');return Math.round(parseFloat(s)*100)/100||0};
-const TIPOS=['Padaria','Mercado','Conveniência','Lanchonete','Pastelaria','Quiosque','Bar','Açougue','Hortifruti','Posto','Farmácia','Outro'];
+const TIPOS=['Padaria','Mercado','Conveniência','Lanchonete','Pastelaria','Quiosque','Bar','Açougue','Hortifruti','Posto','Farmácia','Hotel','Beach Tennis','Outro'];
 const CIDADES=['Barra Velha','Balneário Piçarras','Penha'];
 const RES={venda:'Venda',semvenda:'Sem venda',fechado:'Loja fechada',prospeccao:'Prospecção'};
 const SIT={atrasado:'Atrasado',hoje:'Visitar hoje',emdia:'Em dia',nova:'Sem visita'};
 const S={clientes:[],visitas:[],cfg:{meta:13000,supermeta:15000,retVenda:15,retSem:7,limite:15,capacidade:15},got:{c:0,v:0},view:'hoje',q:'',bairro:'',st:'cliente',mes:today().slice(0,7),open:null,vend:null,vval:'',mais:false,err:''};
-let db=null,canWrite=true,auth=null;S.user=null;S.auth="?";
+let db=null,canWrite=true,auth=null;S.user=null;S.auth="?";S.imp=null;
 
 function derive(){
   const t=today(),last={},c=S.cfg;
   for(const v of S.visitas){const l=last[v.clienteId];if(!l||v.data>l.data||(v.data===l.data&&(v.ts||0)>(l.ts||0)))last[v.clienteId]=v}
-  return S.clientes.map(x=>{const l=last[x.id];let prox=t,dias=null,atraso=c.limite+1;
+  return S.clientes.map(x=>{let l=last[x.id];if(x.ultimaCompra&&x.ultimaCompra<=t&&(!l||x.ultimaCompra>l.data))l={data:x.ultimaCompra,tipo:'venda',valor:+x.ultimoValor||0,imp:1};let prox=t,dias=null,atraso=c.limite+1;
     if(l){dias=dnum(t)-dnum(l.data);prox=addD(l.data,l.tipo==='venda'?+c.retVenda:+c.retSem);atraso=dnum(t)-dnum(prox);if(dias>c.limite)atraso=Math.max(atraso,dias-c.limite)}
     return{...x,last:l,dias,prox,atraso,sit:!l?'nova':atraso>0?'atrasado':atraso===0?'hoje':'emdia'}});
 }
@@ -123,7 +123,7 @@ function uteisRestantes(){const t=today();let n=0,d=t;while(d.slice(0,7)===t.sli
 function lastInfo(x){
   if(!x.last)return'<span class="r">Sem visita registrada</span>';
   const l=x.last,dt=x.dias===0?'hoje':x.dias===1?'ontem':x.dias+' dias atrás';
-  return `Última: ${esc(RES[l.tipo]||l.tipo)}${l.tipo==='venda'?' '+esc(brl(l.valor)):''}, ${dt}`+(x.atraso>0?` · <span class="r">${x.atraso} ${x.atraso>1?'dias':'dia'} de atraso</span>`:'');
+  return `Última: ${l.imp?'compra':esc(RES[l.tipo]||l.tipo)}${l.tipo==='venda'&&+l.valor?' '+esc(brl(l.valor)):''}, ${dt}`+(x.atraso>0?` · <span class="r">${x.atraso} ${x.atraso>1?'dias':'dia'} de atraso</span>`:'');
 }
 
 function header(){
@@ -180,7 +180,7 @@ function vPainel(){
 
 function vClientes(){
   const bairros=[...new Set(S.clientes.map(x=>x.bairro).filter(Boolean))].sort();
-  return `<div class="head"><div><h2>Clientes</h2><p>${S.clientes.filter(x=>x.status==='cliente').length} ativos · ${S.clientes.filter(x=>x.status==='prospect').length} em prospecção</p></div></div>
+  return `<div class="head"><div><h2>Clientes</h2><p>${S.clientes.filter(x=>x.status==='cliente').length} ativos · ${S.clientes.filter(x=>x.status==='prospect').length} em prospecção</p><p class="sm" style="margin-top:4px">${impInfo()}</p></div><div><button class="pri" data-a="impx">Atualizar com planilha</button></div></div>
   <div class="tools" id="ctools"><input id="cq" type="search" placeholder="Buscar por nome, bairro ou tipo" value="${esc(S.q)}"><select id="cb"><option value="">Todos os bairros</option>${bairros.map(b=>`<option${b===S.bairro?' selected':''}>${esc(b)}</option>`).join('')}</select><button class="pri" data-a="novo">+ Novo</button></div>
   <div class="chips">${[['cliente','Clientes'],['prospect','Prospecção'],['inativo','Inativos'],['','Todos']].map(([k,l])=>`<button data-a="st" data-id="${k}" class="${S.st===k?'on':''}">${l}</button>`).join('')}</div>
   <div class="list" id="clist"></div>`;
@@ -205,8 +205,9 @@ function vAjustes(){
   return `<div class="head"><div><h2>Ajustes</h2><p>Regras que montam o roteiro e o painel</p></div></div>
   <form id="cfgf" class="f">${f('meta','Meta do mês (R$)')}${f('supermeta','Supermeta (R$)')}${f('retVenda','Retorno após venda (dias)')}${f('retSem','Retorno sem venda (dias)')}${f('limite','Máximo sem visita (dias)')}${f('capacidade','Visitas por dia (referência)')}
   <div class="w"><button class="pri">Salvar ajustes</button></div></form>
-  <div class="note" style="margin-top:24px">Conectado como <b>${esc(S.user?.email||'')}</b>. Para liberar alguém (a Laura, por exemplo), o e-mail Google da pessoa precisa estar nas regras de acesso do Firebase.</div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="ghost" data-a="backup">Baixar backup (.json)</button><button class="ghost" data-a="csv">Baixar clientes (Excel/CSV)</button><button class="ghost" data-a="csvv">Baixar visitas e vendas (CSV)</button><button class="ghost" data-a="importar">Importar backup</button><button class="dan" data-a="sair">Sair</button></div>`;
+  <div class="note" style="margin-top:24px">${impInfo()}. A última planilha enviada é sempre a oficial: quem não estiver nela fica inativo.</div>
+  <div class="note">Conectado como <b>${esc(S.user?.email||'')}</b>. Para liberar alguém (a Laura, por exemplo), o e-mail Google da pessoa precisa estar nas regras de acesso do Firebase.</div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="ghost" data-a="backup">Baixar backup (.json)</button><button class="pri" data-a="impx">Atualizar com planilha oficial</button><button class="ghost" data-a="xlsx">Baixar planilha de clientes (.xlsx)</button><button class="ghost" data-a="csvv">Baixar visitas e vendas (CSV)</button><button class="ghost" data-a="importar">Importar backup</button><button class="dan" data-a="sair">Sair</button></div>`;
 }
 
 function render(){
@@ -233,7 +234,7 @@ function ficha(id){
   <form id="ff" class="f"><label class="w">Nome<input name="nome" required value="${esc(x.nome)}"></label>
   <label>Bairro<input name="bairro" list="bl" value="${esc(x.bairro)}"></label><datalist id="bl">${bairros.map(b=>`<option value="${esc(b)}">`).join('')}</datalist>
   <label>Cidade<select name="cidade">${CIDADES.map(c=>`<option${c===x.cidade?' selected':''}>${c}</option>`).join('')}</select></label>
-  <label>Tipo<select name="tipo">${TIPOS.map(t=>`<option${t===x.tipo?' selected':''}>${t}</option>`).join('')}</select></label>
+  <label>Tipo<select name="tipo">${(TIPOS.includes(x.tipo)||!x.tipo?TIPOS:[x.tipo,...TIPOS]).map(t=>`<option${t===x.tipo?' selected':''}>${esc(t)}</option>`).join('')}</select></label>
   <label>Situação<select name="status">${[['cliente','Cliente ativo'],['prospect','Prospecção'],['inativo','Inativo']].map(([k,l])=>`<option value="${k}"${k===x.status?' selected':''}>${l}</option>`).join('')}</select></label>
   <label>Telefone / WhatsApp<input name="tel" inputmode="tel" value="${esc(x.tel)}"></label><label>Instagram<input name="insta" value="${esc(x.insta)}" placeholder="@loja"></label>
   <label class="w">Observações<textarea name="obs" rows="3">${esc(x.obs)}</textarea></label>
@@ -246,7 +247,8 @@ function fhist(){
   const el=$('#fhist');if(!el)return;
   const h=S.visitas.filter(v=>v.clienteId===S.open).sort((a,b)=>b.data.localeCompare(a.data)||(b.ts||0)-(a.ts||0));
   const tot=h.filter(v=>v.tipo==='venda').reduce((a,v)=>a+(+v.valor||0),0);
-  el.innerHTML=h.length?`<p class="sm">${h.length} registros · ${esc(brl(tot))} em vendas</p>`+h.map(v=>`<div class="done"><div><b>${esc(fmtD(v.data))}/${esc(v.data.slice(2,4))}</b> · ${esc(RES[v.tipo]||v.tipo)}${v.obs?`<br><span>${esc(v.obs)}</span>`:''}</div><div style="display:flex;align-items:center"><span class="num">${v.tipo==='venda'?esc(brl(v.valor)):''}</span><button class="x" data-a="delv" data-id="${esc(v.id)}" aria-label="Apagar">×</button></div></div>`).join(''):'<p class="sm">Nenhuma visita registrada.</p>';
+  const cc=S.clientes.find(c=>c.id===S.open),nota=cc?.ultimaCompra?`<p class="sm">Última compra informada na planilha: <b>${esc(fmtDL(cc.ultimaCompra))}</b>${+cc.ultimoValor?' · '+esc(brl(cc.ultimoValor)):''}</p>`:'';
+  el.innerHTML=nota+(h.length?`<p class="sm">${h.length} registros · ${esc(brl(tot))} em vendas</p>`+h.map(v=>`<div class="done"><div><b>${esc(fmtD(v.data))}/${esc(v.data.slice(2,4))}</b> · ${esc(RES[v.tipo]||v.tipo)}${v.obs?`<br><span>${esc(v.obs)}</span>`:''}</div><div style="display:flex;align-items:center"><span class="num">${v.tipo==='venda'?esc(brl(v.valor)):''}</span><button class="x" data-a="delv" data-id="${esc(v.id)}" aria-label="Apagar">×</button></div></div>`).join(''):'<p class="sm">Nenhuma visita registrada.</p>');
 }
 
 let tt;
@@ -282,12 +284,24 @@ document.addEventListener('click',async e=>{
     baixar('﻿'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n'),(a==='csv'?'clientes-':'visitas-')+today()+'.csv','text/csv');return}
   if(a==='backup'){baixar(JSON.stringify({clientes:S.clientes,visitas:S.visitas,config:S.cfg},null,1),'crm-backup-'+today()+'.json','application/json');return}
   if(a==='importar'){$('#imp').click();return}
+  if(a==='impx'){e.preventDefault();$('#impx').click();return}
+  if(a==='confimp'){const p=S.plan;if(!p||!db)return;el.disabled=true;el.textContent='Importando…';
+    try{const ops=[...p.alt.map(x=>['u',db.doc('clientes/'+x.id),x.mud]),...p.novos.map(({_id,...n})=>['s',db.doc('clientes/'+(_id||slug(n.nome))),n]),...p.inat.map(x=>['u',db.doc('clientes/'+x.id),{status:'inativo'}])];
+      for(let i=0;i<ops.length;i+=400){const bt=db.batch();for(const[t,r,d]of ops.slice(i,i+400))t==='u'?bt.update(r,d):bt.set(r,d);await bt.commit()}
+      await db.doc('config/importacao').set({arquivo:p.arquivo,em:Date.now(),por:S.user?.email||'',atualizados:p.alt.length,novos:p.novos.length,inativados:p.inat.length});
+      S.plan=null;$('#ov').innerHTML='';toast(`Lista oficial atualizada: ${p.alt.length} ${p.alt.length===1?'atualizado':'atualizados'}, ${p.novos.length} ${p.novos.length===1?'novo':'novos'}, ${p.inat.length} inativados.`)}catch(err){el.disabled=false;el.textContent='Confirmar importação';fail(err)}return}
+  if(a==='xlsx'){try{const X=await loadX(),lv={};for(const v of S.visitas)if(v.tipo==='venda'&&(!lv[v.clienteId]||v.data>lv[v.clienteId].data))lv[v.clienteId]=v;
+    const rows=[Object.values(COLS),...S.clientes.slice().sort((a,b)=>(a.bairro||'').localeCompare(b.bairro||'')||a.nome.localeCompare(b.nome)).map(c=>{let d=c.ultimaCompra||'',val=+c.ultimoValor||'';const v=lv[c.id];if(v&&v.data>=d){d=v.data;val=+v.valor||''}
+      return[c.id,c.nome,c.bairro||'',c.cidade||'',c.tipo||'',c.tel||'',c.insta||'',STLBL[c.status]||'Ativo',d?fmtDL(d):'',val,c.obs||'']})];
+    const ws=X.utils.aoa_to_sheet(rows);ws['!cols']=[22,30,20,18,14,16,26,13,18,18,34].map(w=>({wch:w}));const wb=X.utils.book_new();X.utils.book_append_sheet(wb,ws,'Clientes');X.writeFile(wb,'clientes-crm-'+today()+'.xlsx')}catch(err){toast('Não consegui gerar a planilha. Confira a internet.')}return}
   if(a==='login'){S.err='';const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});try{await auth.signInWithPopup(p)}catch(err){if(['auth/popup-blocked','auth/operation-not-supported-in-this-environment'].includes(err.code))auth.signInWithRedirect(p);else if(err.code!=='auth/popup-closed-by-user'&&err.code!=='auth/cancelled-popup-request'){S.err='Não consegui entrar ('+err.code+').';render()}}return}
   if(a==='sair'){await auth.signOut();location.hash='hoje';return}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.li'))e.target.click();if(e.key==='Escape'&&S.open!==undefined&&$('#ov').innerHTML){S.open=null;$('#ov').innerHTML=''}});
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='vin')S.vval=t.value;if(t.id==='cq'){S.q=t.value;cList()}});
 document.addEventListener('change',async e=>{if(e.target.id==='cb'){S.bairro=e.target.value;cList()}
+  if(e.target.id==='impx'){const f=e.target.files[0];e.target.value='';if(!f)return;toast('Lendo planilha…');
+    try{previa(await lerPlanilha(f));$('#toast').innerHTML=''}catch(err){console.error(err);toast(err.message==='xlsx'?'Não consegui carregar o leitor de planilhas. Confira a internet.':err.message||'Não consegui ler a planilha.')}return}
   if(e.target.id==='imp'){const f=e.target.files[0];e.target.value='';if(!f)return;
     try{const d=JSON.parse(await f.text()),ops=[];
       for(const c of d.clientes||[]){const{id,...b}=c;if(id)ops.push(['clientes/'+id,b])}
@@ -296,6 +310,72 @@ document.addEventListener('change',async e=>{if(e.target.id==='cb'){S.bairro=e.t
       if(!ops.length)return toast('Arquivo sem dados para importar.');
       for(let i=0;i<ops.length;i+=400){const bt=db.batch();for(const[p,b]of ops.slice(i,i+400))bt.set(db.doc(p),b);await bt.commit()}
       toast(`Importado: ${(d.clientes||[]).length} clientes e ${(d.visitas||[]).length} visitas.`)}catch(err){err instanceof SyntaxError?toast('Arquivo inválido.'):fail(err)}}});
+const fmtDL=s=>s?s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4):'';
+const impInfo=()=>{const i=S.imp;if(!i)return'Nenhuma planilha oficial enviada ainda.';const d=new Date(i.em);return `Lista oficial: <b>${esc(i.arquivo)}</b>, enviada em ${d.toLocaleDateString('pt-BR')} às ${d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}${i.por?' por '+esc(i.por):''}`};
+const nrm=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const COLS={codigo:'Código',nome:'Nome',bairro:'Bairro',cidade:'Cidade',tipo:'Tipo',tel:'Telefone',insta:'Instagram',status:'Status',ultimaCompra:'Data última compra',ultimoValor:'Valor última compra',obs:'Observações'};
+const HMAP={codigo:'codigo',cod:'codigo',id:'codigo',nome:'nome',cliente:'nome','nome do cliente':'nome',bairro:'bairro',cidade:'cidade',tipo:'tipo',telefone:'tel',whatsapp:'tel','telefone whatsapp':'tel',fone:'tel',instagram:'insta',insta:'insta',status:'status',situacao:'status','data ultima compra':'ultimaCompra','ultima compra':'ultimaCompra','data da ultima compra':'ultimaCompra','valor ultima compra':'ultimoValor','valor da ultima compra':'ultimoValor',observacoes:'obs',observacao:'obs',obs:'obs'};
+const STMAP={ativo:'cliente',cliente:'cliente','cliente ativo':'cliente',prospeccao:'prospect',prospect:'prospect',inativo:'inativo'};
+const STLBL={cliente:'Ativo',prospect:'Prospecção',inativo:'Inativo'};
+let xlsxP;
+const loadX=()=>xlsxP||(xlsxP=new Promise((ok,no)=>{if(window.XLSX)return ok(window.XLSX);const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';sc.onload=()=>ok(window.XLSX);sc.onerror=()=>{xlsxP=null;no(new Error('xlsx'))};document.head.append(sc)}));
+function parseData(v){
+  if(v===''||v==null)return'';
+  const ok=(y,m,d)=>{const t=new Date(Date.UTC(y,m-1,d));return t.getUTCFullYear()===y&&t.getUTCMonth()===m-1&&t.getUTCDate()===d?t.toISOString().slice(0,10):null};
+  if(typeof v==='number'){if(v<20000||v>80000)return null;return new Date(Math.round((Math.floor(v)-25569)*864e5)).toISOString().slice(0,10)}
+  const s=String(v).trim();let m;
+  if(m=s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2}|\d{4})$/)){let y=+m[3];if(y<100)y+=2000;return ok(y,+m[2],+m[1])}
+  if(m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))return ok(+m[1],+m[2],+m[3]);
+  return null}
+async function lerPlanilha(file){
+  const X=await loadX(),wb=X.read(await file.arrayBuffer(),{type:'array'});
+  const ws=wb.Sheets[wb.SheetNames.find(n=>nrm(n)==='clientes')||wb.SheetNames[0]];
+  const rows=X.utils.sheet_to_json(ws,{header:1,raw:true,defval:''});
+  const hi=rows.findIndex(r=>r.some(c=>HMAP[nrm(c)]==='nome'));
+  if(hi<0)throw new Error('Não achei a coluna "Nome" na planilha. Use a planilha modelo.');
+  const map=rows[hi].map(c=>HMAP[nrm(c)]||null),byId=new Map(S.clientes.map(c=>[c.id,c])),byNome=new Map(S.clientes.map(c=>[nrm(c.nome),c]));
+  const p={novos:[],alt:[],iguais:0,erros:[],inat:[],arquivo:file.name},vistos=new Set(),presentes=new Set(),tem=new Set(map.filter(Boolean)),txt=v=>String(v??'').trim();
+  rows.slice(hi+1).forEach((r,i)=>{
+    const ln=hi+i+2,o={};map.forEach((k,j)=>{if(k)o[k]=r[j]});
+    if(Object.values(o).every(v=>txt(v)===''))return;
+    const nome=txt(o.nome),cod=txt(o.codigo);let c=cod?byId.get(cod):null;
+    if(!c&&nome)c=byNome.get(nrm(nome));
+    if(c)presentes.add(c.id);
+    const novoId=!c&&cod?cod:null;
+    if(novoId&&!/^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$/.test(novoId))return p.erros.push(`Linha ${ln} (${nome}): código "${cod}" inválido. Use só letras sem acento, números e hífen`);
+    if(!c&&!nome)return p.erros.push(`Linha ${ln}: falta o nome do cliente`);
+    const quem=nome||c.nome,d={};
+    for(const k of['nome','bairro','cidade','tipo','tel','insta','obs']){const v=txt(o[k]);if(v||(c&&k!=='nome'&&tem.has(k)))d[k]=v}
+    if(c&&tem.has('status')&&!txt(o.status))d.status='cliente';
+    if(c&&tem.has('ultimaCompra')&&!txt(o.ultimaCompra))d.ultimaCompra='';
+    if(c&&tem.has('ultimoValor')&&!txt(o.ultimoValor))d.ultimoValor='';
+    if(txt(o.status)){const st=STMAP[nrm(o.status)];if(!st)return p.erros.push(`Linha ${ln} (${quem}): status "${txt(o.status)}" não existe. Use Ativo, Prospecção ou Inativo`);d.status=st}
+    if(txt(o.ultimaCompra)){const dt=parseData(typeof o.ultimaCompra==='number'?o.ultimaCompra:txt(o.ultimaCompra));if(!dt)return p.erros.push(`Linha ${ln} (${quem}): data "${txt(o.ultimaCompra)}" inválida. Use dd/mm/aaaa`);if(dt>today())return p.erros.push(`Linha ${ln} (${quem}): data ${fmtDL(dt)} está no futuro`);d.ultimaCompra=dt}
+    if(txt(o.ultimoValor)){const v=typeof o.ultimoValor==='number'?Math.round(o.ultimoValor*100)/100:parseV(o.ultimoValor);if(v)d.ultimoValor=v}
+    if(d.tipo)d.tipo=TIPOS.find(t=>nrm(t)===nrm(d.tipo))||d.tipo;
+    if(d.cidade)d.cidade=CIDADES.find(x=>nrm(x)===nrm(d.cidade)||nrm(x).endsWith(nrm(d.cidade)))||d.cidade;
+    if(c){if(vistos.has(c.id))return p.erros.push(`Linha ${ln}: ${c.nome} aparece mais de uma vez`);vistos.add(c.id);
+      const mud={};for(const[k,v]of Object.entries(d))if(String(c[k]??'')!==String(v))mud[k]=v;
+      Object.keys(mud).length?p.alt.push({id:c.id,nome:c.nome,mud}):p.iguais++}
+    else{if(vistos.has('n:'+nrm(nome))||(novoId&&vistos.has(novoId)))return p.erros.push(`Linha ${ln}: ${nome} aparece mais de uma vez (mesmo nome ou código)`);vistos.add('n:'+nrm(nome));if(novoId)vistos.add(novoId);
+      p.novos.push({cidade:'Barra Velha',tipo:'Outro',status:'cliente',bairro:'',tel:'',insta:'',obs:'',...d,nome,criadoEm:today(),...(novoId?{_id:novoId}:{})})}
+  });
+  p.inat=S.clientes.filter(c=>!presentes.has(c.id)&&c.status!=='inativo').map(c=>({id:c.id,nome:c.nome}));
+  return p}
+function previa(p){
+  S.plan=p;const lab={nome:'nome',bairro:'bairro',cidade:'cidade',tipo:'tipo',tel:'telefone',insta:'Instagram',status:'status',ultimaCompra:'última compra',ultimoValor:'valor',obs:'obs'};
+  const fv=(k,v)=>v===''?'(vazio)':k==='status'?STLBL[v]:k==='ultimaCompra'?fmtDL(v):k==='ultimoValor'?brl(v):v,n=p.alt.length+p.novos.length+p.inat.length,ativos=S.clientes.filter(c=>c.status!=='inativo').length;
+  $('#ov').innerHTML=`<div class="ov" data-a="fechar"><div class="sheet" role="dialog" aria-label="Prévia da importação">
+  <div class="head"><h2>Prévia da importação</h2><button class="ghost" data-a="fechar">Cancelar</button></div>
+  <div class="kpis"><div><b>${p.alt.length}</b><span>atualizados</span></div><div><b>${p.novos.length}</b><span>novos</span></div><div><b>${p.iguais}</b><span>sem mudança</span></div><div><b>${p.inat.length}</b><span>ficam inativos (fora da planilha)</span></div><div><b style="color:var(--red)">${p.erros.length}</b><span>linhas com erro</span></div></div>
+  <p class="sm">Arquivo: <b>${esc(p.arquivo)}</b>. Esta planilha vira a lista oficial: o que estiver nela substitui o que está no CRM, e quem não estiver nela fica inativo (o histórico de visitas e vendas continua guardado).</p>
+  ${ativos&&p.inat.length>ativos*.3?`<div class="note err"><b>Atenção:</b> ${p.inat.length} de ${ativos} clientes ativos vão ficar inativos. Confira se este é o arquivo certo.</div>`:''}
+  ${p.erros.length?`<div class="note err">${p.erros.map(esc).join('<br>')}</div>`:''}
+  ${n?`<button class="pri" data-a="confimp" style="width:100%">Confirmar importação (${n} ${n>1?'clientes':'cliente'})</button>`:'<p>Nada para mudar no CRM.</p>'}
+  ${p.novos.length?'<div class="grp"><span>Clientes novos</span></div>'+p.novos.map(x=>`<div class="done"><div><b>${esc(x.nome)}</b><br><span>${esc(x.bairro||'sem bairro')} · ${esc(STLBL[x.status])}${x.ultimaCompra?' · última compra '+esc(fmtDL(x.ultimaCompra)):''}</span></div></div>`).join(''):''}
+  ${p.inat.length?'<div class="grp"><span>Ficam inativos</span></div><p>'+p.inat.map(x=>esc(x.nome)).join(' · ')+'</p>':''}
+  ${p.alt.length?'<div class="grp"><span>O que muda</span></div>'+p.alt.map(x=>`<div class="done"><div><b>${esc(x.nome)}</b><br><span>${Object.entries(x.mud).map(([k,v])=>esc(lab[k]+': '+fv(k,v))).join(' · ')}</span></div></div>`).join(''):''}
+  </div></div>`}
 function baixar(txt,nome,tipo){const u=URL.createObjectURL(new Blob([txt],{type:tipo+';charset=utf-8'})),l=document.createElement('a');l.href=u;l.download=nome;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}
 document.addEventListener('submit',async e=>{
   e.preventDefault();const f=e.target;
@@ -324,6 +404,7 @@ addEventListener('hashchange',route);route();
     const onErr=e=>{clearTimeout(timer);console.error(e);S.err=e?.code==='permission-denied'?`O e-mail ${u.email} não tem acesso a este CRM. Peça ao Frigo para liberar, ou saia e entre com outra conta.`:'Perdi a conexão com os dados. Recarregue a página.';S.auth=e?.code==='permission-denied'?'out':'in';render()};
     subs.push(db.collection('clientes').onSnapshot({includeMetadataChanges:true},s=>{S.clientes=s.docs.map(d=>({id:d.id,...d.data()}));if(!s.metadata.fromCache||s.size)S.got.c=1;done();render();if(S.open)fhist()},onErr));
     subs.push(db.collection('visitas').onSnapshot({includeMetadataChanges:true},s=>{S.visitas=s.docs.map(d=>({id:d.id,...d.data()})).filter(v=>v.data);if(!s.metadata.fromCache||s.size)S.got.v=1;done();render();if(S.open)fhist()},onErr));
+    subs.push(db.doc('config/importacao').onSnapshot(s=>{S.imp=s.exists?s.data():null;if(S.view==='clientes'||S.view==='ajustes'){$('#main').innerHTML='';render()}},()=>{}));
     subs.push(db.doc('config/geral').onSnapshot(s=>{if(s.exists)S.cfg={...S.cfg,...s.data()};render()},()=>{}));
   });
 })();
