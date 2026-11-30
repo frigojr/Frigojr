@@ -6,8 +6,7 @@ service cloud.firestore {
       return request.auth != null
         && request.auth.token.email_verified == true
         && request.auth.token.email in [
-          'SEU_EMAIL@gmail.com',
-          'EMAIL_DA_LAURA@gmail.com'
+          'bvsulalimentos@gmail.com'
         ];
     }
     match /{document=**} {
