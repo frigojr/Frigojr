@@ -1,0 +1,17 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Só os e-mails desta lista conseguem ler e gravar. Troque pelos e-mails Google reais.
+    function permitido() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in [
+          'SEU_EMAIL@gmail.com',
+          'EMAIL_DA_LAURA@gmail.com'
+        ];
+    }
+    match /{document=**} {
+      allow read, write: if permitido();
+    }
+  }
+}
