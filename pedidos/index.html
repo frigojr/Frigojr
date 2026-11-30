@@ -558,7 +558,7 @@ const vVendedor=m=>simpleForm(m,'vendedores',v=>v.nome,[['nome','Nome',1],['tele
 /* ===== relatórios ===== */
 let RF=null;
 function vRelatorios(m){if(!RF){const [a,b]=periodo('mes');RF={tab:'pedidos',de:a,ate:b,vend:'',sit:'',abaixo:'',dias:15}}
- const TABS=[['pedidos','Pedidos'],['produtos','Produtos vendidos'],['clientes','Clientes'],['estoque','Estoque'],['comissoes','Comissões']];
+ const TABS=[['pedidos','Pedidos'],['produtos','Produtos vendidos'],['clientes','Clientes'],['estoque','Estoque']];
  const inP=p=>p.emissao>=RF.de&&p.emissao<=RF.ate&&(!RF.vend||p.vendedorId===RF.vend);
  let cols=[],rows=[],foot='';const R=(...a)=>rows.push(a);
  if(RF.tab==='pedidos'){cols=[['Nº'],['Emissão'],['Cliente'],['Vendedor'],['Situação'],['Total',1]];let t=0;S.pedidos.filter(p=>inP(p)&&(RF.sit?(RF.sit==='Orçamento'?isOrc(p):!isOrc(p)&&p.situacao===RF.sit):!isOrc(p))).sort((a,b)=>(a.numero||'').localeCompare(b.numero||'')).forEach(p=>{const v=calc(p).liquido;if(vale(p))t+=v;R(p.numero,fd(p.emissao),cliNome(byId('clientes',p.clienteId)),(byId('vendedores',p.vendedorId)||{}).nome||'',p.situacao,v)});foot=`${rows.length} pedido(s) · total vendido (sem cancelados e trocas): <b>${brl(t)}</b>`}
