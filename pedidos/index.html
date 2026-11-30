@@ -334,8 +334,13 @@ function vPedidos(m){
  $$('[data-st]',m).forEach(s=>{s.onclick=e=>e.stopPropagation();s.onchange=()=>{const p=byId('pedidos',s.dataset.st);p.situacao=s.value;p.orcamento=false;put('pedidos',p);toast(`Pedido ${p.numero}: ${s.value}`);render()}});
  $$('tr[data-id]',m).forEach(r=>r.onclick=()=>go('pedido',r.dataset.id));
 }
-function novoPedido(cid){const c=byId('clientes',cid);const one=col=>S[col].length===1?S[col][0].id:'';
- return{id:null,numero:'',clienteId:c?c.id:'',vendedorId:(c&&c.vendedorId)||one('vendedores'),tabelaId:(c&&c.tabelaId)||one('tabelas'),planoId:(c&&c.planoId)||one('planos'),d1:0,d2:0,d3:0,emissao:today(),entrega:'',ordemCompra:'',obs:'',situacao:'Em carteira',orcamento:false,itens:[]}}
+function padroes(){const yr=String(new Date().getFullYear());
+ const v=S.vendedores.find(x=>/laura/i.test(x.nome||''))||(S.vendedores.length===1?S.vendedores[0]:null);
+ const t=S.tabelas.find(x=>String(x.descricao||'').includes(yr))||S.tabelas.slice().sort((a,b)=>(b.atualizadoEm||0)-(a.atualizadoEm||0))[0];
+ const pl=S.planos.find(x=>/vista/.test(norm(x.descricao)))||(S.planos.length===1?S.planos[0]:null);
+ return{vendedorId:v?v.id:'',tabelaId:t?t.id:'',planoId:pl?pl.id:''}}
+function novoPedido(cid){const c=byId('clientes',cid);const P=padroes();
+ return{id:null,numero:'',clienteId:c?c.id:'',vendedorId:(c&&c.vendedorId)||P.vendedorId,tabelaId:(c&&c.tabelaId)||P.tabelaId,planoId:(c&&c.planoId)||P.planoId,d1:0,d2:0,d3:0,emissao:today(),entrega:'',ordemCompra:'',obs:'',situacao:'Em carteira',orcamento:false,itens:[]}}
 function aplicaCliente(d,c){d.clienteId=c.id;if(c.vendedorId)d.vendedorId=c.vendedorId;if(c.tabelaId&&c.tabelaId!==d.tabelaId){d.tabelaId=c.tabelaId;reprice(d)}if(c.planoId)d.planoId=c.planoId}
 function reprice(d){d.itens.forEach(i=>{const p=byId('produtos',i.produtoId);if(p)i.unitario=preco(p,d.tabelaId)})}
 function vPedido(m){
@@ -455,7 +460,7 @@ function vClientes(m){const q=norm(CF.q);
  $('#novo',m).onclick=()=>go('cliente',null);$$('[data-i]',m).forEach(b=>b.onclick=()=>{CF.inat=b.dataset.i==='1';render()});
  $$('tr[data-id]',m).forEach(r=>r.onclick=()=>go('cliente',r.dataset.id));
 }
-function vCliente(m){const c=V.id?byId('clientes',V.id):null;const x=c||{tipo:'PJ',cidade:'Barra Velha',uf:'SC'};const u=c?ultimaCompra(c.id):null;
+function vCliente(m){const c=V.id?byId('clientes',V.id):null;const P=padroes();const x={...(c||{tipo:'PJ',cidade:'Barra Velha',uf:'SC'})};['vendedorId','tabelaId','planoId'].forEach(k=>{if(!x[k])x[k]=P[k]});const u=c?ultimaCompra(c.id):null;
  const peds=c?S.pedidos.filter(p=>p.clienteId===c.id).sort((a,b)=>(b.numero||'').localeCompare(a.numero||'')).slice(0,12):[];
  m.innerHTML=head(c?esc(cliNome(c)):'Novo cliente',true,c?`<button class="btn primary" id="np">${ico('plus')}Novo pedido</button>`:'')+
  (c?`<div class="kpis"><div class="kpi"><span>Total comprado</span><b>${brl(u.t)}</b></div><div class="kpi"><span>Pedidos</span><b>${u.n}</b></div><div class="kpi"><span>Última compra</span><b>${u.u?esc(fd(u.u)):'—'}</b></div></div>`:'')+
@@ -466,7 +471,7 @@ function vCliente(m){const c=V.id?byId('clientes',V.id):null;const x=c||{tipo:'P
  <div class="card"><h2>Condições comerciais</h2><div class="grid">${sel('Vendedor','vendedorId',x.vendedorId,optsOf('vendedores',y=>y.nome))}${sel('Tabela de preço padrão','tabelaId',x.tabelaId,optsOf('tabelas',y=>y.descricao))}${sel('Plano de pagamento padrão','planoId',x.planoId,optsOf('planos',y=>y.descricao))}
  ${fld('Pendência (aparece ao tirar pedido)','pendencia',x.pendencia,{cls:'wide'})}${fld('Observações','obs',x.obs,{type:'textarea',cls:'wide'})}${chk('Cliente inativo','inativo',x.inativo)}</div></div>
  <div class="row end" style="margin-bottom:14px">${c?'<button type="button" class="btn danger" id="exc">Excluir</button>':''}<button class="btn primary">Salvar cliente</button></div></form>
- ${c?`<div class="card"><h2>Pedidos deste cliente</h2>${peds.length?`<table class="stack"><tbody>${peds.map(p=>`<tr data-id="${esc(p.id)}"><td data-l="Nº"><b>${esc(p.numero)}</b></td><td data-l="Emissão">${esc(fd(p.emissao))}</td><td data-l="Situação"><span class="tag ${sitCls(isOrc(p)?'Orçamento':p.situacao)}">${esc(isOrc(p)?'Orçamento':p.situacao)}</span></td><td class="num" data-l="Total">${brl(calc(p).liquido)}</td></tr>`).join('')}</tbody></table>`:'<p class="empty">Ainda sem pedidos.</p>'}</div>`:''}`;
+ ${c?`<div class="card"><h2>Últimos pedidos</h2>${peds.length?`<table class="stack"><tbody>${peds.map(p=>`<tr data-id="${esc(p.id)}"><td data-l="Nº"><b>${esc(p.numero)}</b></td><td data-l="Emissão">${esc(fd(p.emissao))}</td><td data-l="Situação"><span class="tag ${sitCls(isOrc(p)?'Orçamento':p.situacao)}">${esc(isOrc(p)?'Orçamento':p.situacao)}</span></td><td class="num" data-l="Total">${brl(calc(p).liquido)}</td><td class="num" data-l=""><button type="button" class="btn sm" data-pdf="${esc(p.id)}">Exportar PDF</button></td></tr>`).join('')}</tbody></table>`:'<p class="empty">Ainda sem pedidos.</p>'}</div>`:''}`;
  const f=$('#fc',m);
  $('#bcnpj',m).onclick=async()=>{const d=dig(f.doc.value);if(d.length!==14)return toast('Digite um CNPJ com 14 números','err');toast('Buscando CNPJ…');
   try{const r=await fetch('https://brasilapi.com.br/api/cnpj/v1/'+d);if(!r.ok)throw 0;const j=await r.json();
@@ -478,7 +483,10 @@ function vCliente(m){const c=V.id?byId('clientes',V.id):null;const x=c||{tipo:'P
   const s=put('clientes',{...(c||{}),...o});toast('Cliente salvo');if(V.extra.onSave)return V.extra.onSave(s);go('clientes')};
  if(c){$('#np',m).onclick=()=>go('pedido',null,{clienteId:c.id});
   $('#exc',m).onclick=()=>{if(S.pedidos.some(p=>p.clienteId===c.id))return toast('Cliente tem pedidos: marque como inativo em vez de excluir','err');confirmDlg('Excluir este cliente?','Excluir',()=>{del('clientes',c.id);go('clientes')})};
-  $$('tr[data-id]',m).forEach(r=>r.onclick=()=>go('pedido',r.dataset.id,{back:()=>go('cliente',c.id)}))}
+  $$('tr[data-id]',m).forEach(r=>r.onclick=()=>go('pedido',r.dataset.id,{back:()=>go('cliente',c.id)}));
+  $$('[data-pdf]',m).forEach(b=>b.onclick=async e=>{e.stopPropagation();const p=byId('pedidos',b.dataset.pdf);if(!p)return;b.disabled=true;b.textContent='Gerando…';
+   try{const blob=await pdfA4(p);download(`${isOrc(p)?'Orcamento':'Pedido'}-${p.numero}.pdf`,blob,'application/pdf');toast('PDF baixado')}catch(err){console.error(err);toast('Não consegui gerar o PDF (verifique a internet)','err')}
+   b.disabled=false;b.textContent='Exportar PDF'})}
 }
 
 /* ===== produtos e estoque ===== */
