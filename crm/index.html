@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CRM BV Sul</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ferramenta de campo, direta, para usar no celular entre uma loja e outra
+   IDEA: a prancheta de rota do vendedor, com a lista do dia e o carimbo do resultado
+   PICTURE: o próprio roteiro de hoje, cartões grandes com botões de resultado
+   COLOUR/TYPE: amarelo batata na faixa do topo, marrom terra, vermelho de atraso; Barlow Condensed + Barlow
+   LAYOUT: faixa amarela com a meta do mês; abas fixas embaixo no celular, no topo no computador */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14110b);--card:light-dark(#fff,#1d1911);--ink:light-dark(#1f1a10,#f3ecdc);--mut:light-dark(#6b6151,#b3a78f);--line:light-dark(#e6dfcf,#383022);--gold:#f2b705;--gi:#271c04;--brown:light-dark(#5a3d10,#ecc96a);--red:light-dark(#c3301c,#ff7d66);--green:light-dark(#2d7a31,#86d98a);--soft:light-dark(#fbf5e3,#221d13)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3,.big{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:0 14px;font-weight:600;background:var(--soft)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input,select,textarea{font-size:16px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--card);width:100%}
+a{color:var(--brown)}
+.top{background:var(--gold);color:var(--gi);padding:14px max(4vw,16px) 16px}
+.top .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;max-width:1100px;margin:auto}
+.top h1{font-size:26px}.top .fig{font-family:"Barlow Condensed";font-weight:700;font-size:clamp(22px,5vw,30px);white-space:nowrap}
+.top small{font-size:14px;font-weight:600;opacity:.8}
+.bar{position:relative;height:12px;border-radius:6px;background:rgba(39,28,4,.18);max-width:1100px;margin:10px auto 0}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:6px;background:var(--gi);transition:width .5s}
+.bar b{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--gi);border-radius:2px}
+nav{position:fixed;inset:auto 0 0 0;display:flex;background:var(--card);border-top:1px solid var(--line);z-index:5;padding-bottom:env(safe-area-inset-bottom)}
+nav a{flex:1;text-align:center;padding:10px 2px 12px;text-decoration:none;color:var(--mut);font-weight:600;font-size:14px;min-height:56px;display:flex;align-items:center;justify-content:center}
+nav a.on{color:var(--ink);box-shadow:inset 0 3px 0 var(--gold)}
+@media(min-width:760px){body{padding-bottom:0}nav{position:sticky;top:0;inset:auto;border:0;border-bottom:1px solid var(--line);justify-content:center}nav a{flex:0 0 auto;padding:0 22px;font-size:16px}nav a.on{box-shadow:inset 0 -3px 0 var(--gold)}}
+main{max-width:1100px;margin:auto;padding:20px max(4vw,16px) 40px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.head h2{font-size:clamp(30px,6vw,42px)}.head p{margin:2px 0 0;color:var(--mut)}
+.grp{font:700 15px Barlow;color:var(--mut);margin:22px 0 8px;display:flex;justify-content:space-between}
+.cards{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 1px 0 var(--line)}
+.card.atrasado,.card.nova{border-left:5px solid var(--red)}.card.hoje{border-left:5px solid var(--gold)}.card.emdia{border-left:5px solid var(--green)}
+.ct{display:flex;justify-content:space-between;gap:8px;align-items:start}.ct b{font-size:18px;line-height:1.2}
+.tag{font-size:13px;color:var(--mut);white-space:nowrap}
+.meta{margin:4px 0 10px;font-size:14px;color:var(--mut)}.meta .r{color:var(--red);font-weight:600}
+.acts{display:grid;grid-template-columns:1.3fr 1fr 1fr auto;gap:6px}
+.acts .v{background:var(--gold);color:var(--gi)}.ghost{background:none;border:1px solid var(--line)}
+.vform{display:flex;gap:6px;margin-top:8px}.vform button{background:var(--gi);color:#fff}
+.done{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.done span{font-size:14px;color:var(--mut)}.num{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.x{background:none;min-width:44px;color:var(--mut);font-size:20px;padding:0}
+.more{width:100%;margin-top:10px;background:none;border:1px dashed var(--line)}
+.empty{padding:28px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:18px 0}
+.kpis div{padding:14px 12px;border-right:1px solid var(--line)}.kpis div:last-child{border:0}
+.kpis b{display:block;font:700 30px "Barlow Condensed"}.kpis span{font-size:14px;color:var(--mut)}
+.hero{display:grid;gap:6px}.hero .big{font-size:clamp(44px,11vw,80px)}.hero p{margin:0;font-size:18px}
+.two{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.hb{display:grid;grid-template-columns:8em 1fr 6.5em;gap:10px;align-items:center;padding:5px 0;font-size:15px}
+.hb .t{height:14px;border-radius:7px;background:var(--soft);overflow:hidden}.hb .t i{display:block;height:100%;background:var(--gold)}
+.days{display:flex;gap:3px;align-items:end;height:160px;border-bottom:1px solid var(--line)}
+.days div{flex:1;background:var(--gold);border-radius:3px 3px 0 0;min-height:2px;position:relative}
+.days div.wk{background:var(--line)}.days div.td{background:var(--brown)}
+.dl{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:4px}
+.tools{display:grid;grid-template-columns:2fr 1fr auto;gap:8px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.chips button{min-height:38px;border:1px solid var(--line);background:none}.chips button.on{background:var(--ink);color:var(--bg)}
+.list .li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.list .li:hover{background:var(--soft)}.li small{color:var(--mut)}
+.badge{font-size:13px;font-weight:700;padding:2px 8px;border-radius:20px;white-space:nowrap}
+.b-atrasado,.b-nova{background:light-dark(#fde3de,#4a1d15);color:var(--red)}.b-hoje{background:light-dark(#fff1c2,#4a3a08);color:var(--brown)}.b-emdia{background:light-dark(#e1f2e1,#173a19);color:var(--green)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;display:flex;justify-content:flex-end}
+.sheet{background:var(--bg);width:min(560px,100%);height:100%;overflow:auto;padding:18px max(4vw,16px) 40px}
+.f{display:grid;gap:10px;grid-template-columns:1fr 1fr}.f label{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--mut)}.f .w{grid-column:1/-1}
+@media(max-width:520px){.f{grid-template-columns:1fr}.tools{grid-template-columns:1fr 1fr}.tools input{grid-column:1/-1}.hb{grid-template-columns:6.5em 1fr 5.5em}.acts{grid-template-columns:1fr 1fr}}
+.pri{background:var(--gold);color:var(--gi)}.dan{background:none;color:var(--red);border:1px solid var(--red)}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 8px 8px 16px;border-radius:12px;display:flex;gap:10px;align-items:center;z-index:30;width:max-content;max-width:92vw;font-size:15px}
+.toast button{background:var(--gold);color:var(--gi);min-height:38px}
+.note{background:var(--soft);border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:15px}
+.note.err{background:light-dark(#fde3de,#4a1d15)}
+.sm{font-size:13px;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header class="top"><div class="row"><h1>BV Sul · Vendas</h1><div class="fig" id="hfig">Carregando…</div></div>
+<div class="bar" id="hbar"><i style="width:0"></i></div></header>
+<nav id="nav"><a href="#hoje">Hoje</a><a href="#painel">Painel</a><a href="#clientes">Clientes</a><a href="#vendas">Vendas</a><a href="#ajustes">Ajustes</a></nav>
+<main id="main"><p class="sm">Carregando dados…</p></main>
+<div id="ov"></div><div id="toast"></div><input type="file" id="imp" accept=".json,application/json" hidden>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=n=>(+n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const brl0=n=>'R$ '+Math.round(+n||0).toLocaleString('pt-BR');
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const dnum=s=>Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10))/864e5;
+const addD=(s,n)=>new Date((dnum(s)+n)*864e5).toISOString().slice(0,10);
+const fmtD=s=>s.slice(8,10)+'/'+s.slice(5,7);
+const DOW=['dom','seg','ter','qua','qui','sex','sáb'],dow=s=>new Date(dnum(s)*864e5).getUTCDay();
+const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const mesNome=m=>MES[+m.slice(5,7)-1]+' '+m.slice(0,4);
+const parseV=s=>{s=String(s).trim().replace(/[^\d.,]/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');return Math.round(parseFloat(s)*100)/100||0};
+const TIPOS=['Padaria','Mercado','Conveniência','Lanchonete','Pastelaria','Quiosque','Bar','Açougue','Hortifruti','Posto','Farmácia','Outro'];
+const CIDADES=['Barra Velha','Balneário Piçarras','Penha'];
+const RES={venda:'Venda',semvenda:'Sem venda',fechado:'Loja fechada',prospeccao:'Prospecção'};
+const SIT={atrasado:'Atrasado',hoje:'Visitar hoje',emdia:'Em dia',nova:'Sem visita'};
+const S={clientes:[],visitas:[],cfg:{meta:13000,supermeta:15000,retVenda:15,retSem:7,limite:15,capacidade:15},got:{c:0,v:0},view:'hoje',q:'',bairro:'',st:'cliente',mes:today().slice(0,7),open:null,vend:null,vval:'',mais:false,err:''};
+let db=null,canWrite=true,auth=null;S.user=null;S.auth="?";
+
+function derive(){
+  const t=today(),last={},c=S.cfg;
+  for(const v of S.visitas){const l=last[v.clienteId];if(!l||v.data>l.data||(v.data===l.data&&(v.ts||0)>(l.ts||0)))last[v.clienteId]=v}
+  return S.clientes.map(x=>{const l=last[x.id];let prox=t,dias=null,atraso=c.limite+1;
+    if(l){dias=dnum(t)-dnum(l.data);prox=addD(l.data,l.tipo==='venda'?+c.retVenda:+c.retSem);atraso=dnum(t)-dnum(prox);if(dias>c.limite)atraso=Math.max(atraso,dias-c.limite)}
+    return{...x,last:l,dias,prox,atraso,sit:!l?'nova':atraso>0?'atrasado':atraso===0?'hoje':'emdia'}});
+}
+function stats(m){
+  const vs=S.visitas.filter(v=>(v.data||'').slice(0,7)===m),vd=vs.filter(v=>v.tipo==='venda');
+  const total=vd.reduce((s,v)=>s+(+v.valor||0),0),vis=vs.filter(v=>v.tipo!=='fechado').length;
+  return{vs,vd,total,vis,pos:new Set(vd.map(v=>v.clienteId)).size};
+}
+function uteisRestantes(){const t=today();let n=0,d=t;while(d.slice(0,7)===t.slice(0,7)){const w=dow(d);if(w>0&&w<6)n++;d=addD(d,1)}return n}
+function lastInfo(x){
+  if(!x.last)return'<span class="r">Sem visita registrada</span>';
+  const l=x.last,dt=x.dias===0?'hoje':x.dias===1?'ontem':x.dias+' dias atrás';
+  return `Última: ${esc(RES[l.tipo]||l.tipo)}${l.tipo==='venda'?' '+esc(brl(l.valor)):''}, ${dt}`+(x.atraso>0?` · <span class="r">${x.atraso} ${x.atraso>1?'dias':'dia'} de atraso</span>`:'');
+}
+
+function header(){
+  const s=stats(today().slice(0,7)),c=S.cfg,top=Math.max(+c.supermeta,+c.meta,s.total)||1;
+  $('#hfig').innerHTML=`${esc(brl0(s.total))} <small>de ${esc(brl0(c.meta))} em ${esc(MES[new Date().getMonth()])}</small>`;
+  $('#hbar').innerHTML=`<i style="width:${Math.min(100,s.total/top*100)}%"></i><b style="left:${c.meta/top*100}%" title="Meta"></b>`;
+}
+
+function vHoje(){
+  const t=today(),all=derive().filter(x=>x.status==='cliente');
+  const feitos=S.visitas.filter(v=>v.data===t).sort((a,b)=>(b.ts||0)-(a.ts||0)),fIds=new Set(feitos.map(v=>v.clienteId));
+  const pend=all.filter(x=>!fIds.has(x.id)&&x.atraso>=0).sort((a,b)=>b.atraso-a.atraso||a.nome.localeCompare(b.nome));
+  const cap=Math.max(0,S.cfg.capacidade-feitos.length),rota=S.mais?pend:pend.slice(0,cap);
+  const prox=all.filter(x=>!fIds.has(x.id)&&x.atraso<0&&x.atraso>=-3).sort((a,b)=>b.atraso-a.atraso);
+  const byB={};for(const x of rota)(byB[x.bairro||'Sem bairro']??=[]).push(x);
+  const tot=feitos.filter(v=>v.tipo==='venda').reduce((s,v)=>s+(+v.valor||0),0);
+  const w=dow(t);
+  let h=`<div class="head"><div><h2>Roteiro de ${DOW[w]}, ${fmtD(t)}</h2><p>${pend.length} para visitar · ${feitos.length} feitas · ${esc(brl(tot))} vendidos hoje</p></div></div>`;
+  if(!S.clientes.length)return h+`<div class="empty">Nenhum cliente cadastrado ainda. Vá em <a href="#clientes">Clientes</a> e toque em “Novo”.</div>`;
+  if(!rota.length)h+=`<div class="empty">Roteiro do dia concluído. ${prox.length?'Veja abaixo quem vence nos próximos dias.':''}</div>`;
+  for(const b of Object.keys(byB).sort())h+=`<div class="grp"><span>${esc(b)}</span><span>${byB[b].length}</span></div><div class="cards">${byB[b].map(card).join('')}</div>`;
+  if(!S.mais&&pend.length>rota.length)h+=`<button class="more" data-a="mais">Mostrar mais ${pend.length-rota.length} atrasados (passa da capacidade de ${S.cfg.capacidade}/dia)</button>`;
+  if(prox.length)h+=`<div class="grp"><span>Vencem nos próximos 3 dias</span><span>${prox.length}</span></div><div class="cards">${prox.map(card).join('')}</div>`;
+  if(feitos.length)h+=`<div class="grp"><span>Feitas hoje</span><span>${esc(brl(tot))}</span></div>`+feitos.map(v=>`<div class="done"><div><b>${esc(v.clienteNome)}</b><br><span>${esc(RES[v.tipo]||v.tipo)} · ${esc(v.bairro)}</span></div><div style="display:flex;align-items:center"><span class="num">${v.tipo==='venda'?esc(brl(v.valor)):''}</span><button class="x" data-a="delv" data-id="${esc(v.id)}" aria-label="Apagar registro">×</button></div></div>`).join('');
+  return h;
+}
+function card(x){
+  const sit=x.sit,f=S.vend===x.id;
+  return `<article class="card ${sit}"><div class="ct"><b>${esc(x.nome)}</b><span class="tag">${esc(x.tipo||'')}</span></div>
+  <p class="meta">${lastInfo(x)}</p>
+  <div class="acts"><button class="v" data-a="venda" data-id="${esc(x.id)}">Vendeu</button><button data-a="semvenda" data-id="${esc(x.id)}">Sem venda</button><button data-a="fechado" data-id="${esc(x.id)}">Fechado</button><button class="ghost" data-a="ficha" data-id="${esc(x.id)}" aria-label="Abrir ficha">Ficha</button></div>
+  ${f?`<form class="vform" data-id="${esc(x.id)}"><input id="vin" inputmode="decimal" placeholder="Valor da venda (R$)" autocomplete="off"><button>Salvar</button></form>`:''}</article>`;
+}
+
+function vPainel(){
+  const m=today().slice(0,7),s=stats(m),c=S.cfg,falta=Math.max(0,c.meta-s.total),du=uteisRestantes();
+  const d=derive().filter(x=>x.status==='cliente'),atr=d.filter(x=>x.sit==='atrasado'||x.sit==='nova').length;
+  const semCompra=d.filter(x=>!s.vd.some(v=>v.clienteId===x.id));
+  const byB={};for(const v of s.vd)byB[v.bairro||'Sem bairro']=(byB[v.bairro||'Sem bairro']||0)+(+v.valor||0);
+  const bs=Object.entries(byB).sort((a,b)=>b[1]-a[1]),mx=bs[0]?.[1]||1;
+  const dim=new Date(+m.slice(0,4),+m.slice(5,7),0).getDate(),porDia=[];
+  for(let i=1;i<=dim;i++){const ds=m+'-'+String(i).padStart(2,'0');porDia.push([ds,s.vd.filter(v=>v.data===ds).reduce((a,v)=>a+(+v.valor||0),0)])}
+  const md=Math.max(...porDia.map(p=>p[1]),1);
+  const pct=c.meta?Math.round(s.total/c.meta*100):0;
+  return `<div class="head"><div><h2>Painel de ${esc(mesNome(m))}</h2><p>Atualiza sozinho a cada venda registrada</p></div></div>
+  <div class="hero"><div class="big">${esc(brl0(s.total))}</div>
+  <p>${pct}% da meta de ${esc(brl0(c.meta))}. ${falta>0?`Faltam <b>${esc(brl0(falta))}</b>${du?` em ${du} ${du>1?'dias úteis':'dia útil'}: <b>${esc(brl0(falta/du))} por dia</b>`:''}.`:s.total>=c.supermeta?'<b>Supermeta batida!</b>':`<b>Meta batida!</b> Faltam ${esc(brl0(c.supermeta-s.total))} para a supermeta.`}</p></div>
+  <div class="kpis"><div><b>${s.vis}</b><span>visitas no mês</span></div><div><b>${s.vd.length}</b><span>vendas (${s.vis?Math.round(s.vd.length/s.vis*100):0}% das visitas)</span></div><div><b>${esc(brl0(s.vd.length?s.total/s.vd.length:0))}</b><span>ticket médio</span></div><div><b>${s.pos}/${d.length}</b><span>clientes que compraram</span></div><div><b style="color:var(--red)">${atr}</b><span>atrasados ou sem visita</span></div></div>
+  <div class="two"><section><h3 style="font-size:24px;margin-bottom:10px">Vendas por dia</h3><div class="days">${porDia.map(([ds,v])=>`<div class="${ds===today()?'td':dow(ds)%6===0?'wk':''}" style="height:${v/md*100}%" title="${fmtD(ds)}: ${esc(brl(v))}"></div>`).join('')}</div><div class="dl"><span>01</span><span>${String(Math.ceil(dim/2)).padStart(2,'0')}</span><span>${dim}</span></div></section>
+  <section><h3 style="font-size:24px;margin-bottom:10px">Vendas por bairro</h3>${bs.length?bs.map(([b,v])=>`<div class="hb"><span>${esc(b)}</span><span class="t"><i style="width:${v/mx*100}%"></i></span><span class="num">${esc(brl0(v))}</span></div>`).join(''):'<p class="sm">Nenhuma venda registrada neste mês ainda.</p>'}</section></div>
+  <div class="grp" style="margin-top:28px"><span>Ainda não compraram em ${esc(MES[+m.slice(5,7)-1])}</span><span>${semCompra.length}</span></div>
+  <p style="margin:0">${semCompra.map(x=>`<a href="#clientes" data-a="ficha" data-id="${esc(x.id)}">${esc(x.nome)}</a>`).join(' · ')||'Todos compraram!'}</p>`;
+}
+
+function vClientes(){
+  const bairros=[...new Set(S.clientes.map(x=>x.bairro).filter(Boolean))].sort();
+  return `<div class="head"><div><h2>Clientes</h2><p>${S.clientes.filter(x=>x.status==='cliente').length} ativos · ${S.clientes.filter(x=>x.status==='prospect').length} em prospecção</p></div></div>
+  <div class="tools" id="ctools"><input id="cq" type="search" placeholder="Buscar por nome, bairro ou tipo" value="${esc(S.q)}"><select id="cb"><option value="">Todos os bairros</option>${bairros.map(b=>`<option${b===S.bairro?' selected':''}>${esc(b)}</option>`).join('')}</select><button class="pri" data-a="novo">+ Novo</button></div>
+  <div class="chips">${[['cliente','Clientes'],['prospect','Prospecção'],['inativo','Inativos'],['','Todos']].map(([k,l])=>`<button data-a="st" data-id="${k}" class="${S.st===k?'on':''}">${l}</button>`).join('')}</div>
+  <div class="list" id="clist"></div>`;
+}
+function cList(){
+  const q=S.q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const L=derive().filter(x=>(!S.st||x.status===S.st)&&(!S.bairro||x.bairro===S.bairro)&&(!q||[x.nome,x.bairro,x.tipo].join(' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(q))).sort((a,b)=>a.nome.localeCompare(b.nome));
+  $('#clist').innerHTML=L.length?L.map(x=>`<div class="li" data-a="ficha" data-id="${esc(x.id)}" tabindex="0" role="button"><b>${esc(x.nome)}</b><span class="badge b-${x.sit}">${SIT[x.sit]}</span><small>${esc(x.bairro||'')} · ${esc(x.tipo||'')}</small><small class="num">${x.last?esc(fmtD(x.last.data)):'—'}</small></div>`).join(''):'<div class="empty">Nenhum cliente encontrado.</div>';
+}
+
+function vVendas(){
+  const m=S.mes,s=stats(m),g={};
+  for(const v of s.vs)(g[v.data]??=[]).push(v);
+  const ds=Object.keys(g).sort().reverse();
+  return `<div class="head"><div><h2>Vendas e visitas</h2><p>${s.vis} visitas · ${s.vd.length} vendas · ${esc(brl(s.total))}</p></div>
+  <div style="display:flex;gap:6px;align-items:center"><button data-a="mes" data-id="-1" aria-label="Mês anterior">‹</button><b style="min-width:9em;text-align:center">${esc(mesNome(m))}</b><button data-a="mes" data-id="1" aria-label="Próximo mês">›</button></div></div>
+  ${ds.length?ds.map(d=>{const t=g[d].filter(v=>v.tipo==='venda').reduce((a,v)=>a+(+v.valor||0),0);return `<div class="grp"><span>${DOW[dow(d)]}, ${fmtD(d)} · ${esc(brl(t))}</span><button class="ghost" style="min-height:36px" data-a="copia" data-id="${d}">Copiar resumo</button></div>`+g[d].sort((a,b)=>(b.ts||0)-(a.ts||0)).map(v=>`<div class="done"><div><b>${esc(v.clienteNome)}</b><br><span>${esc(RES[v.tipo]||v.tipo)} · ${esc(v.bairro)}${v.obs?' · '+esc(v.obs):''}</span></div><div style="display:flex;align-items:center"><span class="num">${v.tipo==='venda'?esc(brl(v.valor)):''}</span><button class="x" data-a="delv" data-id="${esc(v.id)}" aria-label="Apagar registro">×</button></div></div>`).join('')}).join(''):'<div class="empty">Nenhum registro neste mês.</div>'}`;
+}
+
+function vAjustes(){
+  const c=S.cfg,f=(k,l,h)=>`<label>${l}<input type="number" min="0" step="1" id="cfg-${k}" value="${esc(c[k])}">${h?`<span class="sm">${h}</span>`:''}</label>`;
+  return `<div class="head"><div><h2>Ajustes</h2><p>Regras que montam o roteiro e o painel</p></div></div>
+  <form id="cfgf" class="f">${f('meta','Meta do mês (R$)')}${f('supermeta','Supermeta (R$)')}${f('retVenda','Retorno após venda (dias)')}${f('retSem','Retorno sem venda (dias)')}${f('limite','Máximo sem visita (dias)')}${f('capacidade','Visitas por dia (referência)')}
+  <div class="w"><button class="pri">Salvar ajustes</button></div></form>
+  <div class="note" style="margin-top:24px">Conectado como <b>${esc(S.user?.email||'')}</b>. Para liberar alguém (a Laura, por exemplo), o e-mail Google da pessoa precisa estar nas regras de acesso do Firebase.</div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="ghost" data-a="backup">Baixar backup (.json)</button><button class="ghost" data-a="csv">Baixar clientes (Excel/CSV)</button><button class="ghost" data-a="csvv">Baixar visitas e vendas (CSV)</button><button class="ghost" data-a="importar">Importar backup</button><button class="dan" data-a="sair">Sair</button></div>`;
+}
+
+function render(){
+  for(const a of document.querySelectorAll('nav a'))a.classList.toggle('on',a.hash==='#'+S.view);
+  header();
+  if(S.auth==='out'){$('#main').innerHTML=`<div class="empty" style="max-width:460px;margin:30px auto"><h2 style="font-size:32px;margin-bottom:8px">Entre para continuar</h2><p>Use a conta Google que tem acesso ao CRM.</p>${S.err?`<div class="note err">${esc(S.err)}</div>`:''}<button class="pri" data-a="login" style="width:100%">Entrar com Google</button></div>`;return}
+  if(!S.got.c||!S.got.v){$('#main').innerHTML=S.err?`<div class="note err">${esc(S.err)}</div>`:'<p class="sm">Carregando dados…</p>';return}
+  if(S.view==='clientes'&&$('#ctools')){cList();return}
+  const ae=document.activeElement?.id;
+  const warn=!canWrite?'<div class="note err">Este e-mail não tem permissão para registrar. Peça ao Frigo para liberar o seu acesso.</div>':S.err?`<div class="note err">${esc(S.err)}</div>`:'';
+  $('#main').innerHTML=warn+({hoje:vHoje,painel:vPainel,clientes:vClientes,vendas:vVendas,ajustes:vAjustes}[S.view]||vHoje)();
+  if(S.view==='clientes')cList();
+  const vi=$('#vin');if(vi){vi.value=S.vval;if(ae==='vin'||S.focusV){vi.focus();S.focusV=false}}
+}
+
+function ficha(id){
+  S.open=id;const x=id?S.clientes.find(c=>c.id===id):{nome:'',bairro:'',cidade:'Barra Velha',tipo:'Outro',tel:'',insta:'',status:'cliente',obs:''};
+  if(!x){S.open=null;$('#ov').innerHTML='';return}
+  const bairros=[...new Set(S.clientes.map(c=>c.bairro).filter(Boolean))].sort();
+  const tel=String(x.tel||'').replace(/\D/g,''),ig=String(x.insta||'').replace(/^@/,'').replace(/[^\w.]/g,'');
+  $('#ov').innerHTML=`<div class="ov" data-a="fechar"><div class="sheet" role="dialog" aria-label="Ficha do cliente">
+  <div class="head"><h2>${id?esc(x.nome):'Novo cliente'}</h2><button class="ghost" data-a="fechar">Fechar</button></div>
+  ${id&&(tel||ig)?`<p>${tel?`<a href="https://wa.me/55${esc(tel)}">WhatsApp</a> · ${esc(x.tel)}`:''}${tel&&ig?' · ':''}${ig?`<a href="https://instagram.com/${esc(ig)}">@${esc(ig)}</a>`:''}</p>`:''}
+  <form id="ff" class="f"><label class="w">Nome<input name="nome" required value="${esc(x.nome)}"></label>
+  <label>Bairro<input name="bairro" list="bl" value="${esc(x.bairro)}"></label><datalist id="bl">${bairros.map(b=>`<option value="${esc(b)}">`).join('')}</datalist>
+  <label>Cidade<select name="cidade">${CIDADES.map(c=>`<option${c===x.cidade?' selected':''}>${c}</option>`).join('')}</select></label>
+  <label>Tipo<select name="tipo">${TIPOS.map(t=>`<option${t===x.tipo?' selected':''}>${t}</option>`).join('')}</select></label>
+  <label>Situação<select name="status">${[['cliente','Cliente ativo'],['prospect','Prospecção'],['inativo','Inativo']].map(([k,l])=>`<option value="${k}"${k===x.status?' selected':''}>${l}</option>`).join('')}</select></label>
+  <label>Telefone / WhatsApp<input name="tel" inputmode="tel" value="${esc(x.tel)}"></label><label>Instagram<input name="insta" value="${esc(x.insta)}" placeholder="@loja"></label>
+  <label class="w">Observações<textarea name="obs" rows="3">${esc(x.obs)}</textarea></label>
+  <div class="w" style="display:flex;gap:8px;flex-wrap:wrap"><button class="pri">Salvar</button>${id?`<button type="button" class="dan" data-a="delc" data-id="${esc(id)}">Excluir cliente</button>`:''}</div></form>
+  ${id?`<h3 style="font-size:24px;margin:26px 0 8px">Registrar visita</h3><form id="rv" class="f"><label>Data<input type="date" name="data" value="${today()}" max="${today()}"></label><label>Resultado<select name="tipo">${Object.entries(RES).map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select></label><label>Valor (se vendeu)<input name="valor" inputmode="decimal" placeholder="R$"></label><label>Obs.<input name="obs"></label><div class="w"><button class="pri">Registrar</button></div></form>
+  <h3 style="font-size:24px;margin:26px 0 4px">Histórico</h3><div id="fhist"></div>`:''}</div></div>`;
+  fhist();
+}
+function fhist(){
+  const el=$('#fhist');if(!el)return;
+  const h=S.visitas.filter(v=>v.clienteId===S.open).sort((a,b)=>b.data.localeCompare(a.data)||(b.ts||0)-(a.ts||0));
+  const tot=h.filter(v=>v.tipo==='venda').reduce((a,v)=>a+(+v.valor||0),0);
+  el.innerHTML=h.length?`<p class="sm">${h.length} registros · ${esc(brl(tot))} em vendas</p>`+h.map(v=>`<div class="done"><div><b>${esc(fmtD(v.data))}/${esc(v.data.slice(2,4))}</b> · ${esc(RES[v.tipo]||v.tipo)}${v.obs?`<br><span>${esc(v.obs)}</span>`:''}</div><div style="display:flex;align-items:center"><span class="num">${v.tipo==='venda'?esc(brl(v.valor)):''}</span><button class="x" data-a="delv" data-id="${esc(v.id)}" aria-label="Apagar">×</button></div></div>`).join(''):'<p class="sm">Nenhuma visita registrada.</p>';
+}
+
+let tt;
+function toast(msg,undo){clearTimeout(tt);const t=$('#toast');t.innerHTML=`<div class="toast"><span></span>${undo?'<button>Desfazer</button>':''}</div>`;t.querySelector('span').textContent=msg;if(undo)t.querySelector('button').onclick=async()=>{t.innerHTML='';try{await undo()}catch(e){fail(e)}};tt=setTimeout(()=>t.innerHTML='',7000)}
+function fail(e){console.error(e);if(e?.code==='permission-denied'){canWrite=false;render()}else toast(e?.code==='resource-exhausted'?'Limite do banco atingido hoje. Tente mais tarde.':'Não consegui salvar. Tente de novo.')}
+
+async function registrar(id,tipo,valor=0,data=today(),obs=''){
+  if(!db)return;const c=S.clientes.find(x=>x.id===id);if(!c)return;
+  const ref=db.collection('visitas').doc(),body={clienteId:id,clienteNome:c.nome,bairro:c.bairro||'',data,tipo,valor:tipo==='venda'?valor:0,obs,ts:Date.now()};
+  ref.set(body).catch(fail);if(tipo==='venda'&&c.status==='prospect')db.doc('clientes/'+id).update({status:'cliente'}).catch(fail);
+  toast(`${RES[tipo]}${tipo==='venda'?' de '+brl(valor):''}: ${c.nome}`,()=>ref.delete())
+}
+const slug=s=>'c-'+s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)+'-'+Date.now().toString(36);
+
+document.addEventListener('click',async e=>{
+  const el=e.target.closest('[data-a]');if(!el)return;
+  const a=el.dataset.a,id=el.dataset.id;
+  if(a==='fechar'){if(e.target===el||el.tagName==='BUTTON'){S.open=null;$('#ov').innerHTML=''}return}
+  if(a==='ficha'){e.preventDefault();ficha(id);return}
+  if(a==='novo')return ficha(null);
+  if(a==='venda'){S.vend=S.vend===id?null:id;S.vval='';S.focusV=true;return render()}
+  if(a==='semvenda'||a==='fechado')return registrar(id,a);
+  if(a==='mais'){S.mais=true;return render()}
+  if(a==='st'){S.st=id;$('#main').innerHTML='';return render()}
+  if(a==='mes'){const[y,m]=S.mes.split('-').map(Number),d=new Date(y,m-1+(+id),1);S.mes=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');return render()}
+  if(a==='delv'){const v=S.visitas.find(x=>x.id===id);if(!v||!db)return;const{id:_,...body}=v;try{await db.doc('visitas/'+id).delete();toast('Registro apagado: '+v.clienteNome,()=>db.doc('visitas/'+id).set(body))}catch(err){fail(err)}return}
+  if(a==='delc'){if(el.dataset.ok!=='1'){el.dataset.ok='1';el.textContent='Toque de novo para confirmar';return}
+    const c=S.clientes.find(x=>x.id===id),{id:_,...body}=c;try{await db.doc('clientes/'+id).delete();S.open=null;$('#ov').innerHTML='';toast('Cliente excluído: '+c.nome,()=>db.doc('clientes/'+id).set(body))}catch(err){fail(err)}return}
+  if(a==='copia'){const vs=S.visitas.filter(v=>v.data===id),vd=vs.filter(v=>v.tipo==='venda'),t=vd.reduce((s,v)=>s+(+v.valor||0),0);
+    const txt=`Resumo ${fmtD(id)}: ${vs.length} visitas, ${vd.length} vendas, ${brl(t)}\n`+vs.map(v=>`- ${v.clienteNome}: ${v.tipo==='venda'?brl(v.valor):RES[v.tipo]}`).join('\n');
+    try{await navigator.clipboard.writeText(txt);toast('Resumo copiado. Cole no WhatsApp.')}catch{toast('Não consegui copiar neste aparelho.')}return}
+  if(a==='csv'||a==='csvv'){const rows=a==='csv'?[['nome','bairro','cidade','tipo','telefone','instagram','situacao','obs'],...S.clientes.map(c=>[c.nome,c.bairro,c.cidade,c.tipo,c.tel,c.insta,c.status,c.obs])]:[['data','cliente','bairro','resultado','valor','obs'],...S.visitas.slice().sort((x,y)=>x.data.localeCompare(y.data)).map(v=>[v.data,v.clienteNome,v.bairro,RES[v.tipo]||v.tipo,String(v.valor||0).replace('.',','),v.obs])];
+    baixar('﻿'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n'),(a==='csv'?'clientes-':'visitas-')+today()+'.csv','text/csv');return}
+  if(a==='backup'){baixar(JSON.stringify({clientes:S.clientes,visitas:S.visitas,config:S.cfg},null,1),'crm-backup-'+today()+'.json','application/json');return}
+  if(a==='importar'){$('#imp').click();return}
+  if(a==='login'){S.err='';const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});try{await auth.signInWithPopup(p)}catch(err){if(['auth/popup-blocked','auth/operation-not-supported-in-this-environment'].includes(err.code))auth.signInWithRedirect(p);else if(err.code!=='auth/popup-closed-by-user'&&err.code!=='auth/cancelled-popup-request'){S.err='Não consegui entrar ('+err.code+').';render()}}return}
+  if(a==='sair'){await auth.signOut();location.hash='hoje';return}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.li'))e.target.click();if(e.key==='Escape'&&S.open!==undefined&&$('#ov').innerHTML){S.open=null;$('#ov').innerHTML=''}});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='vin')S.vval=t.value;if(t.id==='cq'){S.q=t.value;cList()}});
+document.addEventListener('change',async e=>{if(e.target.id==='cb'){S.bairro=e.target.value;cList()}
+  if(e.target.id==='imp'){const f=e.target.files[0];e.target.value='';if(!f)return;
+    try{const d=JSON.parse(await f.text()),ops=[];
+      for(const c of d.clientes||[]){const{id,...b}=c;if(id)ops.push(['clientes/'+id,b])}
+      for(const v of d.visitas||[]){const{id,...b}=v;if(id)ops.push(['visitas/'+id,b])}
+      if(d.config)ops.push(['config/geral',d.config]);
+      if(!ops.length)return toast('Arquivo sem dados para importar.');
+      for(let i=0;i<ops.length;i+=400){const bt=db.batch();for(const[p,b]of ops.slice(i,i+400))bt.set(db.doc(p),b);await bt.commit()}
+      toast(`Importado: ${(d.clientes||[]).length} clientes e ${(d.visitas||[]).length} visitas.`)}catch(err){err instanceof SyntaxError?toast('Arquivo inválido.'):fail(err)}}});
+function baixar(txt,nome,tipo){const u=URL.createObjectURL(new Blob([txt],{type:tipo+';charset=utf-8'})),l=document.createElement('a');l.href=u;l.download=nome;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}
+document.addEventListener('submit',async e=>{
+  e.preventDefault();const f=e.target;
+  if(f.classList.contains('vform')){const v=parseV(f.querySelector('input').value);if(!v)return toast('Digite o valor da venda.');const id=f.dataset.id;S.vend=null;S.vval='';await registrar(id,'venda',v)}
+  if(f.id==='ff'){const d=Object.fromEntries(new FormData(f));d.nome=d.nome.trim();if(!d.nome)return;const id=S.open||slug(d.nome);
+    try{if(S.open)await db.doc('clientes/'+id).update(d);else await db.doc('clientes/'+id).set({...d,criadoEm:today()});toast('Cliente salvo: '+d.nome);if(!S.open)ficha(id)}catch(err){fail(err)}}
+  if(f.id==='rv'){const d=Object.fromEntries(new FormData(f)),v=parseV(d.valor);if(d.tipo==='venda'&&!v)return toast('Digite o valor da venda.');await registrar(S.open,d.tipo,v,d.data||today(),d.obs.trim());f.reset();f.data.value=today()}
+  if(f.id==='cfgf'){const n={};for(const k of Object.keys(S.cfg))n[k]=Math.max(0,+$('#cfg-'+k).value||0);if(!n.capacidade)n.capacidade=1;
+    try{await db.doc('config/geral').set(n);toast('Ajustes salvos.')}catch(err){fail(err)}}
+});
+const route=()=>{const h=location.hash.slice(1);S.view=['hoje','painel','clientes','vendas','ajustes'].includes(h)?h:'hoje';S.vend=null;$('#main').innerHTML='';render();scrollTo(0,0)};
+addEventListener('hashchange',route);route();
+
+(()=>{
+  if(!window.firebase||!window.FIREBASE_CONFIG?.apiKey){S.auth='in';S.err='Configuração do Firebase ausente: preencha o arquivo config.js.';render();return}
+  firebase.initializeApp(window.FIREBASE_CONFIG);auth=firebase.auth();db=firebase.firestore();
+  db.enablePersistence({synchronizeTabs:true}).catch(()=>{});
+  let subs=[],timer;
+  auth.getRedirectResult().catch(err=>{S.err='Não consegui entrar ('+err.code+').';render()});
+  auth.onAuthStateChanged(u=>{
+    subs.forEach(f=>f());subs=[];clearTimeout(timer);S.user=u;S.got={c:0,v:0};S.clientes=[];S.visitas=[];canWrite=true;
+    if(!u){S.auth='out';render();return}
+    S.auth='in';S.err='';render();
+    timer=setTimeout(()=>{if(!S.got.c||!S.got.v){S.err='Os dados ainda não carregaram. Confira a internet.';render()}},10000);
+    const done=()=>{if(S.got.c&&S.got.v){clearTimeout(timer);if(!/acesso/.test(S.err))S.err=''}};
+    const onErr=e=>{clearTimeout(timer);console.error(e);S.err=e?.code==='permission-denied'?`O e-mail ${u.email} não tem acesso a este CRM. Peça ao Frigo para liberar, ou saia e entre com outra conta.`:'Perdi a conexão com os dados. Recarregue a página.';S.auth=e?.code==='permission-denied'?'out':'in';render()};
+    subs.push(db.collection('clientes').onSnapshot({includeMetadataChanges:true},s=>{S.clientes=s.docs.map(d=>({id:d.id,...d.data()}));if(!s.metadata.fromCache||s.size)S.got.c=1;done();render();if(S.open)fhist()},onErr));
+    subs.push(db.collection('visitas').onSnapshot({includeMetadataChanges:true},s=>{S.visitas=s.docs.map(d=>({id:d.id,...d.data()})).filter(v=>v.data);if(!s.metadata.fromCache||s.size)S.got.v=1;done();render();if(S.open)fhist()},onErr));
+    subs.push(db.doc('config/geral').onSnapshot(s=>{if(s.exists)S.cfg={...S.cfg,...s.data()};render()},()=>{}));
+  });
+})();
+}
+</script></body></html>
