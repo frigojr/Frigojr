@@ -195,7 +195,7 @@ const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase(
 const clone=o=>JSON.parse(JSON.stringify(o));
 const lsGet=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const ICO={home:'M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z',ped:'M6 2h9l5 5v15H6z M14 2v6h6 M9 13h8 M9 17h6',cli:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M22 21v-2a4 4 0 0 0-3-3.9 M16 3.1a4 4 0 0 1 0 7.8',prod:'M21 8l-9-5-9 5v8l9 5 9-5z M3 8l9 5 9-5 M12 13v8',tab:'M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z M7 7h.01',plan:'M2 5h20v14H2z M2 10h20 M6 15h4',vend:'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2 M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',rel:'M3 3v18h18 M8 17v-6 M13 17V7 M18 17v-4',cfg:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6a7 7 0 0 0 0 2.4l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z',plus:'M12 5v14 M5 12h14',menu:'M3 6h18 M3 12h18 M3 18h18',left:'M15 18l-6-6 6-6',imp:'M12 3v11 M7 9l5 5 5-5 M4 17v3h16v-3'};
+const ICO={home:'M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z',ped:'M6 2h9l5 5v15H6z M14 2v6h6 M9 13h8 M9 17h6',cli:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M22 21v-2a4 4 0 0 0-3-3.9 M16 3.1a4 4 0 0 1 0 7.8',prod:'M21 8l-9-5-9 5v8l9 5 9-5z M3 8l9 5 9-5 M12 13v8',tab:'M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z M7 7h.01',plan:'M2 5h20v14H2z M2 10h20 M6 15h4',vend:'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2 M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',rel:'M3 3v18h18 M8 17v-6 M13 17V7 M18 17v-4',cfg:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6a7 7 0 0 0 0 2.4l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z',plus:'M12 5v14 M5 12h14',menu:'M3 6h18 M3 12h18 M3 18h18',left:'M15 18l-6-6 6-6',imp:'M12 3v11 M7 9l5 5 5-5 M4 17v3h16v-3',alvo:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M12 12h.01'};
 const ico=k=>`<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICO[k]}"/></svg>`;
 const SIT=['Orçamento','Em carteira','Entregue','Cancelado','Troca'];
 const sitCls=s=>({'Orçamento':'s-orc','Em carteira':'s-carteira','Enviado':'s-enviado','Entregue':'s-entregue','Cancelado':'s-cancelado','Troca':'s-troca'}[s]||'');
@@ -267,12 +267,12 @@ const head=(t,back,extra='')=>`<div class="top">${back?`<button class="btn back"
 function download(name,text,type){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}catch(e){toast('Download bloqueado neste ambiente','err')}}
 const csv=rows=>'﻿'+rows.map(r=>r.map(v=>{v=String(v??'');return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(';')).join('\r\n');
 
-const NAV=[['inicio','Início','home'],['pedidos','Pedidos','ped'],['clientes','Clientes','cli'],['produtos','Produtos e estoque','prod'],['tabelas','Tabelas de preço','tab'],['planos','Formas de pagamento','plan'],['vendedores','Vendedores','vend'],['relatorios','Relatórios','rel'],['dados','Importar e exportar','imp'],['config','Configurações','cfg']];
-const SEC={pedido:'pedidos',cliente:'clientes',produto:'produtos',tabela:'tabelas',plano:'planos',vendedor:'vendedores'};
+const NAV=[['inicio','Início','home'],['pedidos','Pedidos','ped'],['clientes','Clientes','cli'],['forca','Força de vendas','alvo'],['produtos','Produtos e estoque','prod'],['tabelas','Tabelas de preço','tab'],['planos','Formas de pagamento','plan'],['vendedores','Vendedores','vend'],['relatorios','Relatórios','rel'],['dados','Importar e exportar','imp'],['config','Configurações','cfg']];
+const SEC={sugestao:'forca',pedido:'pedidos',cliente:'clientes',produto:'produtos',tabela:'tabelas',plano:'planos',vendedor:'vendedores'};
 function drawNav(){const cur=SEC[V.view]||V.view;
  $('#nav').innerHTML=NAV.map(n=>`<a href="#${n[0]}" class="${cur===n[0]?'on':''}">${ico(n[2])}${n[1]}</a>`).join('');
  const b=[['inicio','Início','home'],['pedidos','Pedidos','ped'],['novo','Novo','plus'],['clientes','Clientes','cli'],['mais','Mais','menu']];
- $('#bottom').innerHTML=b.map(n=>n[0]==='novo'?`<a href="#" class="new" data-novo><b>${ico('plus')}</b>Pedido</a>`:n[0]==='mais'?`<a href="#" data-mais class="${['produtos','tabelas','planos','vendedores','relatorios','dados','config'].includes(cur)?'on':''}">${ico('menu')}Mais</a>`:`<a href="#${n[0]}" class="${cur===n[0]?'on':''}">${ico(n[2])}${n[1]}</a>`).join('');
+ $('#bottom').innerHTML=b.map(n=>n[0]==='novo'?`<a href="#" class="new" data-novo><b>${ico('plus')}</b>Pedido</a>`:n[0]==='mais'?`<a href="#" data-mais class="${['forca','produtos','tabelas','planos','vendedores','relatorios','dados','config'].includes(cur)?'on':''}">${ico('menu')}Mais</a>`:`<a href="#${n[0]}" class="${cur===n[0]?'on':''}">${ico(n[2])}${n[1]}</a>`).join('');
  $('[data-novo]').onclick=e=>{e.preventDefault();go('pedido',null)};
  $('[data-mais]').onclick=e=>{e.preventDefault();dialog(`<div class="dlg-h"><h2>Menu</h2><button class="btn ghost" data-x>Fechar</button></div><div class="menu">${NAV.slice(3).map(n=>`<a href="#${n[0]}">${ico(n[2])}${n[1]}</a>`).join('')}</div>`,b=>{$('[data-x]',b).onclick=closeDlg;$$('a',b).forEach(a=>a.addEventListener('click',()=>closeDlg()))})};
  $('#empNome').textContent=S.config.nome||'BV Sul';
@@ -349,7 +349,7 @@ function reprice(d){d.itens.forEach(i=>{const p=byId('produtos',i.produtoId);if(
 function vPedido(m){
  if(!V.draft){const ex=V.id&&byId('pedidos',V.id);V.draft=ex?clone(ex):novoPedido(V.extra.clienteId)}
  const d=V.draft,c=byId('clientes',d.clienteId),saved=!!(d.id&&byId('pedidos',d.id));if(d.orcamento){d.situacao='Orçamento';d.orcamento=false}
- m.innerHTML=head(d.numero?`${isOrc(d)?'Orçamento':'Pedido'} ${esc(d.numero)}`:'Novo pedido',true,saved?`<span class="tag ${sitCls(d.situacao)}">${esc(d.situacao)}</span>`:'')+
+ m.innerHTML=head(d.numero?`${isOrc(d)?'Orçamento':'Pedido'} ${esc(d.numero)}`:(isOrc(d)?'Novo orçamento':'Novo pedido'),true,saved?`<span class="tag ${sitCls(d.situacao)}">${esc(d.situacao)}</span>`:'')+
  (saved?`<div class="acts"><button class="btn sm" data-pr="a4">PDF A4</button><button class="btn sm" data-pr="80">Cupom 80 mm</button><button class="btn sm" id="wa">Enviar no WhatsApp</button><button class="btn sm" id="dup">Duplicar</button><button class="btn sm danger" id="exc">Excluir</button></div>`:'')+
  `<div class="card"><button class="cli ${c?'set':''}" id="pickCli"><span>${c?`<b>${esc(cliNome(c))}</b><span class="sub">${esc([c.razao!==cliNome(c)?c.razao:'',fDoc(c.doc),[c.bairro,c.cidade].filter(Boolean).join(' · ')].filter(Boolean).join(' · '))}</span>${c.pendencia?`<span class="sub warn">Pendência: ${esc(c.pendencia)}</span>`:''}`:'<b>Escolher cliente *</b><span class="sub">Toque para buscar</span>'}</span><span class="btn sm">${c?'Trocar':'Buscar'}</span></button>
  <div class="grid" style="margin-top:14px">${sel('Vendedor','vendedorId',d.vendedorId,optsOf('vendedores',x=>x.nome))}${sel('Tabela de preço','tabelaId',d.tabelaId,optsOf('tabelas',x=>x.descricao),{req:1})}${sel('Forma de pagamento','planoId',d.planoId,optsOf('planos',x=>x.descricao))}
@@ -680,7 +680,70 @@ function vDados(m){const c=S.config;const ub=c.ultimoBackup?new Date(c.ultimoBac
  $('#impProd',m).onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{toast('Lendo planilha…');previewImport('Importar produtos',planProd(await lerPlanilha(f),$('[name=impTab]',m).value,$('[name=impEst]',m).checked))}catch(x){falha(x)}};
 }
 
-const VIEWS={inicio:vInicio,pedidos:vPedidos,pedido:vPedido,clientes:vClientes,cliente:vCliente,produtos:vProdutos,produto:vProduto,tabelas:vTabelas,tabela:vTabela,planos:vPlanos,plano:vPlano,vendedores:vVendedores,vendedor:vVendedor,relatorios:vRelatorios,dados:vDados,config:vConfig};
+/* ===== força de vendas ===== */
+const addD=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+n);return ymd(d)};
+const diasEntre=(a,b)=>Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/864e5);
+const mediana=a=>{if(!a.length)return 0;const s=a.slice().sort((x,y)=>x-y),h=s.length>>1;return s.length%2?s[h]:(s[h-1]+s[h])/2};
+const CICLO_PADRAO=15,JANELA=6;
+const STF={atrasado:['Atrasado','s-cancelado'],comprar:['Hora de comprar','s-enviado'],emdia:['Em dia','s-entregue'],sem:['Sem histórico','s-orc']};
+function perfis(){const g={};S.pedidos.forEach(p=>{if(vale(p)&&p.emissao)(g[p.clienteId]=g[p.clienteId]||[]).push(p)});
+ const r={};S.clientes.forEach(c=>r[c.id]=perfil(c,(g[c.id]||[]).sort((a,b)=>a.emissao.localeCompare(b.emissao))));return r}
+function perfil(c,ps){const n=ps.length,hoje=today();const tot=ps.reduce((s,p)=>s+calc(p).liquido,0);const ult=n?ps[n-1].emissao:'';const dias=ult?diasEntre(ult,hoje):null;
+ const datas=[...new Set(ps.map(p=>p.emissao))];const ints=[];for(let i=1;i<datas.length;i++)ints.push(diasEntre(datas[i-1],datas[i]));
+ const rec=ints.slice(-JANELA);const media=rec.length?rec.reduce((a,b)=>a+b,0)/rec.length:null;
+ const cv=rec.length>1?Math.sqrt(rec.reduce((s,x)=>s+(x-media)**2,0)/rec.length)/(media||1):null;
+ const ciclo=media?Math.max(1,Math.round(media)):CICLO_PADRAO;const prox=ult?addD(ult,ciclo):'';const atraso=ult?dias-ciclo:null;
+ const status=!n?'sem':atraso>=Math.max(3,Math.round(ciclo*.5))?'atrasado':atraso>=-2?'comprar':'emdia';
+ const ultimos=ps.slice(-JANELA);const prods={};
+ ps.forEach(p=>(p.itens||[]).forEach(i=>{const k=i.produtoId;const x=prods[k]=prods[k]||{id:k,desc:i.descricao,cod:i.codigo,qt:[],ult:'',ultQ:0,naJanela:0};x.qt.push(num(i.qtd));if(p.emissao>=x.ult){x.ult=p.emissao;x.ultQ=num(i.qtd)}}));
+ ultimos.forEach(p=>{const vist=new Set();(p.itens||[]).forEach(i=>{if(vist.has(i.produtoId))return;vist.add(i.produtoId);if(prods[i.produtoId])prods[i.produtoId].naJanela++})});
+ const lista=Object.values(prods).map(x=>({...x,freq:ultimos.length?x.naJanela/ultimos.length:0,media:mediana(x.qt.slice(-JANELA))})).sort((a,b)=>b.freq-a.freq||b.media-a.media);
+ const noUlt=new Set(n?(ps[n-1].itens||[]).map(i=>i.produtoId):[]);
+ const fator=status==='atrasado'?Math.min(1.5,dias/ciclo):1;
+ const sug=lista.filter(x=>(x.freq>=.4||noUlt.has(x.id))&&byId('produtos',x.id)&&!byId('produtos',x.id).inativo).map(x=>({id:x.id,base:Math.max(1,Math.ceil(x.media)),qtd:Math.max(1,Math.ceil(x.media*fator)),freq:x.freq}));
+ return{c,n,tot,ticket:n?tot/n:0,ult,dias,media,cv,ciclo,prox,atraso,status,lista,sug,fator,janela:ultimos.length}}
+function maisVendidos(){const cnt={};S.pedidos.forEach(p=>{if(!vale(p))return;const vist=new Set();(p.itens||[]).forEach(i=>{const x=cnt[i.produtoId]=cnt[i.produtoId]||{id:i.produtoId,cli:new Set(),qt:[]};x.qt.push(num(i.qtd));if(!vist.has(i.produtoId)){x.cli.add(p.clienteId);vist.add(i.produtoId)}})});
+ return Object.values(cnt).filter(x=>{const p=byId('produtos',x.id);return p&&!p.inativo}).map(x=>({id:x.id,clientes:x.cli.size,qtd:Math.max(1,Math.ceil(mediana(x.qt)))})).sort((a,b)=>b.clientes-a.clientes)}
+const regular=cv=>cv==null?'—':cv<.35?'Regular':cv<.75?'Variável':'Irregular';
+const quando=pf=>!pf.ult?'—':pf.atraso>0?`atrasada há ${pf.atraso} dia(s)`:pf.atraso===0?'hoje':`em ${-pf.atraso} dia(s)`;
+let FF={st:'',q:''};
+function vForca(m){const P=perfis();const all=Object.values(P).filter(x=>!x.c.inativo);const cont=k=>all.filter(x=>x.status===k).length;const q=norm(FF.q);
+ const ordem={atrasado:0,comprar:1,emdia:2,sem:3};
+ const l=all.filter(x=>(!FF.st||x.status===FF.st)&&(!q||norm([x.c.razao,x.c.fantasia,x.c.bairro,x.c.cidade].join(' ')).includes(q))).sort((a,b)=>ordem[a.status]-ordem[b.status]||(b.atraso??-999)-(a.atraso??-999)||cliNome(a.c).localeCompare(cliNome(b.c)));
+ const esperado=all.filter(x=>x.status==='atrasado'||x.status==='comprar').reduce((s,x)=>s+x.ticket,0);
+ m.innerHTML=head('Força de vendas',false,`<input class="search" id="q" type="search" placeholder="Buscar cliente ou bairro" value="${esc(FF.q)}">`)+
+ `<div class="kpis"><div class="kpi hi"><span>Expectativa de vendas agora</span><b>${brl(esperado)}</b></div><div class="kpi"><span>Atrasados</span><b>${cont('atrasado')}</b></div><div class="kpi"><span>Hora de comprar</span><b>${cont('comprar')}</b></div><div class="kpi"><span>Em dia</span><b>${cont('emdia')}</b></div><div class="kpi"><span>Sem histórico</span><b>${cont('sem')}</b></div></div>
+ <div class="chips">${[['','Todos'],['atrasado','Atrasados'],['comprar','Hora de comprar'],['emdia','Em dia'],['sem','Sem histórico']].map(c=>`<button class="chip${FF.st===c[0]?' on':''}" data-f="${c[0]}">${c[1]}</button>`).join('')}</div>
+ <div class="tw">${l.length?`<table class="stack"><thead><tr><th>Cliente</th><th>Última compra</th><th>Compra a cada</th><th>Próxima compra</th><th class="num">Ticket médio</th><th>Situação</th></tr></thead><tbody>${l.map(x=>`<tr data-id="${esc(x.c.id)}"><td data-l="Cliente"><b>${esc(cliNome(x.c))}</b><small>${esc([x.c.bairro,x.c.cidade].filter(Boolean).join(' · '))}</small></td><td data-l="Última compra">${x.ult?`${esc(fd(x.ult))}<small>há ${x.dias} dia(s)</small>`:'<small>nunca</small>'}</td><td data-l="Compra a cada">${x.media?`${Math.round(x.media)} dias`:'<small>—</small>'}</td><td data-l="Próxima compra">${x.prox?`${esc(fd(x.prox))}<small>${esc(quando(x))}</small>`:'—'}</td><td class="num" data-l="Ticket médio">${x.n?brl(x.ticket):'—'}</td><td data-l="Situação"><span class="tag ${STF[x.status][1]}">${STF[x.status][0]}</span></td></tr>`).join('')}</tbody></table>`:'<p class="empty">Nenhum cliente nessa lista.</p>'}
+ <div class="tfoot"><span>${l.length} cliente(s)</span><span>Toque no cliente para ver o orçamento sugerido</span></div></div>
+ <p class="sub">Como calculamos: “compra a cada” é a média dos intervalos entre as últimas ${JANELA} compras. A próxima compra prevista é a última compra + essa média (clientes com só uma compra usam ${CICLO_PADRAO} dias). Orçamentos, cancelados e trocas não entram na conta.</p>`;
+ const qi=$('#q',m);qi.oninput=()=>{FF.q=qi.value;render();const n=$('#q');n.focus();n.setSelectionRange(n.value.length,n.value.length)};
+ $$('[data-f]',m).forEach(b=>b.onclick=()=>{FF.st=b.dataset.f;render()});$$('tr[data-id]',m).forEach(r=>r.onclick=()=>go('sugestao',r.dataset.id));
+}
+function vSugestao(m){const c=byId('clientes',V.id);if(!c)return go('forca');
+ const g=S.pedidos.filter(p=>p.clienteId===c.id&&vale(p)&&p.emissao).sort((a,b)=>a.emissao.localeCompare(b.emissao));const pf=perfil(c,g);const tab=c.tabelaId||padroes().tabelaId;
+ let sug=pf.sug.map(s=>({...s,on:true,extra:false}));
+ if(!sug.length){const mv=maisVendidos().filter(x=>!pf.lista.some(y=>y.id===x.id));sug=mv.slice(0,6).map(x=>({id:x.id,qtd:x.qtd,base:x.qtd,on:true,extra:true}))}
+ const ofertas=pf.n?maisVendidos().filter(x=>!pf.lista.some(y=>y.id===x.id)).slice(0,4).map(x=>({id:x.id,qtd:x.qtd,base:x.qtd,on:false,extra:true})):[];
+ const linhas=[...sug,...ofertas];
+ m.innerHTML=head(esc(cliNome(c)),true,`<span class="tag ${STF[pf.status][1]}">${STF[pf.status][0]}</span>`)+
+ `<div class="kpis"><div class="kpi"><span>Última compra</span><b>${pf.ult?esc(fd(pf.ult)):'—'}</b><small class="sub">${pf.ult?`há ${pf.dias} dia(s)`:'sem compras'}</small></div>
+ <div class="kpi"><span>Compra em média a cada</span><b>${pf.media?Math.round(pf.media)+' dias':'—'}</b><small class="sub">${pf.media?`regularidade: ${regular(pf.cv)}`:pf.n===1?'só 1 compra até agora':'sem histórico'}</small></div>
+ <div class="kpi hi"><span>Próxima compra prevista</span><b>${pf.prox?esc(fd(pf.prox)):'—'}</b><small class="sub" style="color:#ffe3cf">${esc(quando(pf))}</small></div>
+ <div class="kpi"><span>Expectativa de compra</span><b>${pf.n?brl(pf.ticket):'—'}</b><small class="sub">ticket médio · ${pf.n} pedido(s)</small></div></div>
+ <div class="card"><h2>Orçamento sugerido</h2><p class="sub" style="margin-top:0">${pf.n?`Produtos que ${esc(cliNome(c))} compra em pelo menos 40% dos últimos ${pf.janela} pedidos (ou que estavam no último), com a quantidade média por pedido.${pf.fator>1?` Como está ${pf.dias} dias sem comprar (normal: ${pf.ciclo}), as quantidades foram aumentadas em ${Math.round((pf.fator-1)*100)}%.`:''}`:'Cliente sem histórico: sugestão com os produtos mais vendidos para os outros clientes.'} Ajuste as quantidades e marque o que quiser oferecer.</p>
+ ${linhas.length?`<table class="stack" id="sgt"><thead><tr><th></th><th>Produto</th><th class="num">Qtd</th><th class="num">Preço</th><th class="num">Total</th></tr></thead><tbody>${linhas.map((x,i)=>{const p=byId('produtos',x.id)||{};return `<tr data-i="${i}"><td data-l="Incluir"><input type="checkbox" data-on${x.on?' checked':''} style="width:22px;height:22px;min-height:0;accent-color:var(--brand)"></td><td data-l="Produto"><b>${esc(p.descricao)}</b><small>${x.extra?(pf.n?'Para oferecer: mais vendido que ele ainda não compra':'Mais vendido'):`aparece em ${Math.round(x.freq*100)}% dos pedidos`}</small></td><td class="num" data-l="Qtd"><input data-q inputmode="decimal" value="${x.qtd}" style="max-width:90px;text-align:right"></td><td class="num" data-l="Preço">${brl(preco(p,tab))}</td><td class="num" data-l="Total" data-t></td></tr>`}).join('')}</tbody></table>
+ <div class="tots"><div class="g"><span>Total sugerido</span><b id="tsg"></b></div></div>
+ <div class="row end" style="margin-top:12px"><button class="btn" id="abrCli">Abrir cliente</button><button class="btn primary" id="mkOrc">Criar orçamento com a sugestão</button></div>`:'<p class="empty">Ainda não há produtos vendidos para sugerir.</p>'}</div>
+ ${pf.lista.length?`<div class="card"><h2>Padrão de consumo</h2><table class="stack"><thead><tr><th>Produto</th><th class="num">Presença nos pedidos</th><th class="num">Qtd média</th><th class="num">Última qtd</th><th>Última vez</th></tr></thead><tbody>${pf.lista.map(x=>`<tr><td data-l="Produto"><b>${esc(x.desc)}</b><small>${esc(x.cod||'')}</small></td><td class="num" data-l="Presença">${Math.round(x.freq*100)}%</td><td class="num" data-l="Qtd média">${fQ(Math.round(x.media*10)/10)}</td><td class="num" data-l="Última qtd">${fQ(x.ultQ)}</td><td data-l="Última vez">${esc(fd(x.ult))}</td></tr>`).join('')}</tbody></table></div>`:''}`;
+ const upd=()=>{let t=0;$$('#sgt tbody tr',m).forEach(r=>{const x=linhas[+r.dataset.i],p=byId('produtos',x.id)||{};x.on=$('[data-on]',r).checked;x.qtd=num($('[data-q]',r).value);const v=x.qtd*preco(p,tab);$('[data-t]',r).textContent=brl(v);r.style.opacity=x.on?1:.5;if(x.on)t+=v});const e=$('#tsg',m);if(e)e.textContent=brl(t)};
+ $$('#sgt input',m).forEach(i=>i.addEventListener('input',upd));upd();
+ const ab=$('#abrCli',m);if(ab)ab.onclick=()=>go('cliente',c.id,{back:()=>go('sugestao',c.id)});
+ const mk=$('#mkOrc',m);if(mk)mk.onclick=()=>{const it=linhas.filter(x=>x.on&&x.qtd>0).map(x=>{const p=byId('produtos',x.id);return{produtoId:p.id,codigo:p.codigo||'',descricao:p.descricao,unidade:p.unidade||'UN',unitario:preco(p,tab),qtd:x.qtd,desc:0}});
+  if(!it.length)return toast('Marque pelo menos um produto','err');const d=novoPedido(c.id);d.tabelaId=tab;d.situacao='Orçamento';d.itens=it;V={view:'pedido',id:null,extra:{back:()=>go('sugestao',c.id)},draft:d};render(true);toast('Orçamento montado. Confira, salve e envie pelo WhatsApp.')};
+}
+
+const VIEWS={inicio:vInicio,pedidos:vPedidos,pedido:vPedido,clientes:vClientes,cliente:vCliente,produtos:vProdutos,produto:vProduto,tabelas:vTabelas,tabela:vTabela,planos:vPlanos,plano:vPlano,vendedores:vVendedores,vendedor:vVendedor,relatorios:vRelatorios,forca:vForca,sugestao:vSugestao,dados:vDados,config:vConfig};
 
 /* ===== início do app ===== */
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();window._bip=e});
