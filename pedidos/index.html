@@ -508,7 +508,7 @@ function vCliente(m){const c=V.id?byId('clientes',V.id):null;const P=padroes();c
    toast(j.descricao_situacao_cadastral&&j.descricao_situacao_cadastral!=='ATIVA'?'Atenção: CNPJ '+j.descricao_situacao_cadastral:'Dados preenchidos pela Receita',j.descricao_situacao_cadastral&&j.descricao_situacao_cadastral!=='ATIVA'?'err':'')}catch(e){toast('Não encontrei esse CNPJ (ou sem internet)','err')}};
  f.cep.addEventListener('blur',async()=>{const d=dig(f.cep.value);if(d.length!==8||f.endereco.value)return;try{const r=await fetch(`https://viacep.com.br/ws/${d}/json/`);const j=await r.json();if(j.erro)return;f.endereco.value=j.logradouro||'';f.bairro.value=j.bairro||'';f.cidade.value=j.localidade||'';f.uf.value=j.uf||'';f.numero.focus()}catch(e){}});
  f.onsubmit=e=>{e.preventDefault();const o=fdata(f);if(!o.razao)return toast('Informe a razão social ou nome','err');o.doc=dig(o.doc);o.telefone=dig(o.telefone);o.instagram=igNorm(o.instagram);
-  if(o.doc&&S.clientes.some(y=>y.doc===o.doc&&y.id!==(c&&c.id)))return toast('Já existe cliente com esse CNPJ/CPF','err');
+  if(o.doc&&S.clientes.some(y=>y.doc===o.doc&&y.id!==(c&&c.id)&&norm(y.fantasia)===norm(o.fantasia)))return toast('Já existe cliente com esse CNPJ/CPF e esse nome fantasia (para outra loja, use outro nome fantasia)','err');
   const s=put('clientes',{...(c||{}),...o});toast('Cliente salvo');if(V.extra.onSave)return V.extra.onSave(s);go('clientes')};
  if(c){$('#np',m).onclick=()=>go('pedido',null,{clienteId:c.id});$('#sugB',m).onclick=()=>go('sugestao',c.id);
   $('#exc',m).onclick=()=>{if(S.pedidos.some(p=>p.clienteId===c.id))return toast('Cliente tem pedidos: marque como inativo em vez de excluir','err');confirmDlg('Excluir este cliente?','Excluir',()=>{del('clientes',c.id);go('clientes')})};
@@ -653,15 +653,16 @@ const SYN_C={razao:['razaosocial','razao','nome','cliente','nomerazaosocial','no
 const SYN_P={codigo:['codigo','cod','codproduto','sku','referencia','ref'],descricao:['descricao','produto','nome','descricaodoproduto'],grupo:['grupo','categoria','linha'],preco:['preco','valor','precounitario','precodevenda','precovenda','unitario'],estoque:['estoque','quantidade','saldo','qtd','estoqueatual'],inativo:['inativo']};
 function planCli(rows){const P=padroes(),ops=[],erros=[],seen=new Set();
  rows.forEach((row,ix)=>{const{o}=mapRow(row,SYN_C),L=ix+2;if(!o.razao&&!o.fantasia){if(Object.values(row).some(v=>txt(v)))erros.push(`Linha ${L}: sem razão social / nome`);return}
-  const doc=o.doc?padDoc(o.doc):'',razao=txt(o.razao||o.fantasia);const ex=(doc&&S.clientes.find(c=>c.doc===doc))||S.clientes.find(c=>norm(c.razao)===norm(razao));
-  const key=doc||norm(razao);if(seen.has(key)){erros.push(`Linha ${L}: repetido na planilha (${razao})`);return}seen.add(key);
+  const doc=o.doc?padDoc(o.doc):'',razao=txt(o.razao||o.fantasia),fan=norm(o.fantasia||'');const mesmos=doc?S.clientes.filter(c=>c.doc===doc):[];
+  const ex=(fan&&mesmos.find(c=>norm(c.fantasia)===fan))||(mesmos.length&&(!fan||mesmos.every(c=>!c.fantasia))?mesmos[0]:null)||(!doc&&S.clientes.find(c=>norm(c.razao)===norm(razao)&&(!fan||norm(c.fantasia)===fan)))||null;
+  const key=(doc||norm(razao))+'|'+fan;if(seen.has(key)){erros.push(`Linha ${L}: repetido na planilha (${razao})`);return}seen.add(key);
   const f={razao,fantasia:txt(o.fantasia),doc,ie:txt(o.ie),contato:txt(o.contato),telefone:dig(o.telefone),email:txt(o.email).toLowerCase(),instagram:igNorm(o.instagram),cep:o.cep?dig(o.cep).padStart(8,'0'):'',endereco:txt(o.endereco),numero:txt(o.numero),complemento:txt(o.complemento),bairro:txt(o.bairro),cidade:txt(o.cidade),uf:txt(o.uf).toUpperCase().slice(0,2),pendencia:txt(o.pendencia),obs:txt(o.obs)};
   if(doc)f.tipo=doc.length===11?'PF':'PJ';if(o.inativo!==undefined)f.inativo=sim(o.inativo);
   const v=o.vendedor&&S.vendedores.find(x=>norm(x.nome)===norm(o.vendedor));if(v)f.vendedorId=v.id;
   const t=o.tabela&&S.tabelas.find(x=>norm(x.descricao)===norm(o.tabela));if(t)f.tabelaId=t.id;
   const pl=o.forma&&S.planos.find(x=>norm(x.descricao)===norm(o.forma));if(pl)f.planoId=pl.id;
   Object.keys(f).forEach(k=>{if(f[k]===''||f[k]===undefined)delete f[k]});
-  ops.push(ex?{tipo:'atualizar',nome:razao,obj:{...ex,...f}}:{tipo:'novo',nome:razao,obj:{tipo:'PJ',vendedorId:P.vendedorId,tabelaId:P.tabelaId,planoId:P.planoId,...f}})});
+  ops.push(ex?{tipo:'atualizar',nome:txt(o.fantasia)||razao,obj:{...ex,...f}}:{tipo:'novo',nome:txt(o.fantasia)||razao,obj:{tipo:'PJ',vendedorId:P.vendedorId,tabelaId:P.tabelaId,planoId:P.planoId,...f}})});
  return{ops,erros,aplicar:()=>ops.forEach(op=>put('clientes',op.obj))}}
 function planProd(rows,tabId,ajEst){const ops=[],erros=[],seen=new Set(),grupos=new Set();
  rows.forEach((row,ix)=>{const{o,k}=mapRow(row,SYN_P),L=ix+2;if(!o.descricao&&!o.codigo){if(Object.values(row).some(v=>txt(v)))erros.push(`Linha ${L}: sem código nem descrição`);return}

@@ -1,5 +1,5 @@
 // Guarda o app no aparelho para abrir sem internet. Os dados offline ficam a cargo do Firebase.
-const CACHE = 'pedidos-bvsul-v22';
+const CACHE = 'pedidos-bvsul-v23';
 const ARQS = ['./', './index.html', './manifest.json', './firebase-config.js?v=4', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARQS)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
