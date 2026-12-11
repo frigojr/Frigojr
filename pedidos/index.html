@@ -87,6 +87,13 @@ td small,.sub{display:block;color:var(--mute);font-size:13px}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 .kpi span{font-size:13px;color:var(--mute);font-weight:600}.kpi b{display:block;font-size:clamp(20px,2.6vw,26px);font-weight:800;letter-spacing:-.02em;white-space:nowrap}
 .kpi.hi{background:var(--brand);border-color:var(--brand);color:#fff}.kpi.hi span{color:#ffe3cf}
+.meta{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px 10px;margin-bottom:14px}
+.meta .mh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mute);font-weight:600}.meta .mh b{color:var(--ink);font-weight:700}
+.meta .trk{position:relative;height:10px;border-radius:99px;background:var(--soft);border:1px solid var(--line);margin:10px 0 4px}
+.meta .trk>i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--brand)}
+.meta .trk>u{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:var(--card);border-radius:2px}
+.meta .lbl{position:relative;height:16px;font-size:11px;color:var(--mute);font-variant-numeric:tabular-nums}
+.meta .lbl>span{position:absolute;transform:translateX(-50%);white-space:nowrap}.meta .lbl>span:last-child{transform:translateX(-100%)}.meta .lbl>span.ok{color:var(--brand);font-weight:700}
 .bars{display:flex;align-items:flex-end;gap:3px;height:180px;padding-top:8px}
 .bars div{flex:1;height:100%;display:flex;align-items:flex-end}.bars i{display:block;width:100%;background:var(--brand);border-radius:4px 4px 0 0;min-height:2px}
 .bars div:hover i{background:var(--ink)}
@@ -214,7 +221,7 @@ const sitOpts=cur=>(SIT.includes(cur)||!cur?SIT:[...SIT,cur]);
 
 /* ===== dados ===== */
 const COLS=['produtos','clientes','pedidos','tabelas','planos','vendedores','movimentos'];
-const DEF={nome:'BV Sul Alimentos',cnpj:'',telefone:'',email:'',endereco:'',cidade:'Barra Velha - SC',rodape:'',logo:'',grupos:['Farofa','Ondulada','Palha','Pipoca','Rústica'],unidades:['UN','CX','PCT','FD','KG']};
+const DEF={nome:'BV Sul Alimentos',cnpj:'',telefone:'',email:'',endereco:'',cidade:'Barra Velha - SC',rodape:'',logo:'',grupos:['Farofa','Ondulada','Palha','Pipoca','Rústica'],unidades:['UN','CX','PCT','FD','KG'],metas:[3000,6000,9000,12000,15000]};
 const S={config:{...DEF}};COLS.forEach(c=>S[c]=[]);
 const LS='bvsul-pedidos-v1';
 const PFX='ped_'; // coleções próprias no Firebase, separadas das do CRM
@@ -305,6 +312,15 @@ function periodo(k){const n=new Date(),y=n.getFullYear(),m=n.getMonth(),d=n.getD
  if(k==='hoje')a=b;else if(k==='ontem')a=b=new Date(y,m,d-1);else if(k==='semana')a=new Date(y,m,d-(n.getDay()+6)%7);else if(k==='mespassado'){a=new Date(y,m-1,1);b=new Date(y,m,0)}else if(k==='30')a=new Date(y,m,d-29);else if(k==='90')a=new Date(y,m,d-89);else if(k==='ano')a=new Date(y,0,1);else a=new Date(y,m,1);return[ymd(a),ymd(b)]}
 function dias(a,b){const o=[];const d=new Date(a+'T12:00'),e=new Date(b+'T12:00');while(d<=e&&o.length<400){o.push(ymd(d));d.setDate(d.getDate()+1)}return o}
 const rankRows=(arr,max)=>arr.length?arr.map(r=>`<div><span>${esc(r[0])}</span><b class="num">${brl(r[1])}</b><s><i style="width:${max?Math.max(2,r[1]/max*100):0}%"></i></s></div>`).join(''):'<p class="empty">Sem vendas no período</p>';
+const metasOf=()=>(Array.isArray(S.config.metas)?S.config.metas:DEF.metas).map(Number).filter(x=>x>0).sort((a,b)=>a-b);
+const kMil=v=>v>=1000?(Math.round(v/100)/10).toLocaleString('pt-BR')+' mil':String(v);
+function metaBar(){const ms=metasOf();if(!ms.length)return'';const[a,b]=periodo('mes');
+ const t=S.pedidos.filter(p=>vale(p)&&p.emissao>=a&&p.emissao<=b).reduce((s,p)=>s+calc(p).liquido,0);
+ const top=ms[ms.length-1],n=ms.filter(x=>t>=x).length,prox=ms.find(x=>t<x),pc=v=>Math.min(100,v/top*100);
+ const txt=prox?`${n?`Meta ${n} batida · `:''}faltam <b>${brl(prox-t)}</b> para ${esc(kMil(prox))}`:`<b>Todas as metas batidas!</b>`;
+ return `<div class="meta"><div class="mh"><span>Metas do mês · <b>${brl(t)}</b></span><span>${txt}</span></div>
+ <div class="trk" role="progressbar" aria-valuemin="0" aria-valuemax="${top}" aria-valuenow="${Math.round(t)}" aria-label="Progresso das metas do mês"><i style="width:${pc(t)}%"></i>${ms.slice(0,-1).map(x=>`<u style="left:${pc(x)}%"></u>`).join('')}</div>
+ <div class="lbl">${ms.map(x=>`<span class="${t>=x?'ok':''}" style="left:${pc(x)}%">${t>=x?'✓ ':''}${esc(kMil(x))}</span>`).join('')}</div></div>`}
 function vInicio(m){
  const pk=lsGet('bv-per','mes'),vk=lsGet('bv-vend','');const [a,b]=periodo(pk);
  const ped=S.pedidos.filter(p=>vale(p)&&(!vk||p.vendedorId===vk));
@@ -323,6 +339,7 @@ function vInicio(m){
   const pf=Object.values(perfis()).filter(x=>!x.c.inativo&&(x.status==='atrasado'||x.status==='comprar')).sort((x,y)=>(y.atraso??0)-(x.atraso??0));
   m.innerHTML=`<div class="top"><h1>${esc(new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'}))}</h1></div>
   <div class="kpis k2"><div class="kpi hi"><span>Vendas de hoje (${nh})</span><b>${brl(hoje)}</b></div><div class="kpi"><span>Vendas do mês</span><b>${brl(tm)}</b><small class="sub">${mes.length} pedido(s)</small></div></div>
+  ${metaBar()}
   <button class="btn primary savebtn" id="np" style="margin-bottom:14px">${ico('plus')}Novo pedido</button>
   <div class="card"><div class="row between"><h2>Clientes para visitar (${pf.length})</h2><a href="#forca" class="btn sm">Ver todos</a></div>
   ${pf.length?`<div class="ml">${pf.slice(0,6).map(x=>`<div class="mrow" data-cli="${esc(x.c.id)}"><div class="l1"><span>${esc(cliNome(x.c))}</span><span class="tag ${STF[x.status][1]}">${STF[x.status][0]}</span></div><div class="l2"><span>${esc(x.c.bairro||'')}</span><span>próx. compra ${esc(quando(x))}</span></div></div>`).join('')}</div>`:'<p class="empty">Nenhum cliente atrasado ou na hora de comprar.</p>'}</div>${passosH}`;
@@ -330,6 +347,7 @@ function vInicio(m){
  m.innerHTML=`<div class="top"><h1>${esc(brl(tot))} <span style="font-weight:600;color:var(--mute);font-size:.6em">vendidos · ${esc((PERS.find(p=>p[0]===pk)||PERS[3])[1].toLowerCase())}</span></h1>
  <select id="per" style="width:auto">${PERS.map(p=>`<option value="${p[0]}"${p[0]===pk?' selected':''}>${p[1]}</option>`).join('')}</select>
  ${S.vendedores.length>1?`<select id="vend" style="width:auto">${optsOf('vendedores',x=>x.nome,'Todos os vendedores').map(o=>`<option value="${esc(o[0])}"${o[0]===vk?' selected':''}>${esc(o[1])}</option>`).join('')}</select>`:''}</div>
+ ${metaBar()}
  ${passosH}
  <div class="kpis"><div class="kpi hi"><span>Vendas no período</span><b>${brl(tot)}</b></div><div class="kpi"><span>Pedidos</span><b>${noPer.length}</b></div><div class="kpi"><span>Ticket médio</span><b>${brl(noPer.length?tot/noPer.length:0)}</b></div><div class="kpi"><span>Vendas de hoje</span><b>${brl(hoje)}</b></div><div class="kpi"><span>Em carteira (${cart.length})</span><b>${brl(cartV)}</b></div></div>
  <div class="card"><h2>${mensal?'Vendas por mês':'Vendas por dia'}</h2><div class="bars">${keys.map(k=>`<div title="${esc(lbl(k))}: ${esc(brl(val[k]||0))}"><i style="height:${mx?((val[k]||0)/mx*100):0}%"></i></div>`).join('')}</div><div class="axis"><span>${esc(lbl(keys[0]))}</span>${keys.length>2?`<span>${esc(lbl(keys[Math.floor(keys.length/2)]))}</span>`:''}<span>${esc(lbl(keys[keys.length-1]))}</span></div></div>
@@ -613,13 +631,14 @@ function vConfig(m){const c=S.config;
  m.innerHTML=head('Configurações',false)+`<form id="fcf"><div class="card"><h2>Empresa (aparece no PDF do pedido)</h2><div class="grid">${fld('Nome','nome',c.nome,{req:1})}${fld('CNPJ','cnpj',fDoc(c.cnpj),{im:'numeric'})}${fld('Telefone','telefone',c.telefone)}${fld('E-mail','email',c.email,{type:'email'})}${fld('Endereço','endereco',c.endereco)}${fld('Cidade','cidade',c.cidade)}${fld('Mensagem no rodapé do pedido','rodape',c.rodape,{type:'textarea',cls:'wide'})}
  <div class="f wide"><span>Logomarca</span><div class="row">${c.logo?`<img src="${esc(c.logo)}" alt="Logo" style="max-height:56px;max-width:180px;background:#fff;border-radius:8px;padding:4px">`:''}<input type="file" id="logo" accept="image/*" style="max-width:320px">${c.logo?'<button type="button" class="btn sm" id="rmLogo">Remover</button>':''}</div></div>
  <div class="f wide"><span>QR Code do Pix (sai no rodapé do pedido com “Pague por PIX”)</span><div class="row">${c.qrPix?`<img src="${esc(c.qrPix)}" alt="QR Code Pix" style="width:90px;height:90px;object-fit:contain;background:#fff;border-radius:8px;padding:4px">`:''}<input type="file" id="qrpix" accept="image/*" style="max-width:320px">${c.qrPix?'<button type="button" class="btn sm" id="rmQr">Remover</button>':''}</div><small class="sub">Use a imagem do QR Code fixo (sem valor) que o seu banco gera para a chave Pix.</small></div></div></div>
+ <div class="card"><h2>Metas de vendas do mês</h2><p class="sub" style="margin-top:0">Aparecem na barra de metas da tela Início. Deixe em branco a meta que não quiser usar.</p><div class="grid">${[0,1,2,3,4].map(i=>fld('Meta '+(i+1)+' (R$)','meta'+i,metasOf()[i]?metasOf()[i].toLocaleString('pt-BR'):'',{im:'numeric'})).join('')}</div></div>
  <div class="card"><h2>Listas</h2><div class="grid">${fld('Grupos de produto (separados por vírgula)','grupos',c.grupos.join(', '),{cls:'wide'})}</div></div>
  <div class="row end" style="margin-bottom:14px"><button class="btn primary">Salvar configurações</button></div></form>
  <div class="card"><h2>Onde ficam os dados</h2><p>${mode==='fb'?`Na nuvem (Firebase), sincronizado entre celular e computador. Conectado como <b>${esc(user&&user.email)}</b>. Funciona sem internet e envia quando a conexão voltar.`:'<b>Modo local:</b> os dados ficam só neste navegador/aparelho. Para usar em vários aparelhos ao mesmo tempo, ligue o Firebase (arquivo <code>firebase-config.js</code>).'}</p>
  <div class="row"><a class="btn" href="#dados">Backup, importar e exportar</a>${mode==='fb'?'<button class="btn" id="out">Sair</button>':''}</div></div>
  <div class="card"><h2>Instalar no celular</h2><p><b>Android (Chrome):</b> menu ⋮ → “Adicionar à tela inicial” / “Instalar app”.<br><b>iPhone (Safari):</b> botão Compartilhar → “Adicionar à Tela de Início”.</p>${window._bip?'<button class="btn primary" id="inst">Instalar agora</button>':''}</div>`;
  const f=$('#fcf',m);
- f.onsubmit=e=>{e.preventDefault();const o=fdata(f);if(!o.nome)return toast('Informe o nome','err');const lst=s=>s.split(',').map(x=>x.trim()).filter(Boolean);putCfg({...c,...o,cnpj:dig(o.cnpj),grupos:lst(o.grupos),unidades:c.unidades});toast('Configurações salvas');render()};
+ f.onsubmit=e=>{e.preventDefault();const o=fdata(f);if(!o.nome)return toast('Informe o nome','err');const lst=s=>s.split(',').map(x=>x.trim()).filter(Boolean);const metas=[0,1,2,3,4].map(i=>{const v=String(o['meta'+i]||'').replace(/\./g,'').replace(/[^\d,]/g,'').replace(',','.');delete o['meta'+i];return Math.round(parseFloat(v)||0)}).filter(x=>x>0).sort((a,b)=>a-b);putCfg({...c,...o,cnpj:dig(o.cnpj),grupos:lst(o.grupos),unidades:c.unidades,metas});toast('Configurações salvas');render()};
  const imgUp=(inp,key,max,jpgOk,msg)=>inp.onchange=e=>{const file=e.target.files[0];if(!file)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height));const cv=document.createElement('canvas');cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);const cx=cv.getContext('2d');cx.fillStyle='#fff';if(!jpgOk)cx.fillRect(0,0,cv.width,cv.height);cx.imageSmoothingEnabled=jpgOk;cx.drawImage(im,0,0,cv.width,cv.height);let u=cv.toDataURL('image/png');if(jpgOk&&u.length>250000)u=cv.toDataURL('image/jpeg',.85);putCfg({...S.config,[key]:u});toast(msg);render()};im.src=rd.result};rd.readAsDataURL(file)};
  imgUp($('#logo',m),'logo',360,true,'Logo salva');imgUp($('#qrpix',m),'qrPix',600,false,'QR Code do Pix salvo');
  const rq=$('#rmQr',m);if(rq)rq.onclick=()=>{putCfg({...S.config,qrPix:''});render()};
